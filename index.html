@@ -381,8 +381,8 @@ body{background:
 <div class="pane" id="pane-syllabus" role="tabpanel" aria-labelledby="tab-syllabus">
   <div class="info-box">
     <b>Two parallel study groups.</b> Every non-Sunday day you cover 2 lectures from Group 1 and 2 lectures from Group 2.<br>
-    <b>Group 1 (Blue):</b> Discrete Mathematics → Theory of Computation → Compiler Design → DBMS → Algorithms &nbsp;(C Programming & Data Structures already completed ✅)<br>
-    <b>Group 2 (Orange):</b> Computer Organisation & Architecture → Operating Systems → Engineering Mathematics → Computer Networks &nbsp;(Digital Logic already completed ✅)<br>
+    <b>Group 1 (Blue):</b> Computer Organisation & Architecture → Operating Systems → Engineering Mathematics → Computer Networks &nbsp;(Digital Logic already completed ✅)<br>
+    <b>Group 2 (Orange):</b> Discrete Mathematics → Theory of Computation → Compiler Design → DBMS → Algorithms &nbsp;(C Programming & Data Structures already completed ✅)<br>
     <b>Aptitude:</b> 2 lectures every Sunday alongside the weekly test.
   </div>
   <input type="text" class="syllabus-search" id="syllabus-search" placeholder="🔍 Search subject or chapter…" oninput="setSyllabusSearch(this.value)">
@@ -721,8 +721,8 @@ function flattenQueue(order, skip){
   });
   return q;
 }
-const GROUP1_ORDER = ['DM','TOC','CD','DBMS','ALGO'];   // CP & DS already done, excluded
-const GROUP2_ORDER = ['COA','OS','EM','CN'];             // DL already done, excluded
+const GROUP1_ORDER = ['COA','OS','EM','CN'];             // DL already done, excluded
+const GROUP2_ORDER = ['DM','TOC','CD','DBMS','ALGO'];   // CP & DS already done, excluded
 // Chapters already fully watched before the date-paced schedule caught up
 // to them (see the COA backfill migrations near the end of this file).
 // They're skipped only here — in the day-by-day scheduling queue — so
@@ -730,9 +730,9 @@ const GROUP2_ORDER = ['COA','OS','EM','CN'];             // DL already done, exc
 // Organisation) instead of re-showing already-finished ones. The
 // syllabus tab and subject totals still use the full CHAPTERS list, so
 // nothing disappears from the syllabus view or the stats.
-const G2_SCHEDULE_SKIP = { COA: ['Basics of COA','Instructions and Addressing Modes','CPU Control Unit'] };
-const G1_QUEUE = flattenQueue(GROUP1_ORDER);
-const G2_QUEUE = flattenQueue(GROUP2_ORDER, G2_SCHEDULE_SKIP);
+const G1_SCHEDULE_SKIP = { COA: ['Basics of COA','Instructions and Addressing Modes','CPU Control Unit'] };
+const G1_QUEUE = flattenQueue(GROUP1_ORDER, G1_SCHEDULE_SKIP);
+const G2_QUEUE = flattenQueue(GROUP2_ORDER);
 const APT_QUEUE = flattenQueue(['APT']);
 
 // ══════════════════════════════════════════════════════════
@@ -764,7 +764,7 @@ const G2_ALL_CHAPTERS = allChaptersForOrder(GROUP2_ORDER);
 // is guaranteed to hit exactly zero on the day the *next* subject
 // in the queue finishes — which is exactly when that next subject's
 // own lectures join the backlog in turn. Fully generic: works today
-// for CP+DS (Group 1) / DL (Group 2), and will automatically pick
+// for DL (Group 1) / CP+DS (Group 2), and will automatically pick
 // up DM, COA, etc. once they're finished, with no manual editing.
 // ══════════════════════════════════════════════════════════
 function subjTotalLectures(subj){ return CHAPTERS[subj] ? CHAPTERS[subj].reduce((a,c)=>a+c[1],0) : 0; }
@@ -811,8 +811,8 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays){
   return schedule;
 }
 
-const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, ['CP','DS'], 400);
-const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, ['DL'], 400);
+const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, ['DL'], 400);
+const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, ['CP','DS'], 400);
 
 // ══════════════════════════════════════════════════════════
 // SUNDAY CHAPTER-WISE TEST — which subject is "up for testing"
@@ -838,8 +838,8 @@ function sortedFinishList(map, order, initialSubjs){
   const seq=[...initialSubjs, ...order];
   return seq.filter(s=>map[s]!=null).map(s=>({subj:s, finishDay:map[s]})).sort((a,b)=>a.finishDay-b.finishDay);
 }
-const REV_FINISH_LIST_G1 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G1), GROUP1_ORDER, ['CP','DS']);
-const REV_FINISH_LIST_G2 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G2), GROUP2_ORDER, ['DL']);
+const REV_FINISH_LIST_G1 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G1), GROUP1_ORDER, ['DL']);
+const REV_FINISH_LIST_G2 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G2), GROUP2_ORDER, ['CP','DS']);
 
 // studyDayNum = the study-day number (Mon–Sat counter) of the most
 // recent teaching day before this Sunday — i.e. how far the backlog
@@ -2709,7 +2709,7 @@ function buildSlots(day, idx, locked){
   slots.push({time:wDinner.label,type:'rest',task:'🍽️ Dinner + rest',dur:'1.75 hr'});
 
   // Previous Subject Revision — paced clearance of the backlog from
-  // already-completed subjects (CP+DS for Group 1, DL for Group 2 today;
+  // already-completed subjects (DL for Group 1, CP+DS for Group 2 today;
   // automatically extends to DM, COA, etc. the day after each finishes).
   // Same carry-forward model as lectures: whatever wasn't checked off from
   // a previous day's batch shows up here too, in its own "carried over"
