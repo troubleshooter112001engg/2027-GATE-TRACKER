@@ -477,10 +477,16 @@ body{background:
   </div>
 
   <div style="margin-top:20px">
-    <div class="sec-head"><h2>📋 Daily Time Template (Mon–Sat)</h2></div>
-    <div class="info-box" id="template-weekday-box"></div>
-    <div class="sec-head" style="margin-top:16px"><h2>📋 Sunday Time Template — own clock, full subject test day</h2></div>
-    <div class="info-box" id="template-sunday-box"></div>
+    <div class="sec-head"><h2>📋 Edit Daily Schedule (Mon–Sat)</h2></div>
+    <div class="info-box" style="font-size:11px">Edit the duration of each slot (in minutes) and, where the text is a fixed routine item (wake-up, meals, breaks, walk, recall, revision label), its description too. Slots marked "auto" show live lecture/test content on the Daily tab, so only their duration can be changed here — the wording there is generated from your lecture queue.</div>
+    <div id="template-weekday-box" style="margin-top:8px"></div>
+    <div class="sec-head" style="margin-top:16px"><h2>📋 Edit Sunday Schedule — own clock, full subject test day</h2></div>
+    <div id="template-sunday-box" style="margin-top:8px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
+      <button class="save-btn" onclick="saveScheduleTemplate()">💾 Save Daily Schedule</button>
+      <button class="save-btn" style="background:var(--surface2);color:var(--text);box-shadow:none;border:1px solid var(--border)" onclick="resetScheduleToDefault()">↺ Reset Schedule to Default</button>
+      <span id="schedule-save-status" style="font-size:11px;color:var(--text3)"></span>
+    </div>
   </div>
 </div>
 
@@ -539,32 +545,66 @@ try { const s=localStorage.getItem('gateFBCfg'); if(s) FBCFG=Object.assign(FBCFG
 // in Settings). Shifting the anchor shifts every slot after it — no
 // code edits needed to move the whole schedule earlier or later.
 // ══════════════════════════════════════════════════════════
-const WEEKDAY_SEGMENTS = [
-  {key:'wake',   mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work time'},
+const WEEKDAY_SEGMENTS_DEFAULT = [
+  {key:'wake',   mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work'},
   {key:'bath',   mins:60,  note:'🛁 Bath, Worship, Meditation & Rest'},
-  {key:'lec1',   mins:90,  note:'⏰ Group 1 — Lecture 1 starts now'},
+  {key:'lec1',   mins:90,  note:'Group 1 · Lecture 1'},
   {key:'brk1',   mins:30,  note:'🍳 Breakfast time'},
-  {key:'lec2',   mins:90,  note:'⏰ Group 1 — Lecture 2 starts now'},
-  {key:'lunch',  mins:150, note:'🍽️ Lunch + rest'},
-  {key:'lec3',   mins:105, note:'⏰ Group 2 — Lecture 1 starts now'},
+  {key:'lec2',   mins:90,  note:'Group 1 · Lecture 2'},
+  {key:'lunch',  mins:150, note:'🍽️ Lunch + rest — skim through homework/notes of the two morning lectures.'},
+  {key:'lec3',   mins:105, note:'Group 2 · Lecture 1'},
   {key:'brk2',   mins:15,  note:'☕ Short break'},
-  {key:'lec4',   mins:105, note:'⏰ Group 2 — Lecture 2 starts now'},
+  {key:'lec4',   mins:105, note:'Group 2 · Lecture 2'},
   {key:'walk',   mins:30,  note:'🚶 Break / walk'},
-  {key:'recall', mins:60,  note:'🧠 Today\'s Lecture Recall + Revision'},
+  {key:'recall', mins:60,  note:'🧠 Today\'s Lecture Recall + Revision — close all notes, write everything you remember from today\'s 4 lectures, then compare.'},
   {key:'dinner', mins:105, note:'🍽️ Dinner + rest'},
-  {key:'revG1',  mins:60,  note:'📋 Previous Subject Revision — Group 1'},
-  {key:'revG2',  mins:60,  note:'📋 Previous Subject Revision — Group 2'},
+  {key:'revG1',  mins:60,  note:'Previous Subject Revision — Group 1'},
+  {key:'revG2',  mins:60,  note:'Previous Subject Revision — Group 2'},
 ];
-const SUNDAY_SEGMENTS = [
-  {key:'wake',      mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work time'},
+const SUNDAY_SEGMENTS_DEFAULT = [
+  {key:'wake',      mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work'},
   {key:'bath',      mins:90,  note:'🛁 Bath, Worship, Meditation & Rest'},
   {key:'breakfast', mins:90,  note:'🍳 Breakfast time'},
-  {key:'test',      mins:180, note:'📝 Test time — Full Subject Test / Mock Test'},
+  {key:'test',      mins:180, note:'Full Subject Test / Mock Test (auto)'},
   {key:'lunch',     mins:120, note:'🍽️ Lunch + rest'},
-  {key:'analysis',  mins:150, note:'📋 Test Analysis time'},
-  {key:'apt',       mins:105, note:'🎯 Aptitude time'},
+  {key:'analysis',  mins:150, note:'📋 Test Analysis — log every wrong answer: concept gap / silly mistake / time pressure.'},
+  {key:'apt',       mins:105, note:'Aptitude (auto)'},
   {key:'dinner',    mins:225, note:'🍽️ Dinner + chill'},
 ];
+// Which segment keys allow editing the *description* text from Settings
+// (the rest allow editing duration only, since their on-screen text is
+// generated from your live lecture/test/revision queue, not free text).
+const WEEKDAY_SEG_TEXT_EDITABLE = {wake:1,bath:1,brk1:1,lunch:1,brk2:1,walk:1,recall:1,dinner:1};
+const SUNDAY_SEG_TEXT_EDITABLE  = {wake:1,bath:1,breakfast:1,lunch:1,analysis:1,dinner:1};
+// Merge any saved overrides (by key) on top of the coded defaults, so
+// code updates that add/rename segments still show up, and only mins/
+// note actually get overridden per key.
+function mergeSegs(defaults, saved){
+  const map={};
+  if(Array.isArray(saved)) saved.forEach(s=>{ if(s && s.key) map[s.key]=s; });
+  return defaults.map(d=>{
+    const ov=map[d.key];
+    const mins = (ov && typeof ov.mins==='number' && ov.mins>0) ? ov.mins : d.mins;
+    const note = (ov && typeof ov.note==='string' && ov.note.trim()) ? ov.note : d.note;
+    return {key:d.key, mins, note};
+  });
+}
+if(!CFG.schedule) CFG.schedule={};
+CFG.schedule.weekday = mergeSegs(WEEKDAY_SEGMENTS_DEFAULT, CFG.schedule.weekday);
+CFG.schedule.sunday  = mergeSegs(SUNDAY_SEGMENTS_DEFAULT, CFG.schedule.sunday);
+// Live segment arrays — same references as CFG.schedule.weekday/sunday,
+// so editing/saving in Settings mutates these in place and every place
+// below that reads WEEKDAY_SEGMENTS/SUNDAY_SEGMENTS picks it up.
+const WEEKDAY_SEGMENTS = CFG.schedule.weekday;
+const SUNDAY_SEGMENTS = CFG.schedule.sunday;
+function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return escHtml(s).replace(/"/g,'&quot;'); }
+function fmtDur(mins){
+  if(mins==null || isNaN(mins)) return '—';
+  if(mins<60) return `${mins} min`;
+  const h=mins/60;
+  return `${Number.isInteger(h)?h:h.toFixed(1)} hr`;
+}
 function timeStrToMins(t){ const parts=(t||'00:00').split(':'); return (+parts[0]||0)*60+(+parts[1]||0); }
 function minsToLabel(mins){
   mins=((mins%1440)+1440)%1440;
@@ -2632,27 +2672,27 @@ function buildSlots(day, idx, locked){
     const sun=computeSchedule(SUNDAY_SEGMENTS,'sundayStart');
     const [sWake,sBath,sBreak,sTest,sLunch,sAnalysis,sApt,sDinner]=sun;
 
-    slots.push({time:sWake.label,type:'rest',task:'⏰ <b>Wake up!</b> Yoga, Fresh up & Daily Work',dur:'90 min'});
-    slots.push({time:sBath.label,type:'rest',task:'🛁 Bath, Worship, Meditation & Rest',dur:'90 min'});
+    slots.push({time:sWake.label,type:'rest',task:`<b>${escHtml(sWake.note)}</b>`,dur:fmtDur(sWake.mins)});
+    slots.push({time:sBath.label,type:'rest',task:`<b>${escHtml(sBath.note)}</b>`,dur:fmtDur(sBath.mins)});
 
     if(day.aptcarry && day.aptcarry.length){
       slots.push({time:'Before breakfast',type:'apt',task:`⏪ <b>Carried Over from last Sunday</b> — these weren't finished then, do them first:${carryOverList(day.aptcarry,locked)}`,dur:`${day.aptcarry.length} lec`});
     }
-    slots.push({time:sBreak.label,type:'rest',task:'🍳 Breakfast',dur:'90 min'});
+    slots.push({time:sBreak.label,type:'rest',task:`<b>${escHtml(sBreak.note)}</b>`,dur:fmtDur(sBreak.mins)});
     if(mockPhase){
       const n=mockNumberForIdx(idx);
-      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test</b> — every subject has now had its full Sunday test, so this and every future Sunday cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(n,locked)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
+      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test</b> — every subject has now had its full Sunday test, so this and every future Sunday cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(n,locked)}${weakChaptersPanel(locked)}`,dur:fmtDur(sTest.mins)});
     } else {
       const subjG1=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G1);
       const subjG2=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G2);
       const runG1=sundayTestRunInfo(idx,'1');
       const runG2=sundayTestRunInfo(idx,'2');
-      slots.push({time:sTest.label,type:'test',task:`📝 <b>Full Subject Test</b> — write a complete test covering every chapter of whichever subject just finished its Previous Subject Revision backlog, per group (split evenly across the Sundays that subject is active for):${testDetail(subjG1,locked,runG1)}${testDetail(subjG2,locked,runG2)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
+      slots.push({time:sTest.label,type:'test',task:`📝 <b>Full Subject Test</b> — write a complete test covering every chapter of whichever subject just finished its Previous Subject Revision backlog, per group (split evenly across the Sundays that subject is active for):${testDetail(subjG1,locked,runG1)}${testDetail(subjG2,locked,runG2)}${weakChaptersPanel(locked)}`,dur:fmtDur(sTest.mins)});
     }
-    slots.push({time:sLunch.label,type:'rest',task:'🍽️ Lunch + rest',dur:'2 hr'});
-    slots.push({time:sAnalysis.label,type:'rev',task:'📋 <b>Test Analysis</b> — log every wrong answer: concept gap / silly mistake / time pressure.',dur:'2.5 hr'});
-    slots.push({time:sApt.label,type:'apt',task:`🎯 <b>Aptitude</b>${aptSlotDetail(day,locked)}`,dur:'~105 min'});
-    slots.push({time:sDinner.label,type:'rest',task:'🍽️ Dinner + chill',dur:'3.75 hr'});
+    slots.push({time:sLunch.label,type:'rest',task:`<b>${escHtml(sLunch.note)}</b>`,dur:fmtDur(sLunch.mins)});
+    slots.push({time:sAnalysis.label,type:'rev',task:`<b>${escHtml(sAnalysis.note)}</b>`,dur:fmtDur(sAnalysis.mins)});
+    slots.push({time:sApt.label,type:'apt',task:`🎯 <b>Aptitude</b>${aptSlotDetail(day,locked)}`,dur:fmtDur(sApt.mins)});
+    slots.push({time:sDinner.label,type:'rest',task:`<b>${escHtml(sDinner.note)}</b>`,dur:fmtDur(sDinner.mins)});
     slots.push({time:minsToLabel(sDinner.end),type:'rest',task:'🌙 Sleep — non-negotiable. Memory consolidation happens now.',dur:'—'});
     return slots;
   }
@@ -2662,8 +2702,8 @@ function buildSlots(day, idx, locked){
   const wk=computeSchedule(WEEKDAY_SEGMENTS,'weekdayStart');
   const [wWake,wBath,wLec1,wBrk1,wLec2,wLunch,wLec3,wBrk2,wLec4,wWalk,wRecall,wDinner,wRevG1,wRevG2]=wk;
 
-  slots.push({time:wWake.label,type:'rest',task:'⏰ <b>Wake up!</b> Yoga, Fresh up & Daily Work',dur:'90 min'});
-  slots.push({time:wBath.label,type:'rest',task:'🛁 Bath, Worship, Meditation & Rest',dur:'60 min'});
+  slots.push({time:wWake.label,type:'rest',task:`<b>${escHtml(wWake.note)}</b>`,dur:fmtDur(wWake.mins)});
+  slots.push({time:wBath.label,type:'rest',task:`<b>${escHtml(wBath.note)}</b>`,dur:fmtDur(wBath.mins)});
 
   const carryAll=[...(day.g1carry||[]),...(day.g2carry||[])];
   if(carryAll.length){
@@ -2671,42 +2711,42 @@ function buildSlots(day, idx, locked){
   }
   if(g1[0]){ const l=g1[0];
     if(l.parttest){
-      slots.push({time:wLec1.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~90 min'});
+      slots.push({time:wLec1.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec1.mins)});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec1.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:'~90 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec1.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:fmtDur(wLec1.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wBrk1.label,type:'rest',task:'🍳 Breakfast',dur:'30 min'});
+  slots.push({time:wBrk1.label,type:'rest',task:`<b>${escHtml(wBrk1.note)}</b>`,dur:fmtDur(wBrk1.mins)});
   if(g1[1]){ const l=g1[1];
     if(l.parttest){
-      slots.push({time:wLec2.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~90 min'});
+      slots.push({time:wLec2.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec2.mins)});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec2.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:'~90 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec2.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:fmtDur(wLec2.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wLunch.label,type:'rest',task:'🍽️ Lunch + rest — skim through homework/notes of the two morning lectures.',dur:'2.5 hr'});
+  slots.push({time:wLunch.label,type:'rest',task:`<b>${escHtml(wLunch.note)}</b>`,dur:fmtDur(wLunch.mins)});
   if(g2[0]){ const l=g2[0];
     if(l.parttest){
-      slots.push({time:wLec3.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~105 min'});
+      slots.push({time:wLec3.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec3.mins)});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec3.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:'~105 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec3.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:fmtDur(wLec3.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wBrk2.label,type:'rest',task:'☕ Short break',dur:'15 min'});
+  slots.push({time:wBrk2.label,type:'rest',task:`<b>${escHtml(wBrk2.note)}</b>`,dur:fmtDur(wBrk2.mins)});
   if(g2[1]){ const l=g2[1];
     if(l.parttest){
-      slots.push({time:wLec4.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~105 min'});
+      slots.push({time:wLec4.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec4.mins)});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec4.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:'~105 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec4.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:fmtDur(wLec4.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wWalk.label,type:'rest',task:'🚶 Break / walk',dur:'30 min'});
-  slots.push({time:wRecall.label,type:'rev',task:'🧠 <b>Today\'s Lecture Recall + Revision</b> — close all notes, write everything you remember from today\'s 4 lectures, then compare.',dur:'60 min'});
-  slots.push({time:wDinner.label,type:'rest',task:'🍽️ Dinner + rest',dur:'1.75 hr'});
+  slots.push({time:wWalk.label,type:'rest',task:`<b>${escHtml(wWalk.note)}</b>`,dur:fmtDur(wWalk.mins)});
+  slots.push({time:wRecall.label,type:'rev',task:`<b>${escHtml(wRecall.note)}</b>`,dur:fmtDur(wRecall.mins)});
+  slots.push({time:wDinner.label,type:'rest',task:`<b>${escHtml(wDinner.note)}</b>`,dur:fmtDur(wDinner.mins)});
 
   // Previous Subject Revision — paced clearance of the backlog from
   // already-completed subjects (DL for Group 1, CP+DS for Group 2 today;
@@ -2725,23 +2765,23 @@ function buildSlots(day, idx, locked){
       ${revCarryOverList(revG2carry,locked)}
     </div>` : '';
   if(revG1.length || revG1carry.length){
-    slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>Previous Subject Revision — Group 1</b> — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}`,dur:'60 min'});
+    slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}`,dur:fmtDur(wRevG1.mins)});
   } else {
     const spacedG1 = spacedRevisionDetail(weakChaptersByGroup('1'), day.studyDayNum||idx, locked);
     if(spacedG1){
-      slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>Previous Subject Revision — Group 1</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}`,dur:'60 min'});
+      slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}`,dur:fmtDur(wRevG1.mins)});
     } else {
-      slots.push({time:wRevG1.label,type:'rev',task:'📋 <b>Previous Subject Revision — Group 1</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.',dur:'60 min'});
+      slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.`,dur:fmtDur(wRevG1.mins)});
     }
   }
   if(revG2.length || revG2carry.length){
-    slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>Previous Subject Revision — Group 2</b> — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}`,dur:'60 min'});
+    slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}`,dur:fmtDur(wRevG2.mins)});
   } else {
     const spacedG2 = spacedRevisionDetail(weakChaptersByGroup('2'), day.studyDayNum||idx, locked);
     if(spacedG2){
-      slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>Previous Subject Revision — Group 2</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}`,dur:'60 min'});
+      slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}`,dur:fmtDur(wRevG2.mins)});
     } else {
-      slots.push({time:wRevG2.label,type:'rev',task:'📋 <b>Previous Subject Revision — Group 2</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.',dur:'60 min'});
+      slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.`,dur:fmtDur(wRevG2.mins)});
     }
   }
   slots.push({time:minsToLabel(wRevG2.end),type:'rest',task:'🌙 Sleep — non-negotiable. Memory consolidation happens now.',dur:'—'});
@@ -3339,22 +3379,78 @@ function initSettings(){
   updateNotifyUI();
   initFirebaseSettingsUI();
 }
+// Renders one editable row for a schedule segment: time-range label
+// (read-only, since it's just computed from cumulative durations),
+// a minutes input, and either a text input (for fixed routine items)
+// or a plain read-only description (for slots whose text is generated
+// live from the lecture/test/revision queue).
+function scheduleRowHtml(seg, i, prefix, textEditableMap){
+  const editable = !!textEditableMap[seg.key];
+  const descHtml = editable
+    ? `<input type="text" id="segnote-${prefix}-${i}" value="${escAttr(seg.note)}" style="flex:1;min-width:170px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 8px;font-size:12px">`
+    : `<div style="flex:1;min-width:170px;font-size:12px;color:var(--text2)">${escHtml(seg.note)} <span style="font-size:9px;color:var(--text3)">(auto)</span></div>`;
+  return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border2);flex-wrap:wrap">
+    <div style="min-width:118px;font-family:var(--font-mono);font-size:11px;color:var(--gold)">${seg.label}</div>
+    <input type="number" min="5" step="5" id="segmin-${prefix}-${i}" value="${seg.mins}" style="width:60px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 6px;font-size:11px" title="Duration in minutes">
+    <span style="font-size:10px;color:var(--text3)">min</span>
+    ${descHtml}
+  </div>`;
+}
 function renderTemplateBoxes(){
-  const wLabels=['Wake up! Yoga, Fresh up & Daily Work','Bath, Worship, Meditation & Rest','Group 1 · Lecture 1','Breakfast','Group 1 · Lecture 2','Lunch + rest (revise homework of morning lectures)',
-    'Group 2 · Lecture 1','Short break','Group 2 · Lecture 2','Break / walk',
-    'Today\'s Lecture Recall + Revision (all 4 lectures, active recall)','Dinner + rest',
-    'Previous Subject Revision — Group 1','Previous Subject Revision — Group 2'];
   const wk=computeSchedule(WEEKDAY_SEGMENTS,'weekdayStart');
-  let wHtml=wk.map((seg,i)=>`<b>${seg.label}</b> — ${wLabels[i]}<br>`).join('');
-  wHtml+=`<b>${minsToLabel(wk[wk.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation)`;
+  let wHtml=wk.map((seg,i)=>scheduleRowHtml(seg,i,'w',WEEKDAY_SEG_TEXT_EDITABLE)).join('');
+  wHtml+=`<div style="padding:6px 0;font-size:11px;color:var(--text3)"><b style="color:var(--gold)">${minsToLabel(wk[wk.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation, not editable)</div>`;
   document.getElementById('template-weekday-box').innerHTML=wHtml;
 
-  const sLabels=['Wake up! Yoga, Fresh up & Daily Work','Bath, Worship, Meditation & Rest','Breakfast','Full Subject Test — whichever subject (per group) just finished its Previous Subject Revision backlog, tested in full (every chapter at once). Once every subject in both groups has had its turn, this becomes a Full-Length Mock Test instead, and repeats indefinitely from then on',
-    'Lunch + rest','Test Analysis (error log)','Aptitude','Dinner + chill'];
   const sun=computeSchedule(SUNDAY_SEGMENTS,'sundayStart');
-  let sHtml=sun.map((seg,i)=>`<b>${seg.label}</b> — ${sLabels[i]}<br>`).join('');
-  sHtml+=`<b>${minsToLabel(sun[sun.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation)`;
+  let sHtml=sun.map((seg,i)=>scheduleRowHtml(seg,i,'s',SUNDAY_SEG_TEXT_EDITABLE)).join('');
+  sHtml+=`<div style="padding:6px 0;font-size:11px;color:var(--text3)"><b style="color:var(--gold)">${minsToLabel(sun[sun.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation, not editable)</div>`;
   document.getElementById('template-sunday-box').innerHTML=sHtml;
+}
+// Reads every mins/note input back out of the two editable schedule
+// lists, writes the values onto the live WEEKDAY_SEGMENTS/SUNDAY_SEGMENTS
+// segment objects (which are the same array references as
+// CFG.schedule.weekday/sunday), persists CFG, and re-renders everything
+// that depends on the day's timing or wording.
+function saveScheduleTemplate(){
+  [['w',WEEKDAY_SEGMENTS,WEEKDAY_SEG_TEXT_EDITABLE],['s',SUNDAY_SEGMENTS,SUNDAY_SEG_TEXT_EDITABLE]].forEach(([prefix,segs,editableMap])=>{
+    segs.forEach((seg,i)=>{
+      const minInput=document.getElementById(`segmin-${prefix}-${i}`);
+      if(minInput){
+        const v=parseInt(minInput.value,10);
+        if(v>0) seg.mins=v;
+      }
+      if(editableMap[seg.key]){
+        const noteInput=document.getElementById(`segnote-${prefix}-${i}`);
+        if(noteInput && noteInput.value.trim()) seg.note=noteInput.value.trim();
+      }
+    });
+  });
+  CFG.schedule.weekday=WEEKDAY_SEGMENTS;
+  CFG.schedule.sunday=SUNDAY_SEGMENTS;
+  try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
+  renderTemplateBoxes();
+  renderAll();
+  scheduleNotifications();
+  const el=document.getElementById('schedule-save-status');
+  if(el){ el.textContent='✅ Schedule saved.'; setTimeout(()=>{ if(el.textContent.startsWith('✅')) el.textContent=''; },3000); }
+}
+// Restores both schedule templates to the coded defaults (durations
+// and descriptions), leaving wake-up times, progress, and everything
+// else untouched.
+function resetScheduleToDefault(){
+  WEEKDAY_SEGMENTS.length=0;
+  WEEKDAY_SEGMENTS_DEFAULT.forEach(s=>WEEKDAY_SEGMENTS.push({key:s.key,mins:s.mins,note:s.note}));
+  SUNDAY_SEGMENTS.length=0;
+  SUNDAY_SEGMENTS_DEFAULT.forEach(s=>SUNDAY_SEGMENTS.push({key:s.key,mins:s.mins,note:s.note}));
+  CFG.schedule.weekday=WEEKDAY_SEGMENTS;
+  CFG.schedule.sunday=SUNDAY_SEGMENTS;
+  try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
+  renderTemplateBoxes();
+  renderAll();
+  scheduleNotifications();
+  const el=document.getElementById('schedule-save-status');
+  if(el){ el.textContent='✅ Schedule reset to default.'; setTimeout(()=>{ if(el.textContent.startsWith('✅')) el.textContent=''; },3000); }
 }
 
 // ══════════════════════════════════════════════════════════
