@@ -50,6 +50,119 @@ body{background:
 .stat-pill.pace-behind span{color:var(--g3)}
 #stat-level-pill{color:#f5f0ff}
 #stat-level-pill span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+#stat-readiness-pill span{color:var(--gold)}
+
+/* ── EXAM READINESS BANNER ── */
+.exam-banner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.25);margin-bottom:2px}
+.exam-banner .eb-days{font-family:var(--font-mono);font-size:30px;font-weight:800;line-height:1}
+.exam-banner .eb-days-lbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.exam-banner .eb-msg{font-size:12px;color:var(--text2);flex:1;min-width:180px}
+.exam-banner .eb-msg b{color:var(--text)}
+.exam-banner .eb-readiness{text-align:left}
+.exam-banner .eb-readiness .num{font-family:var(--font-mono);font-size:20px;font-weight:800}
+.exam-banner .eb-readiness .lbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+#glance-card{margin-bottom:2px}
+
+/* ── TODAY AT A GLANCE (compact widget) ── */
+.glance-card{display:flex;flex-direction:column;gap:8px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border);font-size:11px}
+.glance-card .gc-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.glance-card .gc-row-between{justify-content:space-between}
+.glance-card .gc-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.glance-card .gc-item{display:flex;align-items:center;gap:6px;color:var(--text2);white-space:nowrap}
+.glance-card .gc-item b{color:var(--text);font-family:var(--font-mono)}
+.glance-card .gc-next{display:block;width:100%;color:var(--text2);line-height:1.45}
+.glance-card .gc-next b{color:var(--accent3)}
+.glance-toggle{cursor:pointer;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:3px 10px;font-size:10px;color:var(--text3);margin-left:auto}
+
+/* ── MILESTONE STRIP ── */
+.milestone-strip{padding:16px 20px 16px;background:var(--surface);border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
+.milestone-strip.collapsed{padding:9px 20px}
+.milestone-strip .ms-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.milestone-strip.collapsed .ms-head{margin-bottom:0}
+.ms-title{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.ms-track{display:flex;align-items:flex-start;gap:2px;overflow-x:auto}
+.ms-node{display:flex;flex-direction:column;align-items:center;min-width:96px;flex:1}
+.ms-arrow{color:var(--border2);font-size:14px;flex:0 0 auto;align-self:flex-start;margin-top:8px}
+.ms-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:2px solid var(--border2);background:var(--surface2);color:var(--text3);transition:.2s}
+.ms-node.achieved .ms-dot{background:var(--g1);border-color:var(--g1);color:#04120a}
+.ms-node.behind .ms-dot{background:var(--g3);border-color:var(--g3);color:#fff}
+.ms-node.at-risk .ms-dot{background:var(--g2);border-color:var(--g2);color:#3a2600}
+.ms-node.on-track .ms-dot{background:var(--surface2);border-color:var(--accent);color:var(--accent3)}
+.ms-node .ms-pct{font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--text);margin-top:6px}
+.ms-node .ms-date{font-size:9.5px;color:var(--text3);margin-top:2px;text-align:center;line-height:1.35}
+
+/* ── FOCUS MODE ── */
+.focus-modal .focus-card{width:min(380px,92vw);background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--border2);border-radius:18px;padding:26px 24px 20px;text-align:center;box-shadow:var(--shadow-lift);position:relative}
+.focus-close{position:absolute;top:10px;right:12px;cursor:pointer;color:var(--text3);font-size:16px;line-height:1;padding:6px}
+.focus-close:hover{color:var(--text)}
+.focus-subj{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:2px}
+.focus-lecname{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;min-height:20px;line-height:1.4}
+.focus-picker{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:12px;padding:6px 8px;margin-bottom:12px}
+.focus-ring-wrap{position:relative;width:180px;height:180px;margin:0 auto 16px}
+.focus-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.focus-ring-bg{fill:none;stroke:var(--surface3);stroke-width:10}
+.focus-ring-fg{fill:none;stroke:var(--accent3);stroke-width:10;stroke-linecap:round;stroke-dasharray:565.48;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+.focus-ring-fg.overtime{stroke:var(--g2)}
+.focus-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:30px;font-weight:800;color:var(--text)}
+.focus-presets{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.focus-presets button{background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:99px;padding:5px 14px;font-size:11px;cursor:pointer}
+.focus-presets button:hover{border-color:var(--accent3);color:var(--text)}
+.focus-controls{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+.focus-controls button{background:var(--grad-accent);border:none;color:#fff;font-weight:700;font-size:13px;padding:10px 22px;border-radius:99px;cursor:pointer}
+.focus-controls button:last-child{background:var(--surface3);color:var(--text2)}
+.focus-stats{font-size:10.5px;color:var(--text3);margin-bottom:14px}
+.focus-done-btn{width:100%;background:var(--grad-warm);border:none;color:#1a1206;font-weight:700;font-size:13px;padding:11px;border-radius:12px;cursor:pointer}
+
+/* ── SMART SPACED REVISION ── */
+.sr-row{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:6px}
+.sr-row.due{border-left:3px solid var(--g3)}
+.sr-row.new{border-left:3px solid var(--accent3)}
+.sr-row.upcoming{opacity:.6}
+.sr-info{flex:1;min-width:0}
+.sr-subj{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.sr-chapter{font-size:12.5px;color:var(--text);font-weight:600}
+.sr-meta{font-size:10px;color:var(--text3);margin-top:1px}
+.sr-rate-btns{display:flex;gap:5px;flex-shrink:0}
+.sr-rate-btns button{border:none;border-radius:6px;padding:5px 9px;font-size:10.5px;font-weight:700;cursor:pointer}
+.sr-rate-btns button.hard{background:rgba(239,68,68,.18);color:var(--g3)}
+.sr-rate-btns button.medium{background:rgba(240,166,58,.18);color:var(--g2)}
+.sr-rate-btns button.easy{background:rgba(18,185,129,.18);color:var(--g1)}
+.sr-rate-btns button:hover{filter:brightness(1.25)}
+.sr-chip{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--surface3);color:var(--text3);flex-shrink:0}
+.sr-empty{font-size:12px;color:var(--text3);text-align:center;padding:14px}
+.glance-toggle:hover{color:var(--text)}
+
+/* ── READINESS BADGE (subject cards) ── */
+.readiness-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;font-family:var(--font-mono)}
+
+/* ── SCHEDULE DURATION EDITOR ── */
+.dur-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.dur-row .dur-label{flex:1;font-size:12px}
+.dur-row .dur-time{font-family:var(--font-mono);font-size:11px;color:var(--text3);width:150px;flex-shrink:0}
+.dur-row input{width:64px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 8px;color:var(--text);font-size:12px;font-family:var(--font-mono);text-align:center}
+.dur-row input:focus{outline:none;border-color:var(--accent)}
+.dur-row .dur-unit{font-size:10px;color:var(--text3);width:28px}
+.dur-row .dur-desc-input{flex:1;min-width:0;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 8px;color:var(--text);font-size:12px;font-family:var(--font-body)}
+.dur-row .dur-desc-input:focus{outline:none;border-color:var(--accent)}
+.dur-row input:disabled{opacity:.45;cursor:not-allowed;border-color:var(--border)}
+.tpl-custom-row{background:rgba(59,130,246,.08);border-radius:var(--radius-sm);padding-left:4px;padding-right:4px}
+.tpl-add-btn{display:block;width:100%;background:transparent;border:1px dashed var(--border2);color:var(--text3);border-radius:var(--radius-sm);padding:4px;font-size:10px;cursor:pointer;margin:3px 0}
+.tpl-add-btn:hover{color:var(--accent3);border-color:var(--accent3)}
+.tpl-del-btn{background:transparent;border:none;color:var(--g3);cursor:pointer;font-size:14px;padding:2px 6px;line-height:1}
+.tpl-del-btn:hover{color:#ff6b6b}
+.tpl-locked-note{font-size:11px;color:var(--text3)}
+
+/* ── ACCESSIBILITY MODES ── */
+.a11y-large-text{font-size:16px}
+.a11y-large-text .slot-task{font-size:15px}
+.a11y-large-text .stat-pill{font-size:13px;padding:7px 14px}
+.a11y-large-text .nav-btn{font-size:14px;padding:10px 16px}
+.a11y-large-text .slot-emoji{font-size:2em}
+.a11y-reduce-motion *{transition:none!important;animation:none!important}
+.a11y-reduce-motion .insight-card:hover,.a11y-reduce-motion .ostat:hover,.a11y-reduce-motion .stat-pill:hover{transform:none!important}
+.a11y-toggle-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.a11y-toggle-row label{font-size:12px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px}
+.a11y-toggle-row input[type=checkbox]{width:16px;height:16px;cursor:pointer}
 
 /* ── UNDO TOAST ── */
 .undo-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--surface3);border:1px solid var(--border2);border-radius:99px;padding:9px 10px 9px 16px;display:flex;align-items:center;gap:12px;font-size:12px;box-shadow:var(--shadow-lift);z-index:500;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
@@ -174,6 +287,7 @@ body{background:
 .slot-row:last-child{border-bottom:none}
 .slot-time{font-family:var(--font-mono);font-size:10px;color:var(--text3)}
 .slot-task{font-size:12px;line-height:1.6;flex:1;padding:0 10px}
+.slot-emoji{font-size:1.7em;line-height:1;vertical-align:middle;margin-right:4px;display:inline-block}
 .slot-task b{color:var(--accent2)}
 .slot-dur{font-family:var(--font-mono);font-size:10px;color:var(--text3);white-space:nowrap}
 [role="checkbox"]:focus-visible,[role="button"]:focus-visible,[role="tab"]:focus-visible{outline:2px solid var(--accent3);outline-offset:2px;border-radius:4px}
@@ -292,7 +406,7 @@ body{background:
 @media(max-width:800px){.week-grid{grid-template-columns:repeat(7,minmax(90px,1fr));overflow-x:auto}}
 @media(max-width:600px){.slot-row{grid-template-columns:80px 1fr auto auto}}
 @media print{
-  .topbar,.nav,#backup-reminder,.day-nav,.week-nav button,.missed-btn,#unlock-banner{display:none!important}
+  .topbar,.nav,#backup-reminder,.day-nav,.week-nav button,.missed-btn,#unlock-banner,#exam-readiness-banner,#glance-card{display:none!important}
   body{background:#fff;color:#000}
   .pane.on{padding:0}
 }
@@ -308,10 +422,16 @@ body{background:
   <div class="stat-pill p-finish">🎯 Planned finish: <span id="stat-comp">—</span></div>
   <div class="stat-pill" id="stat-pace-pill" title="Lectures done vs. what the original plan expected by today">⚡ Pace: <span id="stat-pace">—</span></div>
   <div class="stat-pill" id="stat-actual-finish-pill" title="Projected finish date at your actual completion rate so far">🏁 Your-pace finish: <span id="stat-actual-finish">—</span></div>
-  <div class="stat-pill" style="background:var(--grad-warm)">🔥 Streak: <span id="stat-streak">—</span></div>
-  <div class="stat-pill" id="stat-exam-pill" style="display:none">🎓 GATE in: <span id="stat-exam">—</span></div>
+  <div class="stat-pill" style="background:var(--grad-warm)" title="Counts consecutive days where every lecture was watched. Previous Subject Revision slots are a bonus — leaving one unfinished won't break your streak.">🔥 Streak: <span id="stat-streak">—</span></div>
+  <div class="stat-pill" id="stat-readiness-pill" title="Blended score: lecture completion (50%), chapter-test coverage (30%), PYQ coverage (20%) — weighted by each subject's GATE weightage">🎯 Readiness: <span id="stat-readiness">—</span>%</div>
   <div class="stat-pill" id="stat-level-pill" style="background:linear-gradient(135deg,#7c3aed,#a855f7)" title="Earn XP for lectures, revisions, and tests">🏆 Level <span id="stat-level">1</span></div>
 </div>
+
+<div id="exam-readiness-banner" class="exam-banner" style="display:none"></div>
+
+<div id="glance-card" class="glance-card" style="display:none"></div>
+
+<div id="milestone-strip" style="display:none"></div>
 
 <div id="backup-reminder" style="display:none"></div>
 
@@ -336,6 +456,7 @@ body{background:
     <button id="missed-btn" class="missed-btn" onclick="toggleMissed()">😴 Mark Day Missed</button>
     <button id="unlock-btn" class="unlock-btn" onclick="toggleDayUnlock()" style="display:none"></button>
     <button onclick="exportDayICS()" title="Download this day's schedule as a .ics file to import into Google/Apple/Outlook Calendar">📅 Export Day (.ics)</button>
+    <button onclick="openFocusMode()" title="Distraction-free timer for today's next pending lecture" style="background:var(--grad-accent);color:#fff;border:none">🎯 Focus Mode</button>
   </div>
   <div class="kbd-hint">Tip: <kbd>←</kbd> <kbd>→</kbd> to change day · <kbd>T</kbd> for today · swipe left/right on mobile</div>
   <div class="info-box" style="font-size:11px"><b>Missed a day?</b> Click "Mark Day Missed" on that date — it becomes a rest day with zero lectures consumed, and every lecture originally planned for it (and all following days) automatically slides forward by one day. Click again to undo. On a future date, the same button becomes <b>"Insert Buffer Day"</b> — a deliberate planned rest day you can add anywhere ahead of schedule. Past days are locked by default — need to fix a mistake or backfill something? Navigate to that date and click "🔓 Unlock to Edit", then "🔒 Re-lock This Day" when you're done.</div>
@@ -407,7 +528,11 @@ body{background:
   <div class="info-box" style="font-size:11px;margin-bottom:10px">Ranked by how many times each chapter has ever been flagged weak — not just what's currently flagged — so real patterns stand out.</div>
   <div id="weak-frequency" style="margin-bottom:22px"></div>
 
-  <div class="sec-head"><h2>🧠 Study Tips for Effective Learning</h2></div>
+  <div class="sec-head"><h2>🧠 Smart Spaced Revision</h2></div>
+  <div class="info-box" style="font-size:11px;margin-bottom:10px">Runs alongside (doesn't replace) your fixed weekly Previous Subject Revision slots. Once a chapter's lectures are all done, rate how well you recall it — <b>Hard / Medium / Easy</b> — and it schedules its own next review date, growing further apart each time you say Easy and resetting to tomorrow if you say Hard. Purely self-paced, on top of the structured schedule.</div>
+  <div id="smart-revision-panel" style="margin-bottom:22px"></div>
+
+  <div class="sec-head"><h2>📚 Study Tips for Effective Learning</h2></div>
   <div class="insight-grid" id="insight-grid"></div>
   <div class="sec-head" style="margin-top:22px"><h2>🔥 Motivation Bank</h2></div>
   <div class="info-box">A new quote greets you on the Daily tab every day. Here's the full collection — read one whenever you need a push.</div>
@@ -467,6 +592,17 @@ body{background:
   </div>
 
   <div style="margin-top:20px">
+    <div class="sec-head"><h2>♿ Accessibility</h2></div>
+    <div class="info-box">These apply instantly across the whole tracker and are remembered on this device.</div>
+    <div class="a11y-toggle-row">
+      <label><input type="checkbox" id="a11y-large-text" onchange="toggleLargeText()"> 🔎 Large Text — bigger type and emoji throughout the app</label>
+    </div>
+    <div class="a11y-toggle-row">
+      <label><input type="checkbox" id="a11y-reduce-motion" onchange="toggleReduceMotion()"> 🧘 Reduce Motion — turn off hover/slide animations</label>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
     <div class="sec-head"><h2>↺ Reset</h2></div>
     <div class="info-box">Settings (like wake-up time) and progress are saved in <i>this browser</i>, separately from the HTML file. If a value looks stuck or wrong — e.g. wake-up time showing something you didn't set — it's almost always old saved data in this browser, not a broken file. Use the buttons below to clear it.</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
@@ -477,15 +613,18 @@ body{background:
   </div>
 
   <div style="margin-top:20px">
-    <div class="sec-head"><h2>📋 Edit Daily Schedule (Mon–Sat)</h2></div>
-    <div class="info-box" style="font-size:11px">Edit the duration of each slot (in minutes) and, where the text is a fixed routine item (wake-up, meals, breaks, walk, recall, revision label), its description too. Slots marked "auto" show live lecture/test content on the Daily tab, so only their duration can be changed here — the wording there is generated from your lecture queue.</div>
-    <div id="template-weekday-box" style="margin-top:8px"></div>
-    <div class="sec-head" style="margin-top:16px"><h2>📋 Edit Sunday Schedule — own clock, full subject test day</h2></div>
-    <div id="template-sunday-box" style="margin-top:8px"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px">
-      <button class="save-btn" onclick="saveScheduleTemplate()">💾 Save Daily Schedule</button>
-      <button class="save-btn" style="background:var(--surface2);color:var(--text);box-shadow:none;border:1px solid var(--border)" onclick="resetScheduleToDefault()">↺ Reset Schedule to Default</button>
-      <span id="schedule-save-status" style="font-size:11px;color:var(--text3)"></span>
+    <div class="sec-head"><h2>📋 Daily Time Template (Mon–Sat)</h2></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="save-btn" id="tpl-edit-toggle-btn" style="background:var(--surface2);color:var(--text);box-shadow:none;border:1px solid var(--border)" onclick="toggleTemplateEdit()">🔓 Enable Editing</button>
+      <span class="tpl-locked-note" id="tpl-locked-note">Locked by default so nothing changes by accident. Unlock to edit descriptions or durations, or to add/remove slots.</span>
+    </div>
+    <div id="template-weekday-box"></div>
+    <div class="sec-head" style="margin-top:16px"><h2>📋 Sunday Time Template — own clock, full subject test day</h2></div>
+    <div id="template-sunday-box"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
+      <button class="save-btn" onclick="saveDurationOverrides()">💾 Save Template</button>
+      <button class="save-btn" style="background:var(--surface2);color:var(--text);box-shadow:none;border:1px solid var(--border)" onclick="resetDurationsToDefault()">↺ Reset Template to Default</button>
+      <span id="dur-status" style="font-size:11px;color:var(--text3)"></span>
     </div>
   </div>
 </div>
@@ -494,9 +633,22 @@ body{background:
 // ══════════════════════════════════════════════════════════
 // CONFIG (editable via Settings)
 // ══════════════════════════════════════════════════════════
-let CFG = { start: '2026-07-13', examDate: '', times:{weekdayStart:'05:00', sundayStart:'05:00'}, notify:false };
-try { const s=localStorage.getItem('gateCFG2'); if(s) CFG=Object.assign({times:{weekdayStart:'05:00',sundayStart:'05:00'},notify:false}, JSON.parse(s)); } catch(e){}
+let CFG = { start: '2026-07-13', examDate: '', times:{weekdayStart:'05:00', sundayStart:'05:00'}, notify:false, durOverrides:{weekday:{}, sunday:{}}, labelOverrides:{weekday:{}, sunday:{}}, customSlots:{weekday:[], sunday:[]} };
+try { const s=localStorage.getItem('gateCFG2'); if(s) CFG=Object.assign({times:{weekdayStart:'05:00',sundayStart:'05:00'},notify:false,durOverrides:{weekday:{},sunday:{}},labelOverrides:{weekday:{},sunday:{}},customSlots:{weekday:[],sunday:[]}}, JSON.parse(s)); } catch(e){}
 if(!CFG.times) CFG.times={weekdayStart:'05:00', sundayStart:'05:00'};
+if(!CFG.durOverrides) CFG.durOverrides={weekday:{}, sunday:{}};
+if(!CFG.durOverrides.weekday) CFG.durOverrides.weekday={};
+if(!CFG.durOverrides.sunday) CFG.durOverrides.sunday={};
+if(!CFG.labelOverrides) CFG.labelOverrides={weekday:{}, sunday:{}};
+if(!CFG.labelOverrides.weekday) CFG.labelOverrides.weekday={};
+if(!CFG.labelOverrides.sunday) CFG.labelOverrides.sunday={};
+if(!CFG.customSlots) CFG.customSlots={weekday:[], sunday:[]};
+if(!CFG.customSlots.weekday) CFG.customSlots.weekday=[];
+if(!CFG.customSlots.sunday) CFG.customSlots.sunday=[];
+// Locked by default every load — editing the daily template must be
+// explicitly unlocked each session via the Settings toggle, so it can
+// never be changed by an accidental tap.
+let templateEditUnlocked=false;
 
 // ══════════════════════════════════════════════════════════
 // ACCESSIBILITY HELPERS
@@ -545,66 +697,34 @@ try { const s=localStorage.getItem('gateFBCfg'); if(s) FBCFG=Object.assign(FBCFG
 // in Settings). Shifting the anchor shifts every slot after it — no
 // code edits needed to move the whole schedule earlier or later.
 // ══════════════════════════════════════════════════════════
-const WEEKDAY_SEGMENTS_DEFAULT = [
-  {key:'wake',   mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work'},
-  {key:'bath',   mins:60,  note:'🛁 Bath, Worship, Meditation & Rest'},
-  {key:'lec1',   mins:90,  note:'Group 1 · Lecture 1'},
-  {key:'brk1',   mins:30,  note:'🍳 Breakfast time'},
-  {key:'lec2',   mins:90,  note:'Group 1 · Lecture 2'},
-  {key:'lunch',  mins:150, note:'🍽️ Lunch + rest — skim through homework/notes of the two morning lectures.'},
-  {key:'lec3',   mins:105, note:'Group 2 · Lecture 1'},
-  {key:'brk2',   mins:15,  note:'☕ Short break'},
-  {key:'lec4',   mins:105, note:'Group 2 · Lecture 2'},
-  {key:'walk',   mins:30,  note:'🚶 Break / walk'},
-  {key:'recall', mins:60,  note:'🧠 Today\'s Lecture Recall + Revision — close all notes, write everything you remember from today\'s 4 lectures, then compare.'},
-  {key:'dinner', mins:105, note:'🍽️ Dinner + rest'},
-  {key:'revG1',  mins:60,  note:'Previous Subject Revision — Group 1'},
-  {key:'revG2',  mins:60,  note:'Previous Subject Revision — Group 2'},
+const WEEKDAY_SEGMENTS = [
+  {key:'wake',     mins:30,  note:'⏰ Wake up! Fresh up'},
+  {key:'lec1',     mins:105, note:'⏰ Group 1 — Lecture 1 starts now'},
+  {key:'bath',     mins:45,  note:'🛁 Bath, Worship, Meditation & Rest'},
+  {key:'yoga',     mins:50,  note:'🧘 Yoga & Rest'},
+  {key:'brk1',     mins:40,  note:'🥣🌱 Breakfast time'},
+  {key:'lec2',     mins:90,  note:'⏰ Group 1 — Lecture 2 starts now'},
+  {key:'recallG1', mins:45,  note:'🧠 Today\'s G1 Lecture Recall + DPP/Workbook'},
+  {key:'lunch',    mins:135, note:'🍽️ Lunch + rest'},
+  {key:'lec3',     mins:105, note:'⏰ Group 2 — Lecture 1 starts now'},
+  {key:'brk2',     mins:15,  note:'☕ Short break'},
+  {key:'lec4',     mins:105, note:'⏰ Group 2 — Lecture 2 starts now'},
+  {key:'walk',     mins:30,  note:'🚶 Break / walk'},
+  {key:'recallG2', mins:45,  note:'🧠 Today\'s G2 Lecture Recall + DPP/Workbook'},
+  {key:'dinner',   mins:90,  note:'🍽️ Dinner + rest'},
+  {key:'revG1',    mins:60,  note:'📋 Previous Subject Revision — Group 1'},
+  {key:'revG2',    mins:60,  note:'📋 Previous Subject Revision — Group 2'},
 ];
-const SUNDAY_SEGMENTS_DEFAULT = [
-  {key:'wake',      mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work'},
+const SUNDAY_SEGMENTS = [
+  {key:'wake',      mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work time'},
   {key:'bath',      mins:90,  note:'🛁 Bath, Worship, Meditation & Rest'},
   {key:'breakfast', mins:90,  note:'🍳 Breakfast time'},
-  {key:'test',      mins:180, note:'Full Subject Test / Mock Test (auto)'},
+  {key:'test',      mins:180, note:'📝 Test time — Full Subject Test / Mock Test'},
   {key:'lunch',     mins:120, note:'🍽️ Lunch + rest'},
-  {key:'analysis',  mins:150, note:'📋 Test Analysis — log every wrong answer: concept gap / silly mistake / time pressure.'},
-  {key:'apt',       mins:105, note:'Aptitude (auto)'},
+  {key:'analysis',  mins:150, note:'📋 Test Analysis time'},
+  {key:'apt',       mins:105, note:'🎯 Aptitude time'},
   {key:'dinner',    mins:225, note:'🍽️ Dinner + chill'},
 ];
-// Which segment keys allow editing the *description* text from Settings
-// (the rest allow editing duration only, since their on-screen text is
-// generated from your live lecture/test/revision queue, not free text).
-const WEEKDAY_SEG_TEXT_EDITABLE = {wake:1,bath:1,brk1:1,lunch:1,brk2:1,walk:1,recall:1,dinner:1};
-const SUNDAY_SEG_TEXT_EDITABLE  = {wake:1,bath:1,breakfast:1,lunch:1,analysis:1,dinner:1};
-// Merge any saved overrides (by key) on top of the coded defaults, so
-// code updates that add/rename segments still show up, and only mins/
-// note actually get overridden per key.
-function mergeSegs(defaults, saved){
-  const map={};
-  if(Array.isArray(saved)) saved.forEach(s=>{ if(s && s.key) map[s.key]=s; });
-  return defaults.map(d=>{
-    const ov=map[d.key];
-    const mins = (ov && typeof ov.mins==='number' && ov.mins>0) ? ov.mins : d.mins;
-    const note = (ov && typeof ov.note==='string' && ov.note.trim()) ? ov.note : d.note;
-    return {key:d.key, mins, note};
-  });
-}
-if(!CFG.schedule) CFG.schedule={};
-CFG.schedule.weekday = mergeSegs(WEEKDAY_SEGMENTS_DEFAULT, CFG.schedule.weekday);
-CFG.schedule.sunday  = mergeSegs(SUNDAY_SEGMENTS_DEFAULT, CFG.schedule.sunday);
-// Live segment arrays — same references as CFG.schedule.weekday/sunday,
-// so editing/saving in Settings mutates these in place and every place
-// below that reads WEEKDAY_SEGMENTS/SUNDAY_SEGMENTS picks it up.
-const WEEKDAY_SEGMENTS = CFG.schedule.weekday;
-const SUNDAY_SEGMENTS = CFG.schedule.sunday;
-function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function escAttr(s){ return escHtml(s).replace(/"/g,'&quot;'); }
-function fmtDur(mins){
-  if(mins==null || isNaN(mins)) return '—';
-  if(mins<60) return `${mins} min`;
-  const h=mins/60;
-  return `${Number.isInteger(h)?h:h.toFixed(1)} hr`;
-}
 function timeStrToMins(t){ const parts=(t||'00:00').split(':'); return (+parts[0]||0)*60+(+parts[1]||0); }
 function minsToLabel(mins){
   mins=((mins%1440)+1440)%1440;
@@ -615,11 +735,68 @@ function minsToLabel(mins){
 }
 function computeSchedule(segments, startKey){
   let cur=timeStrToMins(CFG.times[startKey]);
+  const ovKey = startKey==='weekdayStart' ? 'weekday' : 'sunday';
+  const overrides = (CFG.durOverrides && CFG.durOverrides[ovKey]) || {};
   return segments.map(seg=>{
-    const start=cur, end=cur+seg.mins;
+    const mins = (overrides[seg.key]!=null && overrides[seg.key]>0) ? overrides[seg.key] : seg.mins;
+    const start=cur, end=cur+mins;
     cur=end;
-    return Object.assign({}, seg, {start, end, label:`${minsToLabel(start)} – ${minsToLabel(end)}`});
+    return Object.assign({}, seg, {mins, start, end, label:`${minsToLabel(start)} – ${minsToLabel(end)}`});
   });
+}
+// Default human-readable descriptions for each fixed slot, in the same
+// order as WEEKDAY_SEGMENTS / SUNDAY_SEGMENTS. Used as the starting
+// value shown in the Settings editor, and as the fallback whenever no
+// custom description has been saved for that slot.
+const WEEKDAY_LABELS=['Wake up! Fresh up','Group 1 · Lecture 1','Bath, Worship, Meditation & Rest','Yoga & Rest','Breakfast','Group 1 · Lecture 2',
+    'Today\'s G1 Lecture Recall + DPP/Workbook','Lunch + rest (revise homework of morning lectures)',
+    'Group 2 · Lecture 1','Short break','Group 2 · Lecture 2','Break / walk',
+    'Today\'s G2 Lecture Recall + DPP/Workbook','Dinner + rest',
+    'Previous Subject Revision — Group 1','Previous Subject Revision — Group 2'];
+const SUNDAY_LABELS=['Wake up! Yoga, Fresh up & Daily Work','Bath, Worship, Meditation & Rest','Breakfast','Full Subject Test — whichever subject (per group) just finished its Previous Subject Revision backlog, tested in full (every chapter at once). Once every subject in both groups has had its turn, this becomes a Full-Length Mock Test instead, and repeats indefinitely from then on',
+    'Lunch + rest','Test Analysis (error log)','Aptitude','Dinner + chill'];
+// Returns a saved custom description for a fixed slot if the user has
+// edited one, else the given default (which may contain HTML/emoji) —
+// used everywhere the actual Today page renders a slot's text, so an
+// edit made in Settings shows up on the real schedule.
+function slotDesc(scope, key, defaultHtml){
+  const ov = CFG.labelOverrides && CFG.labelOverrides[scope] && CFG.labelOverrides[scope][key];
+  return (ov!=null && ov!=='') ? ov : defaultHtml;
+}
+// Like computeSchedule, but also weaves in any user-inserted custom
+// slots (CFG.customSlots[scope]) on the same continuous timeline, so a
+// custom slot's duration correctly pushes every slot after it later —
+// on both the Settings preview and the real Today page. `base` keeps
+// the exact same shape/order as computeSchedule's output (so existing
+// positional destructuring like `const [wWake,wBath,...]=wk` still
+// works untouched); `customs` is the separate list of inserted slots,
+// each carrying the index of the fixed slot it was inserted after
+// (-1 = before the very first slot).
+function computeScheduleWithCustom(scope){
+  const segments = scope==='weekday' ? WEEKDAY_SEGMENTS : SUNDAY_SEGMENTS;
+  const startKey = scope==='weekday' ? 'weekdayStart' : 'sundayStart';
+  const labels = scope==='weekday' ? WEEKDAY_LABELS : SUNDAY_LABELS;
+  const durOv = (CFG.durOverrides && CFG.durOverrides[scope]) || {};
+  const labelOv = (CFG.labelOverrides && CFG.labelOverrides[scope]) || {};
+  const customs = ((CFG.customSlots && CFG.customSlots[scope]) || []).slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  let cur = timeStrToMins(CFG.times[startKey]);
+  const base=[], customsOut=[];
+  const emitCustomsAfter=(afterIndex)=>{
+    customs.filter(c=>c.afterIndex===afterIndex).forEach(c=>{
+      const mins=Math.max(5, parseInt(c.mins,10)||15);
+      const start=cur, end=cur+mins; cur=end;
+      customsOut.push({id:c.id, afterIndex, mins, start, end, label:`${minsToLabel(start)} – ${minsToLabel(end)}`, desc:c.desc||'Custom slot'});
+    });
+  };
+  emitCustomsAfter(-1);
+  segments.forEach((seg,i)=>{
+    const mins=(durOv[seg.key]!=null && durOv[seg.key]>0)?durOv[seg.key]:seg.mins;
+    const start=cur, end=cur+mins; cur=end;
+    const desc = (labelOv[seg.key]!=null && labelOv[seg.key]!=='') ? labelOv[seg.key] : labels[i];
+    base.push(Object.assign({}, seg, {mins, start, end, label:`${minsToLabel(start)} – ${minsToLabel(end)}`, desc}));
+    emitCustomsAfter(i);
+  });
+  return {base, customs:customsOut};
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1071,6 +1248,115 @@ function weakChaptersPanel(locked){
   </div>`;
 }
 // ══════════════════════════════════════════════════════════
+// SMART SPACED REVISION (SM-2 style, additive layer)
+// ------------------------------------------------------------
+// Runs alongside the fixed weekly "Previous Subject Revision" slots
+// above — doesn't touch or replace that scheduling engine at all.
+// Once every lecture in a chapter is done, it becomes eligible here.
+// Rating it Hard/Medium/Easy after a self-test schedules its own next
+// review date: Hard resets to tomorrow and softens the ease factor,
+// Medium nudges the interval up modestly, Easy grows the interval by
+// the ease factor (so well-known chapters get reviewed less often).
+// Purely derived from state.srData — safe to ignore entirely if
+// never used, and doesn't affect anything else in the tracker.
+// ══════════════════════════════════════════════════════════
+function srKey(subj,chapter){ return subj+'|SR|'+chapter; }
+function chapterFullyDone(subj,chapter){
+  const chDef=(CHAPTERS[subj]||[]).find(c=>c[0]===chapter);
+  if(!chDef) return false;
+  const n=chDef[1];
+  for(let i=1;i<=n;i++){ if(!isDone(subj,chapter,i)) return false; }
+  return true;
+}
+function computeSmartRevisionLists(){
+  const t=today();
+  const all=[...G1_ALL_CHAPTERS, ...G2_ALL_CHAPTERS];
+  const due=[], upcoming=[];
+  all.forEach(({subj,chapter})=>{
+    if(!chapterFullyDone(subj,chapter)) return;
+    const k=srKey(subj,chapter);
+    const rec=(state.srData && state.srData[k]) || null;
+    if(!rec){ due.push({subj,chapter,rec:null,isNew:true}); }
+    else if(rec.nextDue<=t){ due.push({subj,chapter,rec,isNew:false}); }
+    else { upcoming.push({subj,chapter,rec}); }
+  });
+  due.sort((a,b)=>{
+    if(a.isNew && !b.isNew) return 1;
+    if(!a.isNew && b.isNew) return -1;
+    if(!a.isNew && !b.isNew) return a.rec.nextDue.localeCompare(b.rec.nextDue);
+    return 0;
+  });
+  upcoming.sort((a,b)=>a.rec.nextDue.localeCompare(b.rec.nextDue));
+  return {due, upcoming};
+}
+function rateSpacedRevision(subj,chapter,rating){
+  if(!state.srData) state.srData={};
+  const k=srKey(subj,chapter);
+  let rec=state.srData[k] || {ease:2.5, interval:0, reps:0};
+  if(rating==='hard'){
+    rec.ease=Math.max(1.3, rec.ease-0.2);
+    rec.interval=1; rec.reps=0;
+  } else if(rating==='medium'){
+    rec.interval = rec.reps===0 ? 3 : Math.max(1,Math.round(rec.interval*1.2));
+    rec.reps++;
+  } else {
+    rec.ease=Math.min(3.2, rec.ease+0.15);
+    rec.interval = rec.reps===0 ? 6 : Math.max(1,Math.round(rec.interval*rec.ease));
+    rec.reps++;
+  }
+  rec.lastRating=rating;
+  rec.lastReviewed=today();
+  const dd=new Date(today()+'T00:00:00'); dd.setDate(dd.getDate()+rec.interval);
+  rec.nextDue=localISO(dd);
+  state.srData[k]=rec;
+  saveState();
+  renderSmartRevision();
+}
+function renderSmartRevision(){
+  const el=document.getElementById('smart-revision-panel');
+  if(!el) return;
+  const {due, upcoming}=computeSmartRevisionLists();
+  if(!due.length && !upcoming.length){
+    el.innerHTML=`<div class="sr-empty">No fully-completed chapters yet — finish a chapter's lectures and it'll show up here for spaced revision.</div>`;
+    return;
+  }
+  let html='';
+  html += due.map(d=>{
+    const sm=SUBJ_META[d.subj]||{name:d.subj,color:'var(--accent)'};
+    const chEsc=d.chapter.replace(/'/g,"\\'");
+    const metaTxt = d.isNew ? 'Never rated — start spaced revision' : `Last: ${d.rec.lastRating} · was due ${fmtDate(d.rec.nextDue).split(',')[0]}`;
+    return `<div class="sr-row ${d.isNew?'new':'due'}">
+      <div class="sr-info">
+        <div class="sr-subj" style="color:${sm.color}">${sm.name}</div>
+        <div class="sr-chapter">${d.chapter}</div>
+        <div class="sr-meta">${metaTxt}</div>
+      </div>
+      <div class="sr-rate-btns">
+        <button class="hard" onclick="rateSpacedRevision('${d.subj}','${chEsc}','hard')">😵 Hard</button>
+        <button class="medium" onclick="rateSpacedRevision('${d.subj}','${chEsc}','medium')">🙂 Medium</button>
+        <button class="easy" onclick="rateSpacedRevision('${d.subj}','${chEsc}','easy')">😎 Easy</button>
+      </div>
+    </div>`;
+  }).join('');
+  if(upcoming.length){
+    html += `<div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:12px 0 6px">Upcoming</div>`;
+    html += upcoming.slice(0,8).map(u=>{
+      const sm=SUBJ_META[u.subj]||{name:u.subj,color:'var(--accent)'};
+      const daysAway=Math.max(0,Math.round((new Date(u.rec.nextDue+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000));
+      return `<div class="sr-row upcoming">
+        <div class="sr-info">
+          <div class="sr-subj" style="color:${sm.color}">${sm.name}</div>
+          <div class="sr-chapter">${u.chapter}</div>
+          <div class="sr-meta">Due ${fmtDate(u.rec.nextDue).split(',')[0]} · last: ${u.rec.lastRating}</div>
+        </div>
+        <div class="sr-chip">in ${daysAway}d</div>
+      </div>`;
+    }).join('');
+  }
+  el.innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════════
 // SPACED PRIORITY REVISION
 // ------------------------------------------------------------
 // Whenever a group's "Previous Subject Revision" backlog is fully
@@ -1449,8 +1735,13 @@ const INSIGHTS=[
 // ══════════════════════════════════════════════════════════
 // STATE (checkbox completion tracking)
 // ══════════════════════════════════════════════════════════
-let state = { done:{}, missed:{}, revDone:{}, testDone:{}, unlocked:{}, pyqDone:{}, completionLocked:{}, motivShown:{}, paceLog:{}, weakCount:{}, badgesShown:{} };
-try { const s=localStorage.getItem('gateState2'); if(s) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},paceLog:{},weakCount:{},badgesShown:{}},JSON.parse(s)); } catch(e){}
+let state = { done:{}, missed:{}, revDone:{}, testDone:{}, unlocked:{}, pyqDone:{}, completionLocked:{}, motivShown:{}, paceLog:{}, weakCount:{}, badgesShown:{}, focusLog:{}, srData:{}, uiPrefs:{largeText:false, reduceMotion:false, glanceCollapsed:false, milestoneCollapsed:false} };
+try { const s=localStorage.getItem('gateState2'); if(s) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},paceLog:{},weakCount:{},badgesShown:{},focusLog:{},srData:{},uiPrefs:{largeText:false,reduceMotion:false,glanceCollapsed:false,milestoneCollapsed:false}},JSON.parse(s)); } catch(e){}
+if(!state.focusLog) state.focusLog={};
+if(!state.srData) state.srData={};
+if(!state.uiPrefs) state.uiPrefs={largeText:false,reduceMotion:false,glanceCollapsed:false,milestoneCollapsed:false};
+if(typeof state.uiPrefs.milestoneCollapsed==='undefined') state.uiPrefs.milestoneCollapsed=false;
+if(!state.uiPrefs) state.uiPrefs={largeText:false, reduceMotion:false, glanceCollapsed:false};
 // paceLog is a date → cumulative-lectures-done snapshot, written once per
 // save for *today's* date only. It's what powers the actual-progress line
 // on the Insights pace chart — since state.done itself has no timestamps,
@@ -1831,7 +2122,7 @@ async function pullFromCloud(){
     const data=doc.data();
     const stamp = data.updatedAt ? new Date(data.updatedAt).toLocaleString() : 'unknown time';
     if(!confirm('Replace this device\'s progress with the cloud version from '+stamp+'? This overwrites local data on THIS device — export a local backup first if unsure.')){ setFbStatus('Pull cancelled.'); return; }
-    if(data.state) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{}}, data.state);
+    if(data.state) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{},focusLog:{},srData:{}}, data.state);
     if(data.cfg) CFG=Object.assign(CFG, data.cfg);
     try{ localStorage.setItem('gateState2',JSON.stringify(state)); }catch(e){}
     try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
@@ -1929,6 +2220,15 @@ function importBackup(evt){
 // files via jsPDF, instead of relying on the browser's print dialog.
 // ══════════════════════════════════════════════════════════
 function stripHtml(s){ return (s||'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim(); }
+function truncateAtWord(str, max){
+  if(!str || str.length<=max) return str||'';
+  const cut=str.slice(0,max);
+  const lastSpace=cut.lastIndexOf(' ');
+  return (lastSpace>max*0.6 ? cut.slice(0,lastSpace) : cut).trim()+'…';
+}
+function bigEmoji(html){
+  return (html||'').replace(/^((?:\p{Extended_Pictographic}\uFE0F?\u200d?)+)(\s*)/u, '<span class="slot-emoji">$1</span>$2');
+}
 function pdfAddWrapped(doc, text, x, y, maxW, lineH){
   const lines=doc.splitTextToSize(text, maxW);
   lines.forEach(line=>{
@@ -2225,6 +2525,243 @@ function actualPaceFinishDate(){
 function planIdx(date){ return PLAN.findIndex(p=>p.date===date); }
 
 // ══════════════════════════════════════════════════════════
+// SYLLABUS MILESTONES — auto-generated 25/50/75/100% checkpoints.
+// Each milestone's "planned" date is read straight off the plan's own
+// cumulative-lecture trajectory (same series the pace chart uses).
+// Status compares that planned date against either an already-logged
+// achievement (found in paceLog snapshots) or, if not yet reached, a
+// projection built from your actual completion rate so far — so you
+// get an honest "will I hit this on time?" flag instead of just a date.
+// ══════════════════════════════════════════════════════════
+function computeMilestones(){
+  const total=totalLecs();
+  if(!total) return [];
+  const done=doneLecs();
+  const t=today();
+  let cum=0; const series=[];
+  for(const p of PLAN){
+    if(p.dayType==='study') cum += (p.g1?p.g1.filter(l=>!l.parttest).length:0)+(p.g2?p.g2.filter(l=>!l.parttest).length:0);
+    else if(p.dayType==='sun') cum += (p.apt?p.apt.length:0);
+    series.push({date:p.date, cum});
+    if(cum>=total) break;
+  }
+  const paceDates=Object.keys(state.paceLog).sort();
+  const elapsed=Math.max(1, daysFromStart());
+  const rate=done/elapsed;
+  return [0.25,0.5,0.75,1].map(pct=>{
+    const target=Math.max(1,Math.ceil(total*pct));
+    const plannedHit=series.find(s=>s.cum>=target);
+    const plannedDate=plannedHit?plannedHit.date:null;
+    const achieved=done>=target;
+    let achievedDate=null;
+    if(achieved){
+      const hit=paceDates.find(d=>state.paceLog[d]>=target);
+      achievedDate=hit||t;
+    }
+    let projectedDate=null;
+    if(!achieved && rate>0){
+      const daysNeeded=Math.ceil((target-done)/rate);
+      const dd=new Date(t+'T00:00:00'); dd.setDate(dd.getDate()+daysNeeded);
+      projectedDate=localISO(dd);
+    }
+    let status='on-track';
+    if(achieved) status='achieved';
+    else if(plannedDate && t>plannedDate) status='behind';
+    else if(plannedDate && projectedDate && projectedDate>plannedDate) status='at-risk';
+    return {pct:Math.round(pct*100), target, plannedDate, achieved, achievedDate, projectedDate, status};
+  });
+}
+
+function renderMilestones(){
+  const strip=document.getElementById('milestone-strip');
+  if(!strip) return;
+  const ms=computeMilestones();
+  if(!ms.length){ strip.style.display='none'; return; }
+  strip.style.display='block';
+  strip.className='milestone-strip'+(state.uiPrefs.milestoneCollapsed?' collapsed':'');
+  if(state.uiPrefs.milestoneCollapsed){
+    const next=ms.find(m=>!m.achieved)||ms[ms.length-1];
+    const nextTxt=next.achieved ? '✅ syllabus complete' : (next.plannedDate?'planned '+fmtDate(next.plannedDate).split(',')[0]:'—');
+    strip.innerHTML=`<div class="ms-head"><span class="ms-title">🏁 Milestones</span>
+      <span class="gc-item">Next: <b>${next.pct}%</b> — ${nextTxt}</span>
+      <span class="glance-toggle" onclick="toggleMilestoneStrip()">▸ expand</span></div>`;
+    return;
+  }
+  const nodes=ms.map((m,i)=>{
+    let dateHtml;
+    if(m.achieved){
+      dateHtml=`✅ ${m.achievedDate?fmtDate(m.achievedDate).split(',')[0]:'Achieved'}`;
+    } else if(m.status==='behind'){
+      dateHtml=`⚠️ was due ${m.plannedDate?fmtDate(m.plannedDate).split(',')[0]:'—'}`;
+    } else if(m.status==='at-risk'){
+      dateHtml=`⏳ plan: ${fmtDate(m.plannedDate).split(',')[0]}<br>~${fmtDate(m.projectedDate).split(',')[0]} at your pace`;
+    } else {
+      dateHtml=`⏳ due ${m.plannedDate?fmtDate(m.plannedDate).split(',')[0]:'—'}`;
+    }
+    const node=`<div class="ms-node ${m.status}">
+      <div class="ms-dot">${m.achieved?'✓':m.pct+'%'}</div>
+      <div class="ms-pct">${m.target} lecs</div>
+      <div class="ms-date">${dateHtml}</div>
+    </div>`;
+    return i<ms.length-1 ? node+'<div class="ms-arrow">→</div>' : node;
+  }).join('');
+  strip.innerHTML=`<div class="ms-head"><span class="ms-title">🏁 Syllabus Milestones</span><span class="glance-toggle" onclick="toggleMilestoneStrip()">▾ collapse</span></div>
+    <div class="ms-track">${nodes}</div>`;
+}
+function toggleMilestoneStrip(){
+  state.uiPrefs.milestoneCollapsed=!state.uiPrefs.milestoneCollapsed;
+  saveState(); renderMilestones();
+}
+
+// ══════════════════════════════════════════════════════════
+// FOCUS MODE — a distraction-free full-screen-style overlay that walks
+// through today's still-pending lectures one at a time with a circular
+// timer (defaults to 25 min, presets for 45/60). Minutes actually spent
+// are logged per-lecture into state.focusLog (purely additive, never
+// blocks anything else) so a future "planned vs actual time" view has
+// real data to work with. Part Syllabus Test slots are skipped here —
+// they use their own status-cycle UI, not a plain done/undone toggle.
+// ══════════════════════════════════════════════════════════
+let focusState={ items:[], curIdx:0, targetSecs:25*60, elapsedSecs:0, running:false, timerId:null };
+const FOCUS_RING_CIRC=565.48;
+
+function todaysPendingFocusItems(){
+  const idx=planIdx(today());
+  if(idx<0) return [];
+  const day=PLAN[idx];
+  if(day.dayType!=='study') return [];
+  const out=[];
+  [day.g1carry, day.g1, day.g2carry, day.g2].forEach(arr=>{
+    (arr||[]).forEach(l=>{
+      if(l.parttest) return;
+      if(!isDone(l.subj,l.chapter,l.lecNum)) out.push({subj:l.subj, chapter:l.chapter, lecNum:l.lecNum, chTotal:l.chTotal});
+    });
+  });
+  return out;
+}
+
+function openFocusMode(){
+  focusState.items=todaysPendingFocusItems();
+  focusState.curIdx=0;
+  focusState.targetSecs=25*60;
+  focusState.elapsedSecs=0;
+  focusState.running=false;
+  clearInterval(focusState.timerId);
+  document.getElementById('focus-modal').classList.add('show');
+  document.addEventListener('keydown', focusKeyHandler);
+  renderFocusModal();
+}
+function focusKeyHandler(e){ if(e.key==='Escape') requestCloseFocusMode(); }
+
+function renderFocusModal(){
+  const items=focusState.items;
+  const picker=document.getElementById('focus-item-picker');
+  const doneBtn=document.getElementById('focus-done-btn');
+  const subjEl=document.getElementById('focus-subj');
+  const nameEl=document.getElementById('focus-lecname');
+  if(!items.length){
+    subjEl.textContent='🎉 All caught up';
+    subjEl.style.color='var(--g1)';
+    nameEl.textContent="Nothing pending for today — this can still be a free study/revision timer.";
+    picker.style.display='none';
+    doneBtn.style.display='none';
+  } else {
+    const cur=items[focusState.curIdx];
+    const sm=SUBJ_META[cur.subj]||{name:cur.subj,color:'var(--accent)'};
+    subjEl.textContent=sm.name;
+    subjEl.style.color=sm.color;
+    nameEl.innerHTML=lecLabel(cur);
+    doneBtn.style.display='';
+    if(items.length>1){
+      picker.style.display='';
+      picker.innerHTML=items.map((it,i)=>`<option value="${i}" ${i===focusState.curIdx?'selected':''}>${stripHtml(lecLabel(it))}</option>`).join('');
+    } else {
+      picker.style.display='none';
+    }
+  }
+  updateFocusRing();
+}
+function switchFocusItem(v){
+  pauseFocusTimer();
+  focusState.curIdx=parseInt(v,10)||0;
+  focusState.elapsedSecs=0;
+  renderFocusModal();
+}
+function setFocusPreset(mins){ focusState.targetSecs=mins*60; updateFocusRing(); }
+function toggleFocusTimer(){ focusState.running ? pauseFocusTimer() : startFocusTimer(); }
+function startFocusTimer(){
+  if(focusState.running) return;
+  focusState.running=true;
+  const btn=document.getElementById('focus-startpause'); if(btn) btn.textContent='⏸ Pause';
+  focusState.timerId=setInterval(()=>{
+    focusState.elapsedSecs++;
+    updateFocusRing();
+    if(focusState.elapsedSecs===focusState.targetSecs){ try{playAlertBeep();}catch(e){} }
+  },1000);
+}
+function pauseFocusTimer(){
+  focusState.running=false;
+  clearInterval(focusState.timerId);
+  const btn=document.getElementById('focus-startpause'); if(btn) btn.textContent='▶ Start';
+  logFocusProgress();
+}
+function resetFocusTimer(){ pauseFocusTimer(); focusState.elapsedSecs=0; updateFocusRing(); }
+function secsToClock(s){ s=Math.max(0,s); const m=Math.floor(s/60), ss=s%60; return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0'); }
+function updateFocusRing(){
+  const t=focusState.targetSecs, e=focusState.elapsedSecs;
+  const fg=document.getElementById('focus-ring-fg'), timeEl=document.getElementById('focus-time');
+  if(!fg||!timeEl) return;
+  if(e<=t){
+    const pct=t>0?e/t:0;
+    fg.style.strokeDashoffset=String(FOCUS_RING_CIRC*(1-pct));
+    fg.classList.remove('overtime');
+    timeEl.textContent=secsToClock(t-e);
+  } else {
+    fg.style.strokeDashoffset='0';
+    fg.classList.add('overtime');
+    timeEl.textContent='+'+secsToClock(e-t);
+  }
+  updateFocusStats();
+}
+function updateFocusStats(){
+  const el=document.getElementById('focus-stats'); if(!el) return;
+  const cur=focusState.items[focusState.curIdx];
+  const key=cur?lecKey(cur.subj,cur.chapter,cur.lecNum):null;
+  const prior=key && state.focusLog[key] ? state.focusLog[key] : 0;
+  const sessionMins=Math.floor(focusState.elapsedSecs/60);
+  el.textContent = key ? `⏱ This session: ${sessionMins}m · Total logged on this lecture: ${prior+sessionMins}m` : `⏱ This session: ${sessionMins}m`;
+}
+function logFocusProgress(){
+  const cur=focusState.items[focusState.curIdx];
+  const mins=Math.round(focusState.elapsedSecs/60);
+  if(!cur || mins<1) return;
+  const key=lecKey(cur.subj,cur.chapter,cur.lecNum);
+  if(!state.focusLog) state.focusLog={};
+  state.focusLog[key]=(state.focusLog[key]||0)+mins;
+  focusState.elapsedSecs=0;
+  saveState();
+}
+function finishFocusLecture(){
+  const cur=focusState.items[focusState.curIdx];
+  if(cur){ pauseFocusTimer(); toggleDone(cur.subj, cur.chapter, cur.lecNum); }
+  const remaining=todaysPendingFocusItems();
+  if(remaining.length){
+    focusState.items=remaining;
+    focusState.curIdx=0;
+    focusState.elapsedSecs=0;
+    renderFocusModal();
+  } else {
+    closeFocusMode();
+  }
+}
+function requestCloseFocusMode(){ pauseFocusTimer(); closeFocusMode(); }
+function closeFocusMode(){
+  pauseFocusTimer();
+  const modal=document.getElementById('focus-modal'); if(modal) modal.classList.remove('show');
+  document.removeEventListener('keydown', focusKeyHandler);
+}
+
+// ══════════════════════════════════════════════════════════
 // PACE CHART DATA — builds the two series the Insights pace chart
 // plots: "expected", the plan's own cumulative-lecture trajectory across
 // every PLAN day (deterministic, known in full from day 0), and
@@ -2315,7 +2852,7 @@ function computeStreak(){
   for(let i=start;i>=0;i--){
     const p=PLAN[i];
     if(p.dayType==='missed') break; // manually-marked buffer/rest day
-    if(!dayFullyDone(p)) break; // day ended with something still unchecked
+    if(!dayLecturesDone(p)) break; // day ended with a lecture still unwatched
     count++;
   }
   return count;
@@ -2340,15 +2877,95 @@ function renderStats(){
   const lv=levelForXP(computeXP());
   document.getElementById('stat-level').textContent=lv.level;
 
-  const examPill=document.getElementById('stat-exam-pill');
-  if(CFG.examDate){
-    const d=Math.round((new Date(CFG.examDate+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);
-    examPill.style.display='';
-    document.getElementById('stat-exam').textContent = d>=0 ? d+' day'+(d===1?'':'s') : 'exam passed';
-  } else {
-    examPill.style.display='none';
-  }
+  const readiness=overallReadiness();
+  const readyPill=document.getElementById('stat-readiness-pill');
+  document.getElementById('stat-readiness').textContent=readiness;
+  readyPill.style.background=readinessColor(readiness);
+  readyPill.style.borderColor=readinessColor(readiness);
+  readyPill.querySelector('span').style.color = readiness>=45 ? '#000' : '#fff';
+  readyPill.style.color = readiness>=45 ? '#000' : '#fff';
+
+  renderExamBanner(readiness);
+  renderGlanceCard();
+  renderMilestones();
   checkBackupReminder();
+}
+
+// ══════════════════════════════════════════════════════════
+// EXAM READINESS BANNER — a full-width strip showing days-to-GATE and
+// overall readiness together, color-coded by urgency (green far out,
+// amber mid-range, red under a month) so the two numbers that matter
+// most this close to the exam are impossible to miss without having
+// to dig into Settings or Insights.
+// ══════════════════════════════════════════════════════════
+function renderExamBanner(readiness){
+  const banner=document.getElementById('exam-readiness-banner');
+  if(!CFG.examDate){ banner.style.display='none'; return; }
+  const d=Math.round((new Date(CFG.examDate+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);
+  banner.style.display='flex';
+  let urgencyColor, msg;
+  if(d<0){ urgencyColor='var(--text3)'; msg='Exam date has passed — update it in Settings if this is stale, or keep going for the next attempt.'; }
+  else if(d<=30){ urgencyColor='var(--g3)'; msg='<b>Final stretch.</b> Prioritise revision, PYQs, and mock tests over fresh lectures now.'; }
+  else if(d<=90){ urgencyColor='var(--g2)'; msg='<b>Crunch phase.</b> Keep pace steady and start weighting time toward weak chapters.'; }
+  else { urgencyColor='var(--g1)'; msg='<b>Plenty of runway.</b> Stay consistent — the earlier the habit sticks, the easier the final months get.'; }
+  const daysTxt = d>=0 ? `${d}` : '—';
+  const daysLbl = d>=0 ? 'day'+(d===1?'':'s')+' to GATE' : 'exam passed';
+  banner.style.borderLeft=`4px solid ${urgencyColor}`;
+  banner.innerHTML=`
+    <div>
+      <div class="eb-days" style="color:${urgencyColor}">${daysTxt}</div>
+      <div class="eb-days-lbl">${daysLbl}</div>
+    </div>
+    <div class="eb-msg">🎓 ${msg}</div>
+    <div class="eb-readiness">
+      <div class="num" style="color:${readinessColor(readiness)}">${readiness}%</div>
+      <div class="lbl">exam readiness</div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════
+// TODAY AT A GLANCE — a compact, always-visible widget-style strip
+// (below the exam banner) summarising the one thing that changes
+// minute-to-minute (what's next) alongside the handful of numbers
+// worth a glance without switching tabs. Collapsible — state persists
+// in state.uiPrefs.glanceCollapsed so the choice sticks across reloads.
+// ══════════════════════════════════════════════════════════
+function renderGlanceCard(){
+  const card=document.getElementById('glance-card');
+  const idx=planIdx(today());
+  const day=idx>=0 ? PLAN[idx] : null;
+  if(!day){ card.style.display='none'; return; }
+  card.style.display='flex';
+  if(state.uiPrefs.glanceCollapsed){
+    card.innerHTML=`<div class="gc-row gc-row-between"><span class="gc-item">🔭 <b>Today at a Glance</b></span><span class="glance-toggle" onclick="toggleGlanceCard()">▸ expand</span></div>`;
+    return;
+  }
+  const locked=dayLocked(day.date);
+  const slots=buildSlots(day, idx, locked);
+  const nowMins=new Date().getHours()*60+new Date().getMinutes();
+  let next=null;
+  for(const s of slots){
+    const range=parseTimeLabelToRange(s.time);
+    if(range && range[1]>nowMins){ next=s; break; }
+  }
+  const nextTxt = next ? `<b>${truncateAtWord(stripHtml(next.task),60)}</b> at ${next.time.split(' – ')[0]}` : 'Day\u2019s slots are done — great work.';
+  const prog=dayLectureProgress(day);
+  const progTxt = prog ? `${prog.done}/${prog.total} (${Math.round(prog.pct*100)}%)` : '—';
+  const streak=computeStreak();
+  card.innerHTML=`
+    <div class="gc-row"><span class="gc-next">⏭️ Next up: ${nextTxt}</span></div>
+    <div class="gc-row gc-row-between">
+      <div class="gc-stats">
+        <span class="gc-item">✅ Today: <b>${progTxt}</b></span>
+        <span class="gc-item">🔥 Streak: <b>${streak}</b></span>
+        <span class="gc-item">🎯 Readiness: <b>${overallReadiness()}%</b></span>
+      </div>
+      <span class="glance-toggle" onclick="toggleGlanceCard()">▾ collapse</span>
+    </div>`;
+}
+function toggleGlanceCard(){
+  state.uiPrefs.glanceCollapsed=!state.uiPrefs.glanceCollapsed;
+  saveState(); renderGlanceCard();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -2452,6 +3069,24 @@ function renderTip(dateStr){
 // exactly like a manual "Mark Day Missed" tap. Runs on load and
 // again automatically the moment the real-world date rolls over.
 // ══════════════════════════════════════════════════════════
+// Lecture-only completion — deliberately looser than dayFullyDone().
+// The streak (and streak badges) reward finishing every LECTURE for the
+// day; the "Previous Subject Revision" slots are left as a bonus you can
+// catch up on later without breaking your streak. dayFullyDone() (which
+// also requires revision) is still used for day-locking / carry-forward
+// messaging, since that's a different question ("is there anything left
+// to auto-carry-forward") from "did I keep my study streak alive".
+function dayLecturesDone(day){
+  if(day.dayType==='study'){
+    const watch=[...(day.g1||[]),...(day.g2||[]),...(day.g1carry||[]),...(day.g2carry||[])];
+    return watch.length>0 && watch.every(l=>l.parttest?testStatus(l.subj,l.chapter)!=='none':isDone(l.subj,l.chapter,l.lecNum));
+  }
+  if(day.dayType==='sun'){
+    const lecs=[...(day.apt||[]),...(day.aptcarry||[])];
+    return lecs.length>0 && lecs.every(l=>isDone(l.subj,l.chapter,l.lecNum));
+  }
+  return true; // 'missed' (manually-marked buffer/rest) days need no action
+}
 function dayFullyDone(day){
   if(day.dayType==='study'){
     const watch=[...(day.g1||[]),...(day.g2||[]),...(day.g1carry||[]),...(day.g2carry||[])];
@@ -2669,84 +3304,119 @@ function buildSlots(day, idx, locked){
     const lastStudy=prevStudyDay(idx);
     const studyDayNum=lastStudy?lastStudy.studyDayNum:0;
     const mockPhase=isMockPhase(studyDayNum);
-    const sun=computeSchedule(SUNDAY_SEGMENTS,'sundayStart');
+    const {base:sun, customs:sunCustoms}=computeScheduleWithCustom('sunday');
     const [sWake,sBath,sBreak,sTest,sLunch,sAnalysis,sApt,sDinner]=sun;
+    // Slots the user inserted via Settings show up here as plain,
+    // non-checkable entries at exactly the point they were placed.
+    const pushSunCustoms=(afterIndex)=>{
+      sunCustoms.filter(c=>c.afterIndex===afterIndex).forEach(c=>{
+        slots.push({time:c.label,type:'rest',task:`📝 ${c.desc}`,dur:`${c.mins} min`});
+      });
+    };
 
-    slots.push({time:sWake.label,type:'rest',task:`<b>${escHtml(sWake.note)}</b>`,dur:fmtDur(sWake.mins)});
-    slots.push({time:sBath.label,type:'rest',task:`<b>${escHtml(sBath.note)}</b>`,dur:fmtDur(sBath.mins)});
+    pushSunCustoms(-1);
+    slots.push({time:sWake.label,type:'rest',task:slotDesc('sunday','wake','⏰ <b>Wake up!</b> Yoga, Fresh up & Daily Work'),dur:'90 min'});
+    pushSunCustoms(0);
+    slots.push({time:sBath.label,type:'rest',task:slotDesc('sunday','bath','🛁 Bath, Worship, Meditation & Rest'),dur:'90 min'});
+    pushSunCustoms(1);
 
     if(day.aptcarry && day.aptcarry.length){
       slots.push({time:'Before breakfast',type:'apt',task:`⏪ <b>Carried Over from last Sunday</b> — these weren't finished then, do them first:${carryOverList(day.aptcarry,locked)}`,dur:`${day.aptcarry.length} lec`});
     }
-    slots.push({time:sBreak.label,type:'rest',task:`<b>${escHtml(sBreak.note)}</b>`,dur:fmtDur(sBreak.mins)});
+    slots.push({time:sBreak.label,type:'rest',task:slotDesc('sunday','breakfast','🥣🌱🥦🥕 Breakfast'),dur:'90 min'});
+    pushSunCustoms(2);
     if(mockPhase){
       const n=mockNumberForIdx(idx);
-      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test</b> — every subject has now had its full Sunday test, so this and every future Sunday cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(n,locked)}${weakChaptersPanel(locked)}`,dur:fmtDur(sTest.mins)});
+      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test</b> — every subject has now had its full Sunday test, so this and every future Sunday cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(n,locked)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
     } else {
       const subjG1=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G1);
       const subjG2=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G2);
       const runG1=sundayTestRunInfo(idx,'1');
       const runG2=sundayTestRunInfo(idx,'2');
-      slots.push({time:sTest.label,type:'test',task:`📝 <b>Full Subject Test</b> — write a complete test covering every chapter of whichever subject just finished its Previous Subject Revision backlog, per group (split evenly across the Sundays that subject is active for):${testDetail(subjG1,locked,runG1)}${testDetail(subjG2,locked,runG2)}${weakChaptersPanel(locked)}`,dur:fmtDur(sTest.mins)});
+      slots.push({time:sTest.label,type:'test',task:`📝 <b>Full Subject Test</b> — write a complete test covering every chapter of whichever subject just finished its Previous Subject Revision backlog, per group (split evenly across the Sundays that subject is active for):${testDetail(subjG1,locked,runG1)}${testDetail(subjG2,locked,runG2)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
     }
-    slots.push({time:sLunch.label,type:'rest',task:`<b>${escHtml(sLunch.note)}</b>`,dur:fmtDur(sLunch.mins)});
-    slots.push({time:sAnalysis.label,type:'rev',task:`<b>${escHtml(sAnalysis.note)}</b>`,dur:fmtDur(sAnalysis.mins)});
-    slots.push({time:sApt.label,type:'apt',task:`🎯 <b>Aptitude</b>${aptSlotDetail(day,locked)}`,dur:fmtDur(sApt.mins)});
-    slots.push({time:sDinner.label,type:'rest',task:`<b>${escHtml(sDinner.note)}</b>`,dur:fmtDur(sDinner.mins)});
+    pushSunCustoms(3);
+    slots.push({time:sLunch.label,type:'rest',task:slotDesc('sunday','lunch','🍽️ Lunch + rest'),dur:'2 hr'});
+    pushSunCustoms(4);
+    slots.push({time:sAnalysis.label,type:'rev',task:slotDesc('sunday','analysis','📋 <b>Test Analysis</b> — log every wrong answer: concept gap / silly mistake / time pressure.'),dur:'2.5 hr'});
+    pushSunCustoms(5);
+    slots.push({time:sApt.label,type:'apt',task:`${slotDesc('sunday','apt','🎯 <b>Aptitude</b>')}${aptSlotDetail(day,locked)}`,dur:'~105 min'});
+    pushSunCustoms(6);
+    slots.push({time:sDinner.label,type:'rest',task:slotDesc('sunday','dinner','🍽️ Dinner + chill'),dur:'3.75 hr'});
+    pushSunCustoms(7);
     slots.push({time:minsToLabel(sDinner.end),type:'rest',task:'🌙 Sleep — non-negotiable. Memory consolidation happens now.',dur:'—'});
     return slots;
   }
 
   // Mon–Sat study day
   const g1=day.g1, g2=day.g2;
-  const wk=computeSchedule(WEEKDAY_SEGMENTS,'weekdayStart');
-  const [wWake,wBath,wLec1,wBrk1,wLec2,wLunch,wLec3,wBrk2,wLec4,wWalk,wRecall,wDinner,wRevG1,wRevG2]=wk;
+  const {base:wk, customs:wkCustoms}=computeScheduleWithCustom('weekday');
+  const [wWake,wLec1,wBath,wYoga,wBrk1,wLec2,wRecallG1,wLunch,wLec3,wBrk2,wLec4,wWalk,wRecallG2,wDinner,wRevG1,wRevG2]=wk;
+  // Slots the user inserted via Settings show up here as plain,
+  // non-checkable entries at exactly the point they were placed.
+  const pushWkCustoms=(afterIndex)=>{
+    wkCustoms.filter(c=>c.afterIndex===afterIndex).forEach(c=>{
+      slots.push({time:c.label,type:'rest',task:`📝 ${c.desc}`,dur:`${c.mins} min`});
+    });
+  };
 
-  slots.push({time:wWake.label,type:'rest',task:`<b>${escHtml(wWake.note)}</b>`,dur:fmtDur(wWake.mins)});
-  slots.push({time:wBath.label,type:'rest',task:`<b>${escHtml(wBath.note)}</b>`,dur:fmtDur(wBath.mins)});
-
-  const carryAll=[...(day.g1carry||[]),...(day.g2carry||[])];
-  if(carryAll.length){
-    slots.push({time:'Before Lec 1',type:'lec',task:`⏪ <b>Carried Over from last time</b> — left unfinished on a previous day, do these first:${carryOverList(carryAll,locked)}`,dur:`${carryAll.length} lec`});
-  }
+  pushWkCustoms(-1);
+  slots.push({time:wWake.label,type:'rest',task:slotDesc('weekday','wake','⏰ <b>Wake up!</b> Fresh up'),dur:'30 min'});
+  pushWkCustoms(0);
   if(g1[0]){ const l=g1[0];
     if(l.parttest){
-      slots.push({time:wLec1.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec1.mins)});
+      slots.push({time:wLec1.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~105 min'});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec1.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:fmtDur(wLec1.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec1.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:'~105 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wBrk1.label,type:'rest',task:`<b>${escHtml(wBrk1.note)}</b>`,dur:fmtDur(wBrk1.mins)});
+  pushWkCustoms(1);
+  slots.push({time:wBath.label,type:'rest',task:slotDesc('weekday','bath','🛁 Bath, Worship, Meditation & Rest'),dur:'45 min'});
+  pushWkCustoms(2);
+  slots.push({time:wYoga.label,type:'rest',task:slotDesc('weekday','yoga','🧘 Yoga & Rest'),dur:'50 min'});
+  pushWkCustoms(3);
+  slots.push({time:wBrk1.label,type:'rest',task:slotDesc('weekday','brk1','🥣🌱🥦🥕 Breakfast'),dur:'40 min'});
+  pushWkCustoms(4);
   if(g1[1]){ const l=g1[1];
     if(l.parttest){
-      slots.push({time:wLec2.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec2.mins)});
+      slots.push({time:wLec2.label,type:'test',task:`🧪 <b style="color:var(--grp1)">[Group 1 · Part Syllabus Test]</b> Group 1 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 1 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~90 min'});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec2.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:fmtDur(wLec2.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec2.label,type:'lec',task:`📺 <b style="color:var(--grp1)">[Group 1]</b> ${lecLabel(l)}`,dur:'~90 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wLunch.label,type:'rest',task:`<b>${escHtml(wLunch.note)}</b>`,dur:fmtDur(wLunch.mins)});
+  pushWkCustoms(5);
+  slots.push({time:wRecallG1.label,type:'rev',task:slotDesc('weekday','recallG1','🧠 <b>Today\'s G1 Lecture Recall + DPP/Workbook</b> — close all notes, write everything you remember from today\'s Group 1 lectures, then compare.'),dur:'45 min'});
+  pushWkCustoms(6);
+  slots.push({time:wLunch.label,type:'rest',task:slotDesc('weekday','lunch','🍽️ Lunch + rest — skim through homework/notes of the two morning lectures.'),dur:'2.25 hr'});
+  pushWkCustoms(7);
   if(g2[0]){ const l=g2[0];
     if(l.parttest){
-      slots.push({time:wLec3.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec3.mins)});
+      slots.push({time:wLec3.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~105 min'});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec3.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:fmtDur(wLec3.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec3.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:'~105 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wBrk2.label,type:'rest',task:`<b>${escHtml(wBrk2.note)}</b>`,dur:fmtDur(wBrk2.mins)});
+  pushWkCustoms(8);
+  slots.push({time:wBrk2.label,type:'rest',task:slotDesc('weekday','brk2','☕ Short break'),dur:'15 min'});
+  pushWkCustoms(9);
   if(g2[1]){ const l=g2[1];
     if(l.parttest){
-      slots.push({time:wLec4.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:fmtDur(wLec4.mins)});
+      slots.push({time:wLec4.label,type:'test',task:`🧪 <b style="color:var(--grp2)">[Group 2 · Part Syllabus Test]</b> Group 2 syllabus complete — this slot now cycles through chapter-wise tests across the full Group 2 syllabus so it's never empty:<div style="margin-top:6px">${partTestSlotHtml(l,locked)}</div>`,dur:'~105 min'});
     } else {
       const done=isDone(l.subj,l.chapter,l.lecNum);
-      slots.push({time:wLec4.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:fmtDur(wLec4.mins),check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
+      slots.push({time:wLec4.label,type:'lec',task:`📺 <b style="color:var(--grp2)">[Group 2]</b> ${lecLabel(l)}`,dur:'~105 min',check:{subj:l.subj,chapter:l.chapter,lecNum:l.lecNum},done});
     }
   }
-  slots.push({time:wWalk.label,type:'rest',task:`<b>${escHtml(wWalk.note)}</b>`,dur:fmtDur(wWalk.mins)});
-  slots.push({time:wRecall.label,type:'rev',task:`<b>${escHtml(wRecall.note)}</b>`,dur:fmtDur(wRecall.mins)});
-  slots.push({time:wDinner.label,type:'rest',task:`<b>${escHtml(wDinner.note)}</b>`,dur:fmtDur(wDinner.mins)});
+  pushWkCustoms(10);
+  slots.push({time:wWalk.label,type:'rest',task:slotDesc('weekday','walk','🚶 Break / walk'),dur:'30 min'});
+  pushWkCustoms(11);
+  slots.push({time:wRecallG2.label,type:'rev',task:slotDesc('weekday','recallG2','🧠 <b>Today\'s G2 Lecture Recall + DPP/Workbook</b> — close all notes, write everything you remember from today\'s Group 2 lectures, then compare.'),dur:'45 min'});
+  pushWkCustoms(12);
+  slots.push({time:wDinner.label,type:'rest',task:slotDesc('weekday','dinner','🍽️ Dinner + rest'),dur:'90 min'});
+  pushWkCustoms(13);
 
   // Previous Subject Revision — paced clearance of the backlog from
   // already-completed subjects (DL for Group 1, CP+DS for Group 2 today;
@@ -2764,26 +3434,30 @@ function buildSlots(day, idx, locked){
       <div style="font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase">⏪ Carried over from last time</div>
       ${revCarryOverList(revG2carry,locked)}
     </div>` : '';
+  const revG1Header = slotDesc('weekday','revG1','📋 <b>Previous Subject Revision — Group 1</b>');
+  const revG2Header = slotDesc('weekday','revG2','📋 <b>Previous Subject Revision — Group 2</b>');
   if(revG1.length || revG1carry.length){
-    slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}`,dur:fmtDur(wRevG1.mins)});
+    slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}`,dur:'60 min'});
   } else {
     const spacedG1 = spacedRevisionDetail(weakChaptersByGroup('1'), day.studyDayNum||idx, locked);
     if(spacedG1){
-      slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}`,dur:fmtDur(wRevG1.mins)});
+      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}`,dur:'60 min'});
     } else {
-      slots.push({time:wRevG1.label,type:'rev',task:`📋 <b>${escHtml(wRevG1.note)}</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.`,dur:fmtDur(wRevG1.mins)});
+      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.`,dur:'60 min'});
     }
   }
+  pushWkCustoms(14);
   if(revG2.length || revG2carry.length){
-    slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}`,dur:fmtDur(wRevG2.mins)});
+    slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}`,dur:'60 min'});
   } else {
     const spacedG2 = spacedRevisionDetail(weakChaptersByGroup('2'), day.studyDayNum||idx, locked);
     if(spacedG2){
-      slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}`,dur:fmtDur(wRevG2.mins)});
+      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}`,dur:'60 min'});
     } else {
-      slots.push({time:wRevG2.label,type:'rev',task:`📋 <b>${escHtml(wRevG2.note)}</b> — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.`,dur:fmtDur(wRevG2.mins)});
+      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.`,dur:'60 min'});
     }
   }
+  pushWkCustoms(15);
   slots.push({time:minsToLabel(wRevG2.end),type:'rest',task:'🌙 Sleep — non-negotiable. Memory consolidation happens now.',dur:'—'});
   return slots;
 }
@@ -2951,7 +3625,7 @@ function renderDaily(){
         return `
         <div class="slot-row ${typeClass[s.type]||'st-rest'}">
           <div class="slot-time">${s.time}</div>
-          <div class="slot-task">${s.task}</div>
+          <div class="slot-task">${bigEmoji(s.task)}</div>
           <div class="slot-dur">${s.dur||''}</div>
           ${checkHtml}
         </div>`;}).join('')}
@@ -3043,7 +3717,7 @@ function computeBestStreak(){
   for(let i=0;i<PLAN.length;i++){
     const p=PLAN[i];
     if(p.date>=t) break;
-    if(p.dayType==='missed' || !dayFullyDone(p)){ cur=0; } else { cur++; if(cur>best) best=cur; }
+    if(p.dayType==='missed' || !dayLecturesDone(p)){ cur=0; } else { cur++; if(cur>best) best=cur; }
   }
   return best;
 }
@@ -3195,6 +3869,62 @@ function subjDoneCount(key){
   CHAPTERS[key].forEach(([chName,count])=>{ for(let i=1;i<=count;i++) if(isDone(key,chName,i)) c++; });
   return c;
 }
+// ══════════════════════════════════════════════════════════
+// EXAM READINESS SCORE
+// ------------------------------------------------------------
+// A single 0-100 number per subject, blending three signals that each
+// answer a different question: have I watched the lectures (50%), have
+// I actually tested myself on every chapter (30%, 'weak' flags count
+// half-credit since they're tested-but-shaky), and have I drilled PYQs
+// per chapter (20%, 'redo' counts half-credit). Already-completed
+// subjects (sm.done) get full lecture credit but still earn/lose points
+// on test & PYQ coverage, so "done" subjects don't look falsely
+// exam-ready if they haven't been tested since. Overall readiness
+// weights each subject by its GATE weightage (High/Mid/Low) so a
+// High-weightage subject lagging behind pulls the number down more
+// than a Low one.
+// ══════════════════════════════════════════════════════════
+function subjTestCoveragePct(key){
+  const chapters=CHAPTERS[key];
+  if(!chapters || !chapters.length) return 0;
+  let sum=0;
+  chapters.forEach(([chName])=>{
+    const st=testStatus(key,chName);
+    sum += st==='done' ? 1 : (st==='weak' ? 0.5 : 0);
+  });
+  return sum/chapters.length*100;
+}
+function subjPyqCoveragePct(key){
+  const chapters=CHAPTERS[key];
+  if(!chapters || !chapters.length) return 0;
+  let sum=0;
+  chapters.forEach(([chName])=>{
+    const st=pyqStatus(key,chName);
+    sum += st==='done' ? 1 : (st==='redo' ? 0.5 : 0);
+  });
+  return sum/chapters.length*100;
+}
+function subjReadiness(key){
+  const sm=SUBJ_META[key];
+  if(!sm) return 0;
+  const lecs=subjLecCount(key), doneCount=subjDoneCount(key);
+  const lecPct = sm.done ? 100 : (lecs ? doneCount/lecs*100 : 0);
+  const testPct=subjTestCoveragePct(key), pyqPct=subjPyqCoveragePct(key);
+  return Math.round(0.5*lecPct + 0.3*testPct + 0.2*pyqPct);
+}
+const READINESS_WT={High:3,Mid:2,Low:1};
+function overallReadiness(){
+  const keys=Object.keys(SUBJ_META);
+  let wsum=0, total=0;
+  keys.forEach(k=>{
+    const w=READINESS_WT[SUBJ_META[k].wt]||1;
+    wsum+=w; total+=w*subjReadiness(k);
+  });
+  return wsum ? Math.round(total/wsum) : 0;
+}
+function readinessColor(pct){
+  return pct>=75 ? 'var(--g1)' : (pct>=45 ? 'var(--g2)' : 'var(--g3)');
+}
 function renderSyllabus(){
   const tags=document.getElementById('subj-filter-tags');
   tags.innerHTML=['ALL',...Object.keys(SUBJ_META)].map(k=>`
@@ -3221,6 +3951,7 @@ function renderSyllabus(){
   grid.innerHTML=keys.map(key=>{
     const sm=SUBJ_META[key];
     if(sm.done){
+      const rdy=subjReadiness(key);
       return `<div class="subj-card">
         <div class="subj-card-head" style="border-left:3px solid ${sm.color}">
           <div>
@@ -3228,18 +3959,21 @@ function renderSyllabus(){
             <div class="sname" style="margin-top:4px">${sm.name}</div>
             <div class="sinfo">${sm.wt} weightage</div>
           </div>
+          <span class="readiness-pill" style="margin-left:auto;background:${readinessColor(rdy)};color:${rdy>=45?'#000':'#fff'}" title="Exam readiness: lectures 100% (done) + test/PYQ coverage since">🎯 ${rdy}%</span>
         </div>
         <div class="done-banner">✅ Already Completed</div>
       </div>`;
     }
     const lecs=subjLecCount(key), doneCount=subjDoneCount(key);
     const pct=lecs?Math.round(doneCount/lecs*100):0;
+    const rdy=subjReadiness(key);
     return `<div class="subj-card">
       <div class="subj-card-head" style="border-left:3px solid ${sm.color}">
         <div>
           <span class="grp-band ${sm.grp==='1'?'grp-a':(sm.grp==='2'?'grp-b':'')}">${sm.grp==='SUN'?'Sunday':'Group '+sm.grp}</span>
           <div class="sname" style="margin-top:4px">${sm.name}</div>
           <div class="sinfo">${lecs} lectures · ${sm.wt} weightage</div>
+          <span class="readiness-pill" style="margin-top:6px;background:${readinessColor(rdy)};color:${rdy>=45?'#000':'#fff'}" title="Exam readiness: lecture completion (50%) + chapter-test coverage (30%) + PYQ coverage (20%)">🎯 ${rdy}%</span>
         </div>
         <div style="margin-left:auto;text-align:right">
           <div style="font-family:var(--font-mono);font-size:18px;color:${sm.color}">${doneCount}/${lecs}</div>
@@ -3299,16 +4033,20 @@ function renderSubjectBars(){
   if(!container) return;
   const rows=Object.keys(SUBJ_META).map(key=>{
     const sm=SUBJ_META[key];
-    if(sm.done) return {key, sm, pct:100, isDone:true};
+    const rdy=subjReadiness(key);
+    if(sm.done) return {key, sm, pct:100, isDone:true, rdy};
     const lecs=subjLecCount(key), doneCount=subjDoneCount(key);
     const pct=lecs?Math.round(doneCount/lecs*100):0;
-    return {key, sm, pct, doneCount, lecs, isDone:false};
-  }).sort((a,b)=>a.pct-b.pct);
+    return {key, sm, pct, doneCount, lecs, isDone:false, rdy};
+  }).sort((a,b)=>a.rdy-b.rdy);
   container.innerHTML=rows.map(r=>`
     <div style="margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:3px;gap:8px">
         <span style="color:${r.sm.color};font-weight:600">${r.sm.name}</span>
-        <span style="color:var(--text3)">${r.isDone?'Completed ✅':`${r.doneCount}/${r.lecs} · ${r.pct}%`}</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span style="color:var(--text3)">${r.isDone?'Completed ✅':`${r.doneCount}/${r.lecs} · ${r.pct}%`}</span>
+          <span class="readiness-pill" style="background:${readinessColor(r.rdy)};color:${r.rdy>=45?'#000':'#fff'}" title="Exam readiness score">🎯 ${r.rdy}%</span>
+        </span>
       </div>
       <div class="pbar-wrap" style="height:8px" role="progressbar" aria-valuenow="${r.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${r.sm.name} completion"><div class="pbar-fill" data-target="${r.pct}" style="width:0%;background:${r.sm.color};height:8px"></div></div>
     </div>`).join('');
@@ -3357,6 +4095,7 @@ function renderInsights(){
   renderPaceChart();
   renderSubjectBars();
   renderWeakFrequency();
+  renderSmartRevision();
   document.getElementById('insight-grid').innerHTML=INSIGHTS.map(ins=>`
     <div class="insight-card" style="border-top-color:${ins.color}">
       <span class="tag" style="color:${ins.color}">${ins.icon} ${ins.tag}</span>
@@ -3375,82 +4114,199 @@ function initSettings(){
   document.getElementById('cfg-exam').value=CFG.examDate||'';
   document.getElementById('cfg-weekday-start').value=CFG.times.weekdayStart;
   document.getElementById('cfg-sunday-start').value=CFG.times.sundayStart;
+  document.getElementById('a11y-large-text').checked=!!state.uiPrefs.largeText;
+  document.getElementById('a11y-reduce-motion').checked=!!state.uiPrefs.reduceMotion;
   renderTemplateBoxes();
   updateNotifyUI();
   initFirebaseSettingsUI();
 }
-// Renders one editable row for a schedule segment: time-range label
-// (read-only, since it's just computed from cumulative durations),
-// a minutes input, and either a text input (for fixed routine items)
-// or a plain read-only description (for slots whose text is generated
-// live from the lecture/test/revision queue).
-function scheduleRowHtml(seg, i, prefix, textEditableMap){
-  const editable = !!textEditableMap[seg.key];
-  const descHtml = editable
-    ? `<input type="text" id="segnote-${prefix}-${i}" value="${escAttr(seg.note)}" style="flex:1;min-width:170px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 8px;font-size:12px">`
-    : `<div style="flex:1;min-width:170px;font-size:12px;color:var(--text2)">${escHtml(seg.note)} <span style="font-size:9px;color:var(--text3)">(auto)</span></div>`;
-  return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border2);flex-wrap:wrap">
-    <div style="min-width:118px;font-family:var(--font-mono);font-size:11px;color:var(--gold)">${seg.label}</div>
-    <input type="number" min="5" step="5" id="segmin-${prefix}-${i}" value="${seg.mins}" style="width:60px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:5px 6px;font-size:11px" title="Duration in minutes">
-    <span style="font-size:10px;color:var(--text3)">min</span>
-    ${descHtml}
-  </div>`;
+// ══════════════════════════════════════════════════════════
+// ACCESSIBILITY MODES — Large Text and Reduce Motion. Both are plain
+// classes on <body> so a single CSS block controls every affected
+// element at once; state persists via state.uiPrefs so the choice
+// survives reloads without needing a separate storage key.
+// ══════════════════════════════════════════════════════════
+function applyA11yPrefs(){
+  document.body.classList.toggle('a11y-large-text', !!state.uiPrefs.largeText);
+  document.body.classList.toggle('a11y-reduce-motion', !!state.uiPrefs.reduceMotion);
+}
+function toggleLargeText(){
+  state.uiPrefs.largeText=document.getElementById('a11y-large-text').checked;
+  saveState(); applyA11yPrefs();
+}
+function toggleReduceMotion(){
+  state.uiPrefs.reduceMotion=document.getElementById('a11y-reduce-motion').checked;
+  saveState(); applyA11yPrefs();
 }
 function renderTemplateBoxes(){
-  const wk=computeSchedule(WEEKDAY_SEGMENTS,'weekdayStart');
-  let wHtml=wk.map((seg,i)=>scheduleRowHtml(seg,i,'w',WEEKDAY_SEG_TEXT_EDITABLE)).join('');
-  wHtml+=`<div style="padding:6px 0;font-size:11px;color:var(--text3)"><b style="color:var(--gold)">${minsToLabel(wk[wk.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation, not editable)</div>`;
-  document.getElementById('template-weekday-box').innerHTML=wHtml;
-
-  const sun=computeSchedule(SUNDAY_SEGMENTS,'sundayStart');
-  let sHtml=sun.map((seg,i)=>scheduleRowHtml(seg,i,'s',SUNDAY_SEG_TEXT_EDITABLE)).join('');
-  sHtml+=`<div style="padding:6px 0;font-size:11px;color:var(--text3)"><b style="color:var(--gold)">${minsToLabel(sun[sun.length-1].end)}</b> — Sleep (non-negotiable — memory consolidation, not editable)</div>`;
-  document.getElementById('template-sunday-box').innerHTML=sHtml;
+  renderDurTable('template-weekday-box', 'weekday');
+  renderDurTable('template-sunday-box', 'sunday');
+  updateTemplateEditBtn();
 }
-// Reads every mins/note input back out of the two editable schedule
-// lists, writes the values onto the live WEEKDAY_SEGMENTS/SUNDAY_SEGMENTS
-// segment objects (which are the same array references as
-// CFG.schedule.weekday/sunday), persists CFG, and re-renders everything
-// that depends on the day's timing or wording.
-function saveScheduleTemplate(){
-  [['w',WEEKDAY_SEGMENTS,WEEKDAY_SEG_TEXT_EDITABLE],['s',SUNDAY_SEGMENTS,SUNDAY_SEG_TEXT_EDITABLE]].forEach(([prefix,segs,editableMap])=>{
-    segs.forEach((seg,i)=>{
-      const minInput=document.getElementById(`segmin-${prefix}-${i}`);
-      if(minInput){
-        const v=parseInt(minInput.value,10);
-        if(v>0) seg.mins=v;
+// Editable template table: each fixed slot shows a live description
+// input and a live duration input; custom user-inserted slots render
+// the same way plus a remove (✕) button; a dashed "+ Add slot" button
+// sits between every pair of rows. Typing a new duration instantly
+// recalculates every clock-time after it (via previewDurChange) so
+// you can see the ripple effect before committing — nothing is saved
+// to CFG until "Save Template" is clicked (except adding/removing a
+// slot, which needs to restructure the table immediately). Everything
+// is disabled/hidden unless editing has been explicitly unlocked.
+function renderDurTable(containerId, scope){
+  const container=document.getElementById(containerId);
+  if(!container) return;
+  const {base, customs}=computeScheduleWithCustom(scope);
+  const locked=!templateEditUnlocked;
+  const dis=locked?'disabled':'';
+
+  const addBtn=(afterIndex)=> locked ? '' :
+    `<button type="button" class="tpl-add-btn" onclick="addCustomSlot('${scope}',${afterIndex})">+ Add slot here</button>`;
+  const customRow=(c)=>`
+    <div class="dur-row tpl-custom-row">
+      <span class="dur-time" id="${containerId}-ctime-${c.id}">${c.label}</span>
+      <input type="text" class="dur-desc-input" value="${(c.desc||'').replace(/"/g,'&quot;')}" ${dis} data-custom-id="${c.id}" aria-label="Custom slot description">
+      <input type="number" min="5" step="5" value="${c.mins}" ${dis} class="dur-custom-mins" oninput="previewDurChange('${containerId}','${scope}')" data-custom-id="${c.id}" aria-label="Custom slot duration in minutes">
+      <span class="dur-unit">min</span>
+      ${locked?'':`<button type="button" class="tpl-del-btn" onclick="removeCustomSlot('${scope}','${c.id}')" title="Remove this slot">✕</button>`}
+    </div>`;
+
+  let rows = addBtn(-1);
+  customs.filter(c=>c.afterIndex===-1).forEach(c=>{ rows+=customRow(c); });
+  base.forEach((seg,i)=>{
+    rows += `
+    <div class="dur-row">
+      <span class="dur-time" id="${containerId}-time-${i}">${seg.label}</span>
+      <input type="text" class="dur-desc-input" value="${(seg.desc||'').replace(/"/g,'&quot;')}" ${dis} data-seg-key="${seg.key}" aria-label="Description for this slot">
+      <input type="number" min="5" step="5" value="${seg.mins}" ${dis} oninput="previewDurChange('${containerId}','${scope}')" data-seg-key="${seg.key}" aria-label="${(seg.desc||'').replace(/"/g,'')} duration in minutes">
+      <span class="dur-unit">min</span>
+    </div>`;
+    customs.filter(c=>c.afterIndex===i).forEach(c=>{ rows+=customRow(c); });
+    rows += addBtn(i);
+  });
+  rows += `<div class="dur-row" style="border-bottom:none">
+      <span class="dur-time" id="${containerId}-sleep">${minsToLabel(base.length?base[base.length-1].end:timeStrToMins(CFG.times[scope==='weekday'?'weekdayStart':'sundayStart']))}</span>
+      <span class="dur-label" style="flex:1">Sleep (non-negotiable — memory consolidation)</span>
+    </div>`;
+  container.innerHTML=rows;
+}
+function previewDurChange(containerId, scope){
+  const container=document.getElementById(containerId);
+  if(!container) return;
+  const segments = scope==='weekday' ? WEEKDAY_SEGMENTS : SUNDAY_SEGMENTS;
+  const startKey = scope==='weekday' ? 'weekdayStart' : 'sundayStart';
+  const {customs}=computeScheduleWithCustom(scope); // afterIndex grouping only; live mins come from the DOM below
+  const segMinsByKey={};
+  container.querySelectorAll('input[type=number][data-seg-key]').forEach(inp=>{ segMinsByKey[inp.dataset.segKey]=Math.max(5, parseInt(inp.value,10)||5); });
+  const customMinsById={};
+  container.querySelectorAll('input.dur-custom-mins').forEach(inp=>{ customMinsById[inp.dataset.customId]=Math.max(5, parseInt(inp.value,10)||5); });
+
+  let cur=timeStrToMins(CFG.times[startKey]);
+  const emitCustoms=(afterIndex)=>{
+    customs.filter(c=>c.afterIndex===afterIndex).forEach(c=>{
+      const mins = customMinsById[c.id]!=null ? customMinsById[c.id] : c.mins;
+      const start=cur, end=cur+mins; cur=end;
+      const te=document.getElementById(containerId+'-ctime-'+c.id);
+      if(te) te.textContent=`${minsToLabel(start)} – ${minsToLabel(end)}`;
+    });
+  };
+  emitCustoms(-1);
+  segments.forEach((seg,i)=>{
+    const mins = segMinsByKey[seg.key]!=null ? segMinsByKey[seg.key] : seg.mins;
+    const start=cur, end=cur+mins; cur=end;
+    const timeEl=document.getElementById(containerId+'-time-'+i);
+    if(timeEl) timeEl.textContent = `${minsToLabel(start)} – ${minsToLabel(end)}`;
+    emitCustoms(i);
+  });
+  const sleepEl=document.getElementById(containerId+'-sleep');
+  if(sleepEl) sleepEl.textContent = minsToLabel(cur);
+}
+function persistCFG(){ try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){} }
+// Inserting/removing a slot restructures the table, so — unlike the
+// duration/description text edits below — it takes effect and saves
+// immediately (still gated behind the edit-unlock toggle).
+let __customSlotIdSeq=Date.now();
+function addCustomSlot(scope, afterIndex){
+  if(!templateEditUnlocked) return;
+  if(!CFG.customSlots) CFG.customSlots={weekday:[],sunday:[]};
+  if(!CFG.customSlots[scope]) CFG.customSlots[scope]=[];
+  const list=CFG.customSlots[scope];
+  const order=list.filter(c=>c.afterIndex===afterIndex).length;
+  list.push({id:'cs'+(__customSlotIdSeq++), afterIndex, order, mins:15, desc:'New slot'});
+  persistCFG(); buildPlan(); renderAll(); scheduleNotifications();
+}
+function removeCustomSlot(scope, id){
+  if(!templateEditUnlocked) return;
+  if(!CFG.customSlots || !CFG.customSlots[scope]) return;
+  CFG.customSlots[scope]=CFG.customSlots[scope].filter(c=>c.id!==id);
+  persistCFG(); buildPlan(); renderAll(); scheduleNotifications();
+}
+function saveDurationOverrides(){
+  [['weekday','template-weekday-box',WEEKDAY_SEGMENTS,WEEKDAY_LABELS],['sunday','template-sunday-box',SUNDAY_SEGMENTS,SUNDAY_LABELS]].forEach(([scope,containerId,segments,labels])=>{
+    const container=document.getElementById(containerId);
+    if(!container) return;
+    const durOverrides={}, labelOverrides={};
+    segments.forEach((seg,i)=>{
+      const numInp=container.querySelector(`input[type=number][data-seg-key="${seg.key}"]`);
+      const txtInp=container.querySelector(`input.dur-desc-input[data-seg-key="${seg.key}"]`);
+      if(numInp){
+        const mins=Math.max(5, parseInt(numInp.value,10)||seg.mins);
+        if(mins!==seg.mins) durOverrides[seg.key]=mins;
       }
-      if(editableMap[seg.key]){
-        const noteInput=document.getElementById(`segnote-${prefix}-${i}`);
-        if(noteInput && noteInput.value.trim()) seg.note=noteInput.value.trim();
+      if(txtInp){
+        const val=txtInp.value.trim();
+        if(val && val!==labels[i]) labelOverrides[seg.key]=val;
       }
     });
+    CFG.durOverrides[scope]=durOverrides;
+    CFG.labelOverrides[scope]=labelOverrides;
+    // Custom slots' own duration/description sync from their inputs here;
+    // their existence/order/position was already saved the moment they
+    // were added or removed.
+    (CFG.customSlots[scope]||[]).forEach(c=>{
+      const numInp=container.querySelector(`input.dur-custom-mins[data-custom-id="${c.id}"]`);
+      const txtInp=container.querySelector(`input.dur-desc-input[data-custom-id="${c.id}"]`);
+      if(numInp) c.mins=Math.max(5, parseInt(numInp.value,10)||c.mins);
+      if(txtInp) c.desc=txtInp.value.trim()||c.desc;
+    });
   });
-  CFG.schedule.weekday=WEEKDAY_SEGMENTS;
-  CFG.schedule.sunday=SUNDAY_SEGMENTS;
-  try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
-  renderTemplateBoxes();
-  renderAll();
+  persistCFG();
+  buildPlan(); renderAll();
   scheduleNotifications();
-  const el=document.getElementById('schedule-save-status');
-  if(el){ el.textContent='✅ Schedule saved.'; setTimeout(()=>{ if(el.textContent.startsWith('✅')) el.textContent=''; },3000); }
+  const st=document.getElementById('dur-status');
+  if(st){ st.textContent='✅ Saved — schedule updated.'; setTimeout(()=>{ st.textContent=''; },3000); }
 }
-// Restores both schedule templates to the coded defaults (durations
-// and descriptions), leaving wake-up times, progress, and everything
-// else untouched.
-function resetScheduleToDefault(){
-  WEEKDAY_SEGMENTS.length=0;
-  WEEKDAY_SEGMENTS_DEFAULT.forEach(s=>WEEKDAY_SEGMENTS.push({key:s.key,mins:s.mins,note:s.note}));
-  SUNDAY_SEGMENTS.length=0;
-  SUNDAY_SEGMENTS_DEFAULT.forEach(s=>SUNDAY_SEGMENTS.push({key:s.key,mins:s.mins,note:s.note}));
-  CFG.schedule.weekday=WEEKDAY_SEGMENTS;
-  CFG.schedule.sunday=SUNDAY_SEGMENTS;
-  try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
-  renderTemplateBoxes();
-  renderAll();
+function resetDurationsToDefault(){
+  CFG.durOverrides={weekday:{}, sunday:{}};
+  CFG.labelOverrides={weekday:{}, sunday:{}};
+  CFG.customSlots={weekday:[], sunday:[]};
+  persistCFG();
+  buildPlan(); renderAll();
   scheduleNotifications();
-  const el=document.getElementById('schedule-save-status');
-  if(el){ el.textContent='✅ Schedule reset to default.'; setTimeout(()=>{ if(el.textContent.startsWith('✅')) el.textContent=''; },3000); }
+  const st=document.getElementById('dur-status');
+  if(st){ st.textContent='↺ Reset to default template.'; setTimeout(()=>{ st.textContent=''; },3000); }
+}
+// Locked by default (every load): the whole template box is read-only
+// until this is toggled on, so it can never change by an accidental
+// tap. Toggling off does NOT revert unsaved edits already typed —
+// re-rendering with inputs disabled just freezes them; hit Save first
+// if you want to keep them, or Reset to discard.
+function toggleTemplateEdit(){
+  templateEditUnlocked=!templateEditUnlocked;
+  renderTemplateBoxes();
+}
+function updateTemplateEditBtn(){
+  const btn=document.getElementById('tpl-edit-toggle-btn');
+  const note=document.getElementById('tpl-locked-note');
+  if(!btn) return;
+  if(templateEditUnlocked){
+    btn.textContent='🔒 Lock Template';
+    btn.style.background='#7a1f1f'; btn.style.color='#fff'; btn.style.border='none';
+    if(note) note.textContent='Unlocked — edit descriptions/durations, add or remove slots, then tap "Save Template".';
+  } else {
+    btn.textContent='🔓 Enable Editing';
+    btn.style.background='var(--surface2)'; btn.style.color='var(--text)'; btn.style.border='1px solid var(--border)';
+    if(note) note.textContent='Locked by default so nothing changes by accident. Unlock to edit descriptions or durations, or to add/remove slots.';
+  }
 }
 
 // ══════════════════════════════════════════════════════════
@@ -3484,6 +4340,26 @@ function playAlertBeep(){
   }catch(e){ /* WebAudio unavailable — silent no-op */ }
   try{ if(navigator.vibrate) navigator.vibrate([180,80,180]); }catch(e){}
 }
+// ══════════════════════════════════════════════════════════
+// Once this app is installed as a standalone PWA, Android/Chrome
+// disallows calling `new Notification(...)` directly from page script —
+// it throws "Illegal constructor. Use ServiceWorkerRegistration.
+// showNotification() instead." (silently swallowed by the try/catch
+// around it before, which is why reminders looked like they just did
+// nothing after installing). This routes through the already-registered
+// Service Worker when one is controlling the page, and only falls back
+// to the plain constructor for regular (non-installed) browser tabs
+// where no Service Worker is involved.
+// ══════════════════════════════════════════════════════════
+function showAppNotification(title, body){
+  if('serviceWorker' in navigator && navigator.serviceWorker.controller){
+    navigator.serviceWorker.ready.then(reg=>{
+      reg.showNotification(title, {body}).catch(()=>{ try{ new Notification(title, {body}); }catch(e){} });
+    }).catch(()=>{ try{ new Notification(title, {body}); }catch(e){} });
+  } else {
+    try{ new Notification(title, {body}); }catch(e){}
+  }
+}
 function updateNotifyUI(){
   const btn=document.getElementById('notify-toggle-btn');
   const st=document.getElementById('notify-status');
@@ -3516,7 +4392,7 @@ function toggleNotifications(){
     try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
     updateNotifyUI();
     if(CFG.notify){
-      new Notification('GATE Wallah Tracker', {body:'Reminders are on — you\'ll be notified at the start of each slot today.'});
+      showAppNotification('GATE Wallah Tracker', 'Reminders are on — you\'ll be notified at the start of each slot today.');
       scheduleNotifications();
     }
   });
@@ -3527,15 +4403,17 @@ function scheduleNotifications(){
   if(!CFG.notify || typeof Notification==='undefined' || Notification.permission!=='granted') return;
   const day=PLAN[planIdx(today())];
   if(!day || day.dayType==='missed') return;
-  const segs = day.dayType==='sun' ? computeSchedule(SUNDAY_SEGMENTS,'sundayStart') : computeSchedule(WEEKDAY_SEGMENTS,'weekdayStart');
+  const merged = computeScheduleWithCustom(day.dayType==='sun' ? 'sunday' : 'weekday');
+  const segs = merged.base.concat(merged.customs);
   const now=new Date();
   const base=new Date(); base.setHours(0,0,0,0);
   segs.forEach(seg=>{
     const fireAt=new Date(base.getTime()+seg.start*60000);
     const ms=fireAt-now;
+    const body = (seg.desc||seg.note||'').replace(/<[^>]+>/g,'');
     if(ms>1000){
       const id=setTimeout(()=>{
-        try{ new Notification('GATE Wallah Tracker', {body:seg.note}); }catch(e){}
+        try{ showAppNotification('GATE Wallah Tracker', body); }catch(e){}
         playAlertBeep();
       }, ms);
       window.__notifyTimers.push(id);
@@ -3558,6 +4436,7 @@ function showPane(id,btn){
 }
 
 function renderAll(){
+  applyA11yPrefs();
   renderStats(); renderDaily(); initSettings();
 }
 
@@ -3683,6 +4562,32 @@ setInterval(()=>{
     <div class="m-headline" id="badge-name"></div>
     <div class="m-body" id="badge-desc"></div>
     <button onclick="closeBadgePopup()">Nice! 🎉</button>
+  </div>
+</div>
+<div id="focus-modal" class="motiv-overlay focus-modal" onclick="if(event.target===this) requestCloseFocusMode()">
+  <div class="focus-card">
+    <div class="focus-close" onclick="requestCloseFocusMode()" title="Close (Esc)">✕</div>
+    <div class="focus-subj" id="focus-subj"></div>
+    <div class="focus-lecname" id="focus-lecname"></div>
+    <select id="focus-item-picker" class="focus-picker" onchange="switchFocusItem(this.value)" style="display:none"></select>
+    <div class="focus-ring-wrap">
+      <svg viewBox="0 0 200 200" class="focus-ring">
+        <circle cx="100" cy="100" r="90" class="focus-ring-bg"/>
+        <circle cx="100" cy="100" r="90" class="focus-ring-fg" id="focus-ring-fg"/>
+      </svg>
+      <div class="focus-time" id="focus-time">25:00</div>
+    </div>
+    <div class="focus-presets">
+      <button onclick="setFocusPreset(25)">25m</button>
+      <button onclick="setFocusPreset(45)">45m</button>
+      <button onclick="setFocusPreset(60)">60m</button>
+    </div>
+    <div class="focus-controls">
+      <button id="focus-startpause" onclick="toggleFocusTimer()">▶ Start</button>
+      <button onclick="resetFocusTimer()">↺ Reset</button>
+    </div>
+    <div class="focus-stats" id="focus-stats"></div>
+    <button class="focus-done-btn" id="focus-done-btn" onclick="finishFocusLecture()">✅ Mark Done & Next</button>
   </div>
 </div>
 </body>
