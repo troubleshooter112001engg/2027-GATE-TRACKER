@@ -1102,9 +1102,18 @@ const CHAPTERS = {
 function flattenQueue(order, skip){
   const q=[];
   order.forEach(subj=>{
+    const s = skip && skip[subj];
+    const isFullSkipArr = Array.isArray(s);
     CHAPTERS[subj].forEach(([chName,count])=>{
-      if(skip && skip[subj] && skip[subj].includes(chName)) return;
-      for(let i=1;i<=count;i++) q.push({subj, chapter:chName, lecNum:i, chTotal:count});
+      if(isFullSkipArr && s.includes(chName)) return;
+      // Partial skip: skip[subj] can also be an object like
+      // { 'Chapter Name': alreadyDoneCount } — used when only the
+      // FIRST few lectures of a chapter were already watched before
+      // this tracker started (e.g. DM's Mathematical Logic below),
+      // rather than the whole chapter. The queue then starts at
+      // lecNum = alreadyDoneCount + 1 instead of 1.
+      const already = (!isFullSkipArr && s && s[chName]) || 0;
+      for(let i=already+1;i<=count;i++) q.push({subj, chapter:chName, lecNum:i, chTotal:count});
     });
   });
   return q;
@@ -1120,7 +1129,14 @@ const GROUP2_ORDER = ['DM','TOC','CD','DBMS','ALGO'];   // CP & DS already done,
 // nothing disappears from the syllabus view or the stats.
 const G1_SCHEDULE_SKIP = { COA: ['Basics of COA','Instructions and Addressing Modes','CPU Control Unit'] };
 const G1_QUEUE = flattenQueue(GROUP1_ORDER, G1_SCHEDULE_SKIP);
-const G2_QUEUE = flattenQueue(GROUP2_ORDER);
+// DM's "Mathematical Logic" chapter: the person had already watched
+// lectures 1–5 of it before starting this tracker, so the day-by-day
+// teaching queue should start at lecture 6 on the tracker's start date
+// (i.e. lectures 6 & 7 land on day 1) instead of re-assigning 1–5.
+// This is a PARTIAL skip (object: chapter -> count already done),
+// unlike G1_SCHEDULE_SKIP above which fully omits whole chapters.
+const G2_SCHEDULE_SKIP = { DM: { 'Mathematical Logic': 5 } };
+const G2_QUEUE = flattenQueue(GROUP2_ORDER, G2_SCHEDULE_SKIP);
 const APT_QUEUE = flattenQueue(['APT']);
 
 // ══════════════════════════════════════════════════════════
@@ -1224,10 +1240,16 @@ const CP_REV_START_DAY = realStudyDayNumForDateStr(CP_REV_START_DATE) - 1;
 // subject is actually done).
 function subjSkippedLectures(subj, skip){
   if(!skip || !skip[subj] || !CHAPTERS[subj]) return 0;
-  return skip[subj].reduce((a,chName)=>{
-    const ch = CHAPTERS[subj].find(c=>c[0]===chName);
-    return a + (ch ? ch[1] : 0);
-  },0);
+  const s = skip[subj];
+  if(Array.isArray(s)){
+    // Full-chapter skip (G1_SCHEDULE_SKIP-style): whole chapters omitted.
+    return s.reduce((a,chName)=>{
+      const ch = CHAPTERS[subj].find(c=>c[0]===chName);
+      return a + (ch ? ch[1] : 0);
+    },0);
+  }
+  // Partial skip (G2_SCHEDULE_SKIP-style): { chapterName: alreadyDoneCount }
+  return Object.values(s).reduce((a,n)=>a+n, 0);
 }
 
 // For each subject in `order`, the "study day number" (1 = first
@@ -1329,7 +1351,7 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays, skip, 
 // where they instead cover the Sunday chapter-test slot for exactly as
 // long as they'd otherwise have sat idle.
 const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, [], 400, G1_SCHEDULE_SKIP);
-const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, [], 400, undefined, [{subj:'CP', completionDay:CP_REV_START_DAY}]);
+const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, [], 400, G2_SCHEDULE_SKIP, [{subj:'CP', completionDay:CP_REV_START_DAY}]);
 
 // ══════════════════════════════════════════════════════════
 // FIXED PER-DAY CARRY-FORWARD MODEL
@@ -3165,7 +3187,7 @@ function buildPlan(){
   // it always reflects the current state.done/state.revDone.
   REV_MISSED_G1=[]; REV_MISSED_G2=[];
   const revTrackerG1 = makeRevBacklogTracker(GROUP1_ORDER, [], G1_SCHEDULE_SKIP, REV_CUM_G1, missed=>REV_MISSED_G1.push(...missed));
-  const revTrackerG2 = makeRevBacklogTracker(GROUP2_ORDER, [], undefined, REV_CUM_G2, missed=>REV_MISSED_G2.push(...missed), [{subj:'CP', completionDay:CP_REV_START_DAY}]);
+  const revTrackerG2 = makeRevBacklogTracker(GROUP2_ORDER, [], G2_SCHEDULE_SKIP, REV_CUM_G2, missed=>REV_MISSED_G2.push(...missed), [{subj:'CP', completionDay:CP_REV_START_DAY}]);
   for(let d=0; d<900; d++){
     const dt=new Date(startDate); dt.setDate(dt.getDate()+d);
     const dateStr=localISO(dt);
