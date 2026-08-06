@@ -804,9 +804,9 @@ if(!CFG.labelOverrides.weekday) CFG.labelOverrides.weekday={};
 if(!CFG.labelOverrides.sunday) CFG.labelOverrides.sunday={};
 
 // state.missed is loaded here (much earlier than its original spot lower
-// down) because CP_REV_START_DAY / DM_REAL_COMPLETION_DAY below need it
-// to correctly account for real missed/buffer days already recorded —
-// see realStudyDayNumForDateStr(). The rest of the state object's setup
+// down) because CP_REV_START_DAY below needs it to correctly account
+// for real missed/buffer days already recorded — see
+// realStudyDayNumForDateStr(). The rest of the state object's setup
 // (defaults, badge machinery, saveState, etc.) stays at its original
 // location further down; only the load-from-localStorage needs to happen
 // this early.
@@ -1205,19 +1205,13 @@ const CP_REV_START_DATE = '2026-08-06';
 // subtracting 1 aligns it to start exactly on 6 Aug.
 const CP_REV_START_DAY = realStudyDayNumForDateStr(CP_REV_START_DATE) - 1;
 
-// DM's own teaching completion, per the person's real-world pace, lands
-// on 12 Aug 2026 — NOT the date buildCompletionDays() would naively
-// compute by assuming a continuous, uninterrupted 2-lectures/day pace
-// from CFG.start (which happens to land on 6 Aug, the very same day CP
-// starts, leaving zero days to spread CP's backlog across). Pinning DM's
-// completion to its real date gives CP's 39 lectures a real multi-day
-// window (6 Aug through 12 Aug) to spread evenly over, instead of
-// dumping the entire backlog on a single day. Unlike CP_REV_START_DAY,
-// this is NOT offset by -1: DM's lectures should join the backlog at
-// the end of its real completion day (12 Aug) and first appear the next
-// day (13 Aug) — exactly how a normal subject completion behaves.
-const DM_REAL_COMPLETION_DATE = '2026-08-12';
-const DM_REAL_COMPLETION_DAY = realStudyDayNumForDateStr(DM_REAL_COMPLETION_DATE);
+// DM's completion is no longer manually pinned — the person has now
+// caught up on DM's extra lectures, so it's back to being calculated
+// the same way as every other subject (TOC, CD, DBMS, ALGO, COA, OS,
+// EM, CN): naively, as ceil(cumulative lectures / 2) from CFG.start.
+// (Previously a DM_REAL_COMPLETION_DATE override lived here to keep
+// CP's revision spread from colliding with DM's naive completion date
+// — no longer needed now that DM's real pace matches the naive one.)
 
 // Lectures of `subj` that were already skipped out of the day-by-day
 // teaching queue (see G1_SCHEDULE_SKIP) because they were backfilled as
@@ -1335,7 +1329,7 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays, skip, 
 // where they instead cover the Sunday chapter-test slot for exactly as
 // long as they'd otherwise have sat idle.
 const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, [], 400, G1_SCHEDULE_SKIP);
-const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, [], 400, undefined, [{subj:'CP', completionDay:CP_REV_START_DAY}], {DM: DM_REAL_COMPLETION_DAY});
+const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, [], 400, undefined, [{subj:'CP', completionDay:CP_REV_START_DAY}]);
 
 // ══════════════════════════════════════════════════════════
 // FIXED PER-DAY CARRY-FORWARD MODEL
@@ -3171,7 +3165,7 @@ function buildPlan(){
   // it always reflects the current state.done/state.revDone.
   REV_MISSED_G1=[]; REV_MISSED_G2=[];
   const revTrackerG1 = makeRevBacklogTracker(GROUP1_ORDER, [], G1_SCHEDULE_SKIP, REV_CUM_G1, missed=>REV_MISSED_G1.push(...missed));
-  const revTrackerG2 = makeRevBacklogTracker(GROUP2_ORDER, [], undefined, REV_CUM_G2, missed=>REV_MISSED_G2.push(...missed), [{subj:'CP', completionDay:CP_REV_START_DAY}], {DM: DM_REAL_COMPLETION_DAY});
+  const revTrackerG2 = makeRevBacklogTracker(GROUP2_ORDER, [], undefined, REV_CUM_G2, missed=>REV_MISSED_G2.push(...missed), [{subj:'CP', completionDay:CP_REV_START_DAY}]);
   for(let d=0; d<900; d++){
     const dt=new Date(startDate); dt.setDate(dt.getDate()+d);
     const dateStr=localISO(dt);
