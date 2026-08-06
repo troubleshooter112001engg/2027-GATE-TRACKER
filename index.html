@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=430">
 <title>GATE CSE · GATE Wallah · Master Tracker</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0f1c">
+<meta name="theme-color" id="meta-theme-color" content="#0a0f1c">
+<script>
+// Apply saved theme before first paint to avoid a flash of the wrong theme.
+try{
+  var __t = localStorage.getItem('gateTheme') || 'dark';
+  document.documentElement.setAttribute('data-theme', __t);
+}catch(e){}
+</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -27,6 +34,97 @@
   --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
   --grad-warm:linear-gradient(135deg,#f0883a,var(--gold));
 }
+/* ── LIGHT THEME (white + light green) ── */
+html[data-theme="light"]{
+  --bg:#f4faf6; --surface:#ffffff; --surface2:#eef8f1; --surface3:#dff2e6;
+  --border:#cdeada; --border2:#b3ddc4;
+  --text:#123321; --text2:#3f6350; --text3:#6f8f7d;
+  --accent:#16a34a; --accent2:#0e9488; --accent3:#0ea5e9;
+  --gold:#c8850f; --gold2:#e8a63c;
+  --g1:#16a34a; --g2:#c8850f; --g3:#dc2626; --g4:#db2777;
+  --grp1:#0284c7; --grp2:#d9770a;
+  --shadow:0 4px 20px rgba(20,80,50,.10);
+  --shadow-lift:0 8px 24px rgba(20,80,50,.14);
+  --glow-accent:0 0 0 1px rgba(22,163,74,.25), 0 0 22px rgba(22,163,74,.14);
+  --glow-gold:0 0 0 1px rgba(200,133,15,.28), 0 0 18px rgba(200,133,15,.14);
+  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
+  --grad-warm:linear-gradient(135deg,#e8973a,var(--gold));
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(22,163,74,.09), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(14,165,233,.06), transparent),
+    var(--bg);
+}
+html[data-theme="light"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.15)}
+/* ── MINT THEME (light + extra light-green, deeper green surfaces) ── */
+html[data-theme="mint"]{
+  --bg:#eafaf1; --surface:#ffffff; --surface2:#dcf5e6; --surface3:#c0eccf;
+  --border:#a9e2bd; --border2:#87d4a2;
+  --text:#0e2818; --text2:#2f5a3f; --text3:#5c8570;
+  --accent:#0f9d4d; --accent2:#059669; --accent3:#10b981;
+  --gold:#b97a0a; --gold2:#e2a63c;
+  --g1:#0f9d4d; --g2:#b97a0a; --g3:#dc2626; --g4:#db2777;
+  --grp1:#0284c7; --grp2:#d9770a;
+  --shadow:0 4px 20px rgba(15,120,70,.12);
+  --shadow-lift:0 8px 24px rgba(15,120,70,.16);
+  --glow-accent:0 0 0 1px rgba(15,157,77,.28), 0 0 22px rgba(15,157,77,.16);
+  --glow-gold:0 0 0 1px rgba(185,122,10,.28), 0 0 18px rgba(185,122,10,.14);
+  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
+  --grad-warm:linear-gradient(135deg,#e8973a,var(--gold));
+}
+html[data-theme="mint"] body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(15,157,77,.14), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(16,185,129,.10), transparent),
+    var(--bg);
+}
+html[data-theme="mint"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.15)}
+/* ── PEACEFUL THEME (lavender/purple forward, calming but higher-contrast) ── */
+html[data-theme="peaceful"]{
+  --bg:#f1ecfa; --surface:#ffffff; --surface2:#e6d9f7; --surface3:#d5bdef;
+  --border:#c3a3e6; --border2:#a476d9;
+  --text:#241a3d; --text2:#4a3970; --text3:#7a6398;
+  --accent:#7c3fd6; --accent2:#a35fe0; --accent3:#7fae91;
+  --gold:#c9a97c; --gold2:#e2cda3;
+  --g1:#5fa876; --g2:#c9a97c; --g3:#c9526a; --g4:#b155c9;
+  --grp1:#6a5fd6; --grp2:#c9a17b;
+  --shadow:0 4px 22px rgba(90,40,160,.14);
+  --shadow-lift:0 10px 28px rgba(90,40,160,.20);
+  --glow-accent:0 0 0 1px rgba(124,63,214,.32), 0 0 24px rgba(124,63,214,.20);
+  --glow-gold:0 0 0 1px rgba(201,169,124,.28), 0 0 18px rgba(201,169,124,.14);
+  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent2));
+  --grad-warm:linear-gradient(135deg,var(--gold2),var(--gold));
+}
+html[data-theme="peaceful"] body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(124,63,214,.14), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(163,95,224,.10), transparent),
+    var(--bg);
+}
+html[data-theme="peaceful"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.14)}
+/* ── PRODUCTIVE THEME (dark + vivid orange/amber, high-energy & motivating) ── */
+html[data-theme="productive"]{
+  --bg:#14100d; --surface:#1c1613; --surface2:#251d18; --surface3:#2f251f;
+  --border:#3a2e26; --border2:#4a3b30;
+  --text:#fdf6f0; --text2:#d9c2b0; --text3:#a3897a;
+  --accent:#ff5722; --accent2:#ffb300; --accent3:#ff3b3b;
+  --gold:#ffb300; --gold2:#ffd54f;
+  --g1:#4caf50; --g2:#ffb300; --g3:#ff3b3b; --g4:#ff4081;
+  --grp1:#29b6f6; --grp2:#ff7043;
+  --shadow:0 4px 24px rgba(0,0,0,.55);
+  --shadow-lift:0 8px 28px rgba(0,0,0,.45);
+  --glow-accent:0 0 0 1px rgba(255,87,34,.3), 0 0 24px rgba(255,87,34,.22);
+  --glow-gold:0 0 0 1px rgba(255,179,0,.32), 0 0 20px rgba(255,179,0,.18);
+  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent2));
+  --grad-warm:linear-gradient(135deg,var(--accent),var(--gold));
+}
+html[data-theme="productive"] body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(255,87,34,.14), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(255,179,0,.09), transparent),
+    var(--bg);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 body{background:
@@ -42,6 +140,15 @@ body{background:
 .topbar .sub{font-size:11px;color:var(--text3);flex:1}
 .stat-pill{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:.2s}
 .stat-pill:hover{border-color:var(--border2);transform:translateY(-1px)}
+.theme-toggle{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--text2);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:.2s;font-family:var(--font-body)}
+.theme-toggle:hover{border-color:var(--border2);transform:translateY(-1px);color:var(--text)}
+.theme-bar{width:100%;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;justify-content:center}
+.theme-bar-inner{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;justify-content:center}
+.theme-btn{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;font-family:var(--font-body);color:var(--text2);cursor:pointer;transition:.18s;white-space:nowrap}
+.theme-btn:hover{color:var(--text)}
+.theme-btn.active{background:var(--surface);border-color:var(--border2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.theme-btn .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.2);box-shadow:0 0 0 2px transparent;transition:.18s}
+.theme-btn.active .dot{box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
 .stat-pill span{color:var(--accent2);font-weight:700;font-family:var(--font-mono)}
 .stat-pill.p-done span{color:var(--g1)}
 .stat-pill.p-day span{color:var(--accent3)}
@@ -414,6 +521,16 @@ body{background:
 </head>
 <body>
 
+<div class="theme-bar" id="theme-bar">
+  <div class="theme-bar-inner" id="theme-picker">
+    <button type="button" class="theme-btn" data-theme-opt="dark" onclick="setTheme('dark')"><span class="dot" style="background:#0a0f1c"></span>Dark</button>
+    <button type="button" class="theme-btn" data-theme-opt="light" onclick="setTheme('light')"><span class="dot" style="background:#16a34a"></span>Light</button>
+    <button type="button" class="theme-btn" data-theme-opt="mint" onclick="setTheme('mint')"><span class="dot" style="background:#0f9d4d"></span>Mint</button>
+    <button type="button" class="theme-btn" data-theme-opt="peaceful" onclick="setTheme('peaceful')"><span class="dot" style="background:#8b7cc9"></span>Peaceful</button>
+    <button type="button" class="theme-btn" data-theme-opt="productive" onclick="setTheme('productive')"><span class="dot" style="background:#ff5722"></span>Productive</button>
+  </div>
+</div>
+
 <div class="topbar">
   <h1>⚡ GATE CSE · GATE Wallah Tracker</h1>
   <div class="stat-pill">📚 Total lecs: <span id="stat-total">—</span></div>
@@ -425,11 +542,14 @@ body{background:
   <div class="stat-pill" style="background:var(--grad-warm)" title="Counts consecutive days where every lecture was watched. Previous Subject Revision slots are a bonus — leaving one unfinished won't break your streak.">🔥 Streak: <span id="stat-streak">—</span></div>
   <div class="stat-pill" id="stat-readiness-pill" title="Blended score: lecture completion (50%), chapter-test coverage (30%), PYQ coverage (20%) — weighted by each subject's GATE weightage">🎯 Readiness: <span id="stat-readiness">—</span>%</div>
   <div class="stat-pill" id="stat-level-pill" style="background:linear-gradient(135deg,#7c3aed,#a855f7)" title="Earn XP for lectures, revisions, and tests">🏆 Level <span id="stat-level">1</span></div>
+  <div class="stat-pill" id="stat-missed-pill" onclick="toggleRevMissedPanel()" style="cursor:pointer;background:var(--surface2)" title="Chapters/lectures whose revision deadline passed before you finished them — read-only reminder, tap to view">🗂️ Backlog: <span id="stat-missed">0</span></div>
 </div>
 
 <div id="exam-readiness-banner" class="exam-banner" style="display:none"></div>
 
 <div id="glance-card" class="glance-card" style="display:none"></div>
+
+<div id="rev-missed-panel" class="glance-card" style="display:none"></div>
 
 <div id="milestone-strip" style="display:none"></div>
 
@@ -466,7 +586,7 @@ body{background:
 
 <!-- ════════ WEEKLY ════════ -->
 <div class="pane" id="pane-weekly" role="tabpanel" aria-labelledby="tab-weekly">
-  <div class="info-box"><b>Weekly rhythm:</b> Monday–Saturday follow the fixed 4-lecture daily slot pattern (2 from G1, 2 from G2). Sunday has its own time grid: no new core-subject lectures — a full subject test (every chapter, per group) on whichever subject just finished its Previous Subject Revision backlog, test analysis, and Aptitude. Once every subject in both groups has had its full test, Sundays automatically switch to Full-Length Mock Tests instead, cycling indefinitely — even after the syllabus is finished.</div>
+  <div class="info-box"><b>Weekly rhythm:</b> Monday–Saturday follow the fixed 4-lecture daily slot pattern (2 from G1, 2 from G2). Sunday has its own time grid, and both groups run fully independently in their own test slot: whichever subject (per group) just finished its Previous Subject Revision backlog gets a chapter-wise test, split evenly across however many Sundays that subject stays active for — until the next subject in that group's order finishes revision, at which point the switch happens on the very next Sunday. Once a group's last subject has had its turn, that group's slot automatically switches to a Full-Length Mock Test instead, cycling indefinitely — even after the syllabus is finished.</div>
   <div class="week-nav">
     <button onclick="chWeek(-1)">← Prev</button>
     <span id="week-label"></span>
@@ -488,6 +608,7 @@ body{background:
   </div>
   <div class="overall-stats" id="overall-stats"></div>
   <div id="streak-badges" style="margin-bottom:14px"></div>
+  <div id="cal-grid-label" style="font-family:var(--font-head);font-size:14px;font-weight:700;text-align:center;margin-bottom:8px"></div>
   <div class="cal-grid">
     <div class="cal-hdr">Mon</div><div class="cal-hdr">Tue</div><div class="cal-hdr">Wed</div>
     <div class="cal-hdr">Thu</div><div class="cal-hdr">Fri</div><div class="cal-hdr">Sat</div><div class="cal-hdr">Sun</div>
@@ -521,12 +642,20 @@ body{background:
   <div class="info-box" style="font-size:11px;margin-bottom:10px">Dashed line is the plan's own cumulative-lecture trajectory; the solid line is your real progress, logged once per day you use the tracker.</div>
   <div id="pace-chart" style="margin-bottom:22px"></div>
 
+  <div class="sec-head"><h2>🧪 Mock Test Score Trend</h2></div>
+  <div class="info-box" style="font-size:11px;margin-bottom:10px">Activity (lectures watched, tests attempted) isn't the same as actual exam readiness — this tracks the marks you actually scored on Full-Length Mock Tests over time, logged optionally when you mark a mock done/weak.</div>
+  <div id="mock-score-trend" style="margin-bottom:22px"></div>
+
   <div class="sec-head"><h2>📚 Subject-Wise Completion</h2></div>
   <div id="subject-bars" style="margin-bottom:22px"></div>
 
   <div class="sec-head"><h2>🚩 Recurring Weak Chapters</h2></div>
   <div class="info-box" style="font-size:11px;margin-bottom:10px">Ranked by how many times each chapter has ever been flagged weak — not just what's currently flagged — so real patterns stand out.</div>
   <div id="weak-frequency" style="margin-bottom:22px"></div>
+
+  <div class="sec-head"><h2>😴 Missed Days & Reasons</h2></div>
+  <div class="info-box" style="font-size:11px;margin-bottom:10px">Optional 1-line reasons you've logged on missed/zero-effort days, grouped so repeat patterns (e.g. exam-stress, ghar ka kaam) stand out.</div>
+  <div id="missed-reasons-panel" style="margin-bottom:22px"></div>
 
   <div class="sec-head"><h2>🧠 Smart Spaced Revision</h2></div>
   <div class="info-box" style="font-size:11px;margin-bottom:10px">Runs alongside (doesn't replace) your fixed weekly Previous Subject Revision slots. Once a chapter's lectures are all done, rate how well you recall it — <b>Hard / Medium / Easy</b> — and it schedules its own next review date, growing further apart each time you say Easy and resetting to tomorrow if you say Hard. Purely self-paced, on top of the structured schedule.</div>
@@ -631,6 +760,37 @@ body{background:
 
 <script>
 // ══════════════════════════════════════════════════════════
+// THEME (5 options: dark, light, mint, peaceful, productive)
+// ══════════════════════════════════════════════════════════
+const THEME_META = {
+  dark:       { icon:'🌙', label:'Dark',       color:'#0a0f1c' },
+  light:      { icon:'☀️', label:'Light',      color:'#f4faf6' },
+  mint:       { icon:'🌿', label:'Mint',       color:'#eafaf1' },
+  peaceful:   { icon:'🪷', label:'Peaceful',   color:'#f6f5fb' },
+  productive: { icon:'🔥', label:'Productive', color:'#14100d' },
+};
+function currentTheme(){
+  const t = document.documentElement.getAttribute('data-theme');
+  return THEME_META[t] ? t : 'dark';
+}
+function applyThemeUI(){
+  const t = currentTheme();
+  const meta = THEME_META[t];
+  const metaTag = document.getElementById('meta-theme-color');
+  if(metaTag) metaTag.setAttribute('content', meta.color);
+  document.querySelectorAll('.theme-btn').forEach(el=>{
+    el.classList.toggle('active', el.getAttribute('data-theme-opt')===t);
+  });
+}
+function setTheme(name){
+  if(!THEME_META[name]) return;
+  document.documentElement.setAttribute('data-theme', name);
+  try{ localStorage.setItem('gateTheme', name); }catch(e){}
+  applyThemeUI();
+}
+applyThemeUI();
+
+// ══════════════════════════════════════════════════════════
 // CONFIG (editable via Settings)
 // ══════════════════════════════════════════════════════════
 let CFG = { start: '2026-07-13', examDate: '', times:{weekdayStart:'05:00', sundayStart:'05:00'}, notify:false, durOverrides:{weekday:{}, sunday:{}}, labelOverrides:{weekday:{}, sunday:{}}, customSlots:{weekday:[], sunday:[]} };
@@ -642,6 +802,17 @@ if(!CFG.durOverrides.sunday) CFG.durOverrides.sunday={};
 if(!CFG.labelOverrides) CFG.labelOverrides={weekday:{}, sunday:{}};
 if(!CFG.labelOverrides.weekday) CFG.labelOverrides.weekday={};
 if(!CFG.labelOverrides.sunday) CFG.labelOverrides.sunday={};
+
+// state.missed is loaded here (much earlier than its original spot lower
+// down) because CP_REV_START_DAY / DM_REAL_COMPLETION_DAY below need it
+// to correctly account for real missed/buffer days already recorded —
+// see realStudyDayNumForDateStr(). The rest of the state object's setup
+// (defaults, badge machinery, saveState, etc.) stays at its original
+// location further down; only the load-from-localStorage needs to happen
+// this early.
+let state = { done:{}, missed:{}, missedReasons:{}, revDone:{}, testDone:{}, mockScores:{}, unlocked:{}, pyqDone:{}, completionLocked:{}, motivShown:{}, paceLog:{}, weakCount:{}, badgesShown:{}, focusLog:{}, srData:{}, uiPrefs:{largeText:false, reduceMotion:false, glanceCollapsed:false, milestoneCollapsed:false} };
+try { const s=localStorage.getItem('gateState2'); if(s) state=Object.assign({done:{},missed:{},missedReasons:{},revDone:{},testDone:{},mockScores:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},paceLog:{},weakCount:{},badgesShown:{},focusLog:{},srData:{},uiPrefs:{largeText:false,reduceMotion:false,glanceCollapsed:false,milestoneCollapsed:false}},JSON.parse(s)); } catch(e){}
+if(!state.missed) state.missed={};
 if(!CFG.customSlots) CFG.customSlots={weekday:[], sunday:[]};
 if(!CFG.customSlots.weekday) CFG.customSlots.weekday=[];
 if(!CFG.customSlots.sunday) CFG.customSlots.sunday=[];
@@ -719,9 +890,9 @@ const SUNDAY_SEGMENTS = [
   {key:'wake',      mins:90,  note:'⏰ Wake up! Yoga, Fresh up & Daily Work time'},
   {key:'bath',      mins:90,  note:'🛁 Bath, Worship, Meditation & Rest'},
   {key:'breakfast', mins:90,  note:'🍳 Breakfast time'},
-  {key:'test',      mins:180, note:'📝 Test time — Full Subject Test / Mock Test'},
+  {key:'test',      mins:180, note:'📝 Test time — Group 1 Subject Test / Mock Test'},
   {key:'lunch',     mins:120, note:'🍽️ Lunch + rest'},
-  {key:'analysis',  mins:150, note:'📋 Test Analysis time'},
+  {key:'test2',     mins:150, note:'📝 Test time — Group 2 Subject Test / Mock Test'},
   {key:'apt',       mins:105, note:'🎯 Aptitude time'},
   {key:'dinner',    mins:225, note:'🍽️ Dinner + chill'},
 ];
@@ -753,8 +924,8 @@ const WEEKDAY_LABELS=['Wake up! Fresh up','Group 1 · Lecture 1','Bath, Worship,
     'Group 2 · Lecture 1','Short break','Group 2 · Lecture 2','Break / walk',
     'Today\'s G2 Lecture Recall + DPP/Workbook','Dinner + rest',
     'Previous Subject Revision — Group 1','Previous Subject Revision — Group 2'];
-const SUNDAY_LABELS=['Wake up! Yoga, Fresh up & Daily Work','Bath, Worship, Meditation & Rest','Breakfast','Full Subject Test — whichever subject (per group) just finished its Previous Subject Revision backlog, tested in full (every chapter at once). Once every subject in both groups has had its turn, this becomes a Full-Length Mock Test instead, and repeats indefinitely from then on',
-    'Lunch + rest','Test Analysis (error log)','Aptitude','Dinner + chill'];
+const SUNDAY_LABELS=['Wake up! Yoga, Fresh up & Daily Work','Bath, Worship, Meditation & Rest','Breakfast','Group 1 Subject Test — whichever Group 1 subject just finished its Previous Subject Revision backlog, tested chapter-wise (split evenly across the Sundays that subject stays active for). Once Group 1\'s last subject has had its turn, this becomes a Full-Length Mock Test instead, and repeats indefinitely from then on',
+    'Lunch + rest','Group 2 Subject Test — whichever Group 2 subject just finished its Previous Subject Revision backlog, tested chapter-wise the same way. Once Group 2\'s last subject has had its turn, this becomes a Full-Length Mock Test instead','Aptitude','Dinner + chill'];
 // Returns a saved custom description for a fixed slot if the user has
 // edited one, else the given default (which may contain HTML/emoji) —
 // used everywhere the actual Today page renders a slot's text, so an
@@ -986,17 +1157,130 @@ const G2_ALL_CHAPTERS = allChaptersForOrder(GROUP2_ORDER);
 // ══════════════════════════════════════════════════════════
 function subjTotalLectures(subj){ return CHAPTERS[subj] ? CHAPTERS[subj].reduce((a,c)=>a+c[1],0) : 0; }
 
+// Converts a calendar date to its "study day number" (1 = the first
+// Mon–Sat teaching day from CFG.start, counting only non-Sunday days) —
+// the same unit buildCompletionDays() produces completion days in.
+// Used to pin CP's revision start to an exact calendar date below
+// instead of letting it default to day 1 of the whole plan.
+function studyDayNumForDateStr(dateStr){
+  const start = new Date(CFG.start+'T00:00:00');
+  const target = new Date(dateStr+'T00:00:00');
+  let cnt=0;
+  const d=new Date(start);
+  while(d<=target){ if(d.getDay()!==0) cnt++; d.setDate(d.getDate()+1); }
+  return cnt;
+}
+// Same idea as studyDayNumForDateStr, but also skips any day already
+// marked missed/buffer in state.missed — matching exactly how buildPlan()'s
+// real studyDayCounter advances (see the `if(state.missed[dateStr])`
+// branch there, which skips incrementing it entirely). Pinning CP's
+// revision start (and DM's real completion) with the calendar-only
+// version caused CP to silently start LATE whenever missed days existed
+// in between: the live counter reaches that day-number later than the
+// calendar date alone would suggest, since missed days don't advance it.
+// This version stays in sync no matter how many missed days pile up.
+function realStudyDayNumForDateStr(dateStr){
+  const start = new Date(CFG.start+'T00:00:00');
+  const target = new Date(dateStr+'T00:00:00');
+  let cnt=0;
+  const d=new Date(start);
+  while(d<=target){
+    const ds = localISO(d);
+    if(d.getDay()!==0 && !state.missed[ds]) cnt++;
+    d.setDate(d.getDate()+1);
+  }
+  return cnt;
+}
+// CP (Group 2) was already fully lectured before this plan started, but
+// per the person's request its "Previous Subject Revision" backlog
+// should start on 6 Aug 2026 specifically (not from day 1 of the plan).
+// Treated exactly like a normal subject completion — its lectures join
+// the backlog on this one study day — rather than as an "initial"
+// backlog present from the very start.
+const CP_REV_START_DATE = '2026-08-06';
+// completionDay must be the study day BEFORE the desired revision-start
+// date: the backlog-fill loop (while(...completionDay===n)) runs after
+// today's pull, so revision always begins the day AFTER completionDay.
+// Passing 6 Aug's own day number here made CP surface a day late (7 Aug);
+// subtracting 1 aligns it to start exactly on 6 Aug.
+const CP_REV_START_DAY = realStudyDayNumForDateStr(CP_REV_START_DATE) - 1;
+
+// DM's own teaching completion, per the person's real-world pace, lands
+// on 12 Aug 2026 — NOT the date buildCompletionDays() would naively
+// compute by assuming a continuous, uninterrupted 2-lectures/day pace
+// from CFG.start (which happens to land on 6 Aug, the very same day CP
+// starts, leaving zero days to spread CP's backlog across). Pinning DM's
+// completion to its real date gives CP's 39 lectures a real multi-day
+// window (6 Aug through 12 Aug) to spread evenly over, instead of
+// dumping the entire backlog on a single day. Unlike CP_REV_START_DAY,
+// this is NOT offset by -1: DM's lectures should join the backlog at
+// the end of its real completion day (12 Aug) and first appear the next
+// day (13 Aug) — exactly how a normal subject completion behaves.
+const DM_REAL_COMPLETION_DATE = '2026-08-12';
+const DM_REAL_COMPLETION_DAY = realStudyDayNumForDateStr(DM_REAL_COMPLETION_DATE);
+
+// Lectures of `subj` that were already skipped out of the day-by-day
+// teaching queue (see G1_SCHEDULE_SKIP) because they were backfilled as
+// already-done before the tracker's date-paced schedule caught up to
+// them. These still count toward the subject for revision purposes
+// later, but they must NOT count toward how many teaching-days it takes
+// to actually reach the end of the subject — otherwise the projected
+// completion day lands later than the subject really finishes, and the
+// revision backlog starts late (showing "fully cleared" even after the
+// subject is actually done).
+function subjSkippedLectures(subj, skip){
+  if(!skip || !skip[subj] || !CHAPTERS[subj]) return 0;
+  return skip[subj].reduce((a,chName)=>{
+    const ch = CHAPTERS[subj].find(c=>c[0]===chName);
+    return a + (ch ? ch[1] : 0);
+  },0);
+}
+
 // For each subject in `order`, the "study day number" (1 = first
 // Mon–Sat teaching day, counting only non-Sunday/non-missed days)
 // on which its last lecture is taught, given 2 new lectures/day.
-function buildCompletionDays(order){
+// `skip` (optional) mirrors G1_SCHEDULE_SKIP-style exclusions so the
+// completion day lines up with the subject's ACTUAL teaching queue
+// (see subjSkippedLectures above) instead of its raw full chapter list.
+// `overrides` (optional) lets a specific subject's completion day be
+// pinned to a real/known value (see DM_REAL_COMPLETION_DAY above)
+// instead of the naive continuous-2-lectures/day estimate — the
+// cumulative lecture count still advances normally for every subject
+// (including the overridden one) so every LATER subject's own computed
+// completion day is unaffected.
+function buildCompletionDays(order, skip, overrides){
   let cum=0; const arr=[];
-  order.forEach(subj=>{ cum+=subjTotalLectures(subj); arr.push({subj, completionDay:Math.ceil(cum/2)}); });
+  order.forEach(subj=>{
+    cum += subjTotalLectures(subj) - subjSkippedLectures(subj, skip);
+    const day = (overrides && overrides[subj]!=null) ? overrides[subj] : Math.ceil(cum/2);
+    arr.push({subj, completionDay:day});
+  });
   return arr;
 }
 
-function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays){
-  const completions = buildCompletionDays(order);
+// Given a day's base lecture-count cut from the FRONT of `backlog`, checks
+// whether that cut lands mid-chapter (the last included item and the very
+// next, would-spill-to-tomorrow item share the same subject+chapter). If
+// so, and only 1 or 2 more lectures of that SAME chapter remain right
+// after the cut, extend the count to include them — so the chapter
+// finishes cleanly today instead of leaving a near-nothing 1-2 lecture
+// tail dangling for tomorrow. A tail of 3 or more is left alone; that's
+// a real chunk of work, not just a rounding remainder, so it stays with
+// its own day as usual. Already landing exactly on a chapter boundary
+// (or at the end of the backlog) is a no-op.
+function chapterBoundaryExtend(backlog, base){
+  if(base<=0 || base>=backlog.length) return base;
+  const cur=backlog[base-1], next=backlog[base];
+  if(cur.subj!==next.subj || cur.chapter!==next.chapter) return base;
+  let extra=0, i=base;
+  while(i<backlog.length && backlog[i].subj===next.subj && backlog[i].chapter===next.chapter){ extra++; i++; }
+  return extra<=2 ? base+extra : base;
+}
+function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays, skip, extraCompletions, overrides){
+  let completions = buildCompletionDays(order, skip, overrides);
+  if(extraCompletions && extraCompletions.length){
+    completions = [...extraCompletions, ...completions].sort((a,b)=>a.completionDay-b.completionDay);
+  }
   let backlog = flattenQueue(initialBacklogSubjKeys);
   let ptr = 0;
   let nextDeadline = completions.length ? completions[0].completionDay : null;
@@ -1007,7 +1291,18 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays){
       if(nextDeadline!=null){
         const daysLeft = nextDeadline - n + 1;
         if(daysLeft>0){
-          const count = Math.min(backlog.length, Math.ceil(backlog.length/daysLeft));
+          // Equal split by LECTURE COUNT across every remaining available
+          // day — floor(remaining/daysLeft), recomputed fresh each day, so
+          // the EARLIER days in a run get the plain base count and any
+          // leftover lecture(s) needed to reach the subject's total land
+          // on the LATER days instead of being front-loaded (39 lectures
+          // over 6 days -> 6,6,6,7,7,7, not 7 on day one). At least 1/day
+          // whenever the backlog isn't empty, so a light backlog spread
+          // over many days doesn't stall at 0 until the deadline forces
+          // it out all at once. Then chapterBoundaryExtend may pull in
+          // 1-2 extra to avoid leaving a near-nothing chapter tail.
+          let count = Math.min(backlog.length, Math.max(1, Math.floor(backlog.length/daysLeft)));
+          count = chapterBoundaryExtend(backlog, count);
           todays = backlog.splice(0,count);
         } else {
           // safety fallback, shouldn't normally trigger
@@ -1015,7 +1310,8 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays){
         }
       } else {
         // no further subjects queued — steady clean-up pace
-        todays = backlog.splice(0, Math.min(3, backlog.length));
+        const count = Math.min(3, backlog.length);
+        todays = backlog.splice(0, count);
       }
     }
     schedule.push(todays);
@@ -1028,8 +1324,45 @@ function simulateRevisionSchedule(order, initialBacklogSubjKeys, maxDays){
   return schedule;
 }
 
-const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, ['DL'], 400);
-const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, ['CP','DS'], 400);
+// DL (Group 1) and DS (Group 2) were both already fully lectured before
+// this plan started. Per how the daily "Previous Subject Revision" slot
+// should actually work: DL and DS are deliberately left OUT of it —
+// the slot starts clean with whichever real subject finishes first in
+// each group's own order (COA for Group 1, since there's no leftover
+// subject to bridge the gap; CP for Group 2, since DM hasn't finished
+// yet and CP is the one subject standing by to fill that slot until it
+// does). DL/DS aren't lost, though — see REV_FINISH_LIST_G1/G2 below,
+// where they instead cover the Sunday chapter-test slot for exactly as
+// long as they'd otherwise have sat idle.
+const REV_SCHEDULE_G1 = simulateRevisionSchedule(GROUP1_ORDER, [], 400, G1_SCHEDULE_SKIP);
+const REV_SCHEDULE_G2 = simulateRevisionSchedule(GROUP2_ORDER, [], 400, undefined, [{subj:'CP', completionDay:CP_REV_START_DAY}], {DM: DM_REAL_COMPLETION_DAY});
+
+// ══════════════════════════════════════════════════════════
+// FIXED PER-DAY CARRY-FORWARD MODEL
+// ------------------------------------------------------------
+// REV_SCHEDULE_G1/G2 above is the deterministic, precomputed-once plan —
+// each day's array length is that day's fixed lecture allotment (equal
+// split by lecture count over the subject's available days, exactly as
+// intended). REV_CUM_G1/G2 turns that into a running cumulative total:
+// REV_CUM[n-1] = how many revision items SHOULD be finished by the end
+// of study-day n if every day's own allotment were completed on time.
+// The live tracker (makeRevBacklogTracker below) uses this fixed
+// cumulative target instead of recalculating a fresh equal split across
+// every remaining day on every call — that recalculation was the bug:
+// falling behind on one day quietly grew the allotment for ALL later
+// days too, not just the next one. With a fixed target, today's count
+// is simply (today's own fixed allotment) + (whatever is still undone
+// from every earlier day) — a plain forward carry, same as the
+// weekday-lecture carry model already used elsewhere, and later days'
+// own allotments never shift just because an earlier day slipped.
+// ══════════════════════════════════════════════════════════
+function cumulativeCounts(schedule){
+  const out=[]; let sum=0;
+  schedule.forEach(day=>{ sum+=day.length; out.push(sum); });
+  return out;
+}
+const REV_CUM_G1 = cumulativeCounts(REV_SCHEDULE_G1);
+const REV_CUM_G2 = cumulativeCounts(REV_SCHEDULE_G2);
 
 // ══════════════════════════════════════════════════════════
 // SUNDAY CHAPTER-WISE TEST — which subject is "up for testing"
@@ -1055,8 +1388,20 @@ function sortedFinishList(map, order, initialSubjs){
   const seq=[...initialSubjs, ...order];
   return seq.filter(s=>map[s]!=null).map(s=>({subj:s, finishDay:map[s]})).sort((a,b)=>a.finishDay-b.finishDay);
 }
-const REV_FINISH_LIST_G1 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G1), GROUP1_ORDER, ['DL']);
-const REV_FINISH_LIST_G2 = sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G2), GROUP2_ORDER, ['CP','DS']);
+// DL/DS get NO slot of their own in the daily revision backlog above, so
+// before COA's (Group 1) / CP's (Group 2) own revision run even starts,
+// there'd otherwise be no subject to test on Sunday at all. DL/DS fill
+// exactly that gap — active from day one until the moment COA's / CP's
+// own revision run finishes (its real finishDay, unchanged). From there
+// the chain runs exactly as it always would: COA takes its own turn
+// until OS's revision finishes, then OS until EM's, and so on — DL/DS
+// only ever cover the empty runway before the first real subject, never
+// replace anyone's own turn.
+function withSundayPlaceholder(realFinishList, placeholderSubj){
+  return [{subj:placeholderSubj, finishDay:0}, ...realFinishList];
+}
+const REV_FINISH_LIST_G1 = withSundayPlaceholder(sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G1), GROUP1_ORDER, []), 'DL');
+const REV_FINISH_LIST_G2 = withSundayPlaceholder(sortedFinishList(lastAppearanceMap(REV_SCHEDULE_G2), GROUP2_ORDER, ['CP']), 'DS');
 
 // studyDayNum = the study-day number (Mon–Sat counter) of the most
 // recent teaching day before this Sunday — i.e. how far the backlog
@@ -1117,6 +1462,70 @@ function splitByWeight(chapters, n){
   return parts;
 }
 // ------------------------------------------------------------
+// Split chapters into `n` parts by LECTURE COUNT, allowed to cut a
+// single chapter's lectures across two (or more) consecutive parts
+// when that's the only way to keep the parts even — e.g. one chapter
+// with far more lectures than the rest no longer forces every part to
+// be lopsided; instead only THAT chapter gets divided, and every other
+// chapter stays whole. Ideal cut points are picked in lecture-space
+// (k * total/n, rounded), so a chapter is only ever split when one of
+// those ideal points genuinely falls inside it — a chapter that fits
+// cleanly into one part is never touched. Each returned entry is
+// {name, from, to, full}: `from`/`to` are 1-indexed lecture numbers
+// *within that chapter*, and `full` is true when the whole chapter
+// (lecture 1 through its last) landed in this one part.
+function splitChaptersByLectures(chapters, n){
+  const m=chapters.length;
+  if(m===0) return [];
+  const total=chapters.reduce((a,c)=>a+(c[1]||1),0);
+  n=Math.max(1, Math.min(n|0, total||1));
+  if(n<=1) return [chapters.map(([name,count])=>({name, from:1, to:(count||1), full:true}))];
+  const bounds=[0];
+  for(let k=1;k<n;k++){
+    let b=Math.round(k*total/n);
+    if(b<=bounds[k-1]) b=bounds[k-1]+1; // keep strictly increasing so no part is ever empty
+    bounds.push(b);
+  }
+  bounds.push(total);
+  const parts=[];
+  let ci=0, consumed=0, pos=0;
+  for(let p=0;p<n;p++){
+    const targetEnd=bounds[p+1];
+    const entries=[];
+    while(pos<targetEnd && ci<m){
+      const count=chapters[ci][1]||1;
+      const take=Math.min(count-consumed, targetEnd-pos);
+      const from=consumed+1, to=consumed+take;
+      entries.push({name:chapters[ci][0], from, to, full:(from===1 && to===count)});
+      consumed+=take; pos+=take;
+      if(consumed>=count){ ci++; consumed=0; }
+    }
+    parts.push(entries);
+  }
+  return parts;
+}
+// Decides, for a given chapter list and Sunday-count, whether whole
+// chapters can be handed out as-is (small lecture-count difference —
+// the common case) or whether the difference is big enough that a
+// chapter genuinely needs to be split across Sundays to keep the
+// workload even. Tries the whole-chapter DP split first (never cuts a
+// chapter); only falls back to the lecture-level split (which can cut
+// one) when the whole-chapter approach would leave a noticeably uneven
+// spread — so a chapter is split ONLY when it's actually needed.
+function bestTestSplit(chapters, n){
+  if(n<=1) return [chapters.map(([name,count])=>({name, from:1, to:(count||1), full:true}))];
+  const wholeParts=splitByWeight(chapters, n);
+  const weights=wholeParts.map(p=>p.reduce((a,c)=>a+(c[1]||1),0));
+  const total=weights.reduce((a,w)=>a+w,0);
+  const avg=total/n;
+  const maxDiff=Math.max(...weights)-Math.min(...weights);
+  const tolerance=Math.max(2, Math.round(avg*0.25));
+  if(maxDiff<=tolerance){
+    return wholeParts.map(p=>p.map(([name,count])=>({name, from:1, to:(count||1), full:true})));
+  }
+  return splitChaptersByLectures(chapters, n);
+}
+// ------------------------------------------------------------
 // Which numbered "part" of its active subject's chapter list a given
 // Sunday should test, and how many parts that subject's run spans in
 // total. A subject can stay "active" (per testSubjectForStudyDay) across
@@ -1144,6 +1553,98 @@ function sundayTestRunInfo(idx, grp){
   while(start>0 && sundays[start-1].subj===subj) start--;
   while(end<sundays.length-1 && sundays[end+1].subj===subj) end++;
   return {subj, partNum:at-start+1, partTotal:end-start+1};
+}
+// ------------------------------------------------------------
+// TODAY-ANCHORED SELF-HEALING QUEUE (per group)
+// ------------------------------------------------------------
+// The pure date-model above (testSubjectForStudyDay / sundayTestRunInfo)
+// assumes every Sunday actually gets its intended subject tested the
+// moment it comes up. In practice a subject's whole calculated window
+// can elapse before it's ever tested (e.g. the tracker wasn't checked
+// that week, or — as happened here — the per-group test-slot feature
+// itself only went live partway through a subject's window). Left
+// alone, pure date-logic would silently and permanently skip that
+// subject once its window has passed.
+//
+// This layer fixes that WITHOUT abandoning date-driven scheduling: it
+// keeps each subject's natural number of Sundays (exactly as the pure
+// date-model would have given it), but instead of pinning that run to
+// fixed calendar dates, it queues the runs one after another starting
+// from "today" — so a subject whose entire window already lapsed
+// un-tested gets pushed to the very next available Sunday, and every
+// subject queued after it shifts back by the same amount. Only
+// already-past Sundays (which can't be edited anyway) are left as they
+// were; every current/future Sunday is assigned from this shifted
+// queue. Mock-phase becomes per-group too: once a group's queue runs
+// dry, its remaining Sundays cycle through Full-Length Mock Tests —
+// independent of the other group.
+// ══════════════════════════════════════════════════════════
+// Date this self-healing, per-group Sunday queue went live. Sundays
+// before this date used the old pure-date model (or no model at all)
+// and can't be un-rung — they're excluded entirely from "spent slot"
+// counting below, so a subject whose whole natural window already fell
+// in that pre-launch gap (e.g. CP) still gets its full run starting
+// fresh from the next available Sunday, rather than being charged for
+// Sundays that never actually showed it.
+const SUNDAY_QUEUE_ANCHOR='2026-08-03';
+const _groupSundayQueueCache={};
+function buildGroupSundayQueue(grp){
+  const t=today();
+  const cacheKey=grp+'|'+t;
+  if(_groupSundayQueueCache[cacheKey]) return _groupSundayQueueCache[cacheKey];
+  const finishList = grp==='1' ? REV_FINISH_LIST_G1 : REV_FINISH_LIST_G2;
+  const sundayInfos=[];
+  for(let i=0;i<PLAN.length;i++){
+    const p=PLAN[i];
+    if(!p || p.dayType!=='sun') continue;
+    const ls=prevStudyDay(i);
+    sundayInfos.push({planIdx:i, date:p.date, sdn: ls?ls.studyDayNum:0});
+  }
+  // How many Sundays each subject would naturally span under the pure
+  // date-model (counted against the REAL Sunday calendar, not just a
+  // day-count estimate) — the last subject in the list absorbs every
+  // remaining Sunday so the queue never runs dry prematurely.
+  const counts=finishList.map((item,i)=>{
+    const nextFinish = i+1<finishList.length ? finishList[i+1].finishDay : Infinity;
+    const cnt=sundayInfos.filter(s=>s.sdn>=item.finishDay && s.sdn<nextFinish).length;
+    return {subj:item.subj, count:cnt};
+  });
+  const flatQueue=[];
+  counts.forEach(c=>{ for(let k=0;k<c.count;k++) flatQueue.push(c.subj); });
+  // Only Sundays from the launch anchor onward, once they've actually
+  // elapsed (date < today), consume a slot off the front of the queue —
+  // this is what lets the queue advance forward in real time from here
+  // on, while leaving anything before the anchor untouched.
+  const spent=sundayInfos.filter(s=>s.date>=SUNDAY_QUEUE_ANCHOR && s.date<t).length;
+  const remaining=flatQueue.slice(spent);
+  const futureSundays=sundayInfos.filter(s=>s.date>=t);
+  let qi=0;
+  const seq=futureSundays.map(()=>(qi<remaining.length ? remaining[qi++] : null));
+  const result={};
+  let mockCounter=0;
+  futureSundays.forEach((s,i)=>{
+    const subj=seq[i];
+    if(subj==null){ mockCounter++; result[s.planIdx]={mock:true, mockNum:mockCounter}; return; }
+    let start=i; while(start>0 && seq[start-1]===subj) start--;
+    let end=i; while(end<seq.length-1 && seq[end+1]===subj) end++;
+    result[s.planIdx]={subj, partNum:i-start+1, partTotal:end-start+1};
+  });
+  _groupSundayQueueCache[cacheKey]=result;
+  return result;
+}
+// planIdx -> {subj,partNum,partTotal} | {mock:true, mockNum} | undefined
+// (undefined = a PAST Sunday, before the self-healing anchor — falls
+// back to the plain pure date-model, since those days are locked and
+// can't change anyway).
+function groupSundayInfoForIdx(idx, grp){
+  const q=buildGroupSundayQueue(grp);
+  if(q[idx]) return q[idx];
+  const finishList = grp==='1' ? REV_FINISH_LIST_G1 : REV_FINISH_LIST_G2;
+  const ls=prevStudyDay(idx);
+  const sdn=ls?ls.studyDayNum:0;
+  if(isMockPhase(sdn)) return {mock:true, mockNum:mockNumberForIdx(idx)};
+  const run=sundayTestRunInfo(idx, grp);
+  return run ? run : null;
 }
 // ------------------------------------------------------------
 // SUNDAY TEST — FULL SUBJECT TEST MODE, THEN FULL-LENGTH MOCKS
@@ -1182,22 +1683,28 @@ function mockNumberForIdx(idx){
   }
   return n;
 }
-function testKey(subj,chapter){ return subj+'|CHTEST|'+chapter; }
+// `range` (optional) is a "from-to" lecture-number string like "11-20",
+// used ONLY when a chapter's test got split across more than one Sunday
+// (see splitChaptersByLectures) so each Sunday's slice of that chapter
+// is tracked as its own independent tick. Omitting `range` (the normal
+// case) reproduces the exact old key, so existing saved progress keeps
+// working.
+function testKey(subj,chapter,range){ return subj+'|CHTEST|'+chapter+(range?('|R|'+range):''); }
 // Status is one of: 'none' | 'done' | 'weak'. Legacy saved data stored a
 // plain boolean (true = done); that's handled transparently here so old
 // backups still load correctly.
-function testStatus(subj,chapter){
-  const v=state.testDone[testKey(subj,chapter)];
+function testStatus(subj,chapter,range){
+  const v=state.testDone[testKey(subj,chapter,range)];
   if(v===true) return 'done';
   return v || 'none';
 }
-function isTestDone(subj,chapter){ return testStatus(subj,chapter)!=='none'; }
+function isTestDone(subj,chapter,range){ return testStatus(subj,chapter,range)!=='none'; }
 // Click cycles: not tested → tested ✅ → flagged weak 🚩 → not tested.
 // Weak-flagged chapters surface in the "Weak Chapters to Revisit" panel
 // (shown every Sunday) until you clear them back to done or none.
-function cycleTestStatus(subj,chapter){
-  const k=testKey(subj,chapter);
-  const cur=testStatus(subj,chapter);
+function cycleTestStatus(subj,chapter,range){
+  const k=testKey(subj,chapter,range);
+  const cur=testStatus(subj,chapter,range);
   const next = cur==='none' ? 'done' : (cur==='done' ? 'weak' : 'none');
   state.testDone[k]=next;
   if(next==='weak') state.weakCount[k]=(state.weakCount[k]||0)+1;
@@ -1223,23 +1730,34 @@ function allWeakChapters(){
     if(state.testDone[k]!=='weak') return;
     const parts=k.split('|CHTEST|');
     if(parts.length!==2) return;
-    out.push({subj:parts[0], chapter:parts[1]});
+    // A range-suffixed key (chapter split across Sundays) looks like
+    // "Chapter Name|R|11-20" — split that back into the real chapter
+    // name plus the range, so callers can still label/re-target this
+    // exact slice without breaking anything expecting a plain name.
+    const rParts=parts[1].split('|R|');
+    out.push({subj:parts[0], chapter:rParts[0], range: rParts.length>1 ? rParts[1] : null});
   });
   return out;
 }
-function weakChaptersPanel(locked){
-  const weak=allWeakChapters();
+function weakChaptersPanel(weakOrLocked, maybeLocked){
+  // Backward/flexible signature: weakChaptersPanel(locked) uses every
+  // weak chapter across both groups; weakChaptersPanel(list, locked)
+  // scopes it to a specific (e.g. per-group) list.
+  const weak = Array.isArray(weakOrLocked) ? weakOrLocked : allWeakChapters();
+  const locked = Array.isArray(weakOrLocked) ? maybeLocked : weakOrLocked;
   if(!weak.length) return '';
   const items=weak.map(w=>{
     const sm=SUBJ_META[w.subj];
     if(!sm) return '';
     const chEsc=w.chapter.replace(/'/g,"\\'");
-    const clickAttr=locked?'':`onclick="cycleTestStatus('${w.subj}','${chEsc}')"`;
-    const a11y=a11yBtn(locked, `${sm.short} ${w.chapter}, flagged weak. Activate to clear.`);
+    const rangeArg = w.range ? `,'${w.range}'` : '';
+    const clickAttr=locked?'':`onclick="cycleTestStatus('${w.subj}','${chEsc}'${rangeArg})"`;
+    const label = w.range ? `${w.chapter} (Lec ${w.range})` : w.chapter;
+    const a11y=a11yBtn(locked, `${sm.short} ${label}, flagged weak. Activate to clear.`);
     return `<div ${clickAttr} ${a11y} title="${locked?'Locked — day has passed':'Click to clear this flag'}"
       style="display:inline-flex;align-items:center;gap:6px;margin:4px 8px 0 0;padding:4px 10px;border-radius:6px;font-size:12px;
       cursor:${locked?'default':'pointer'};background:var(--surface2);color:${sm.color};border:1px solid ${sm.color}">
-      🚩 <b>${sm.short}</b> · ${w.chapter}
+      🚩 <b>${sm.short}</b> · ${label}
     </div>`;
   }).join('');
   return `<div style="margin-top:14px;padding-top:10px;border-top:1px dashed var(--border2)">
@@ -1389,10 +1907,13 @@ function spacedRevisionDetail(weakList, seed, locked){
     ${rotationNote}
   </div>`;
 }
-// Renders a chapter-wise checklist (one box per chapter, not per lecture)
-// for the given subject's FULL test — every chapter appears every time
-// this subject is the active test subject (no more splitting across
-// several Sundays) — used in the Sunday Test slot.
+// Renders a chapter-wise checklist for the given subject's test slice —
+// normally one box per chapter, but when that subject's run spans
+// several Sundays and the chapters don't divide evenly by lecture count,
+// a single chapter can straddle two Sundays: in that case each Sunday
+// gets its own box for just its slice of that chapter (labelled
+// "Chapter X (Lec a-b)") and each slice is ticked completely
+// independently of the other — used in the Sunday Test slot.
 function testDetail(subj, locked, runInfo){
   if(!subj){
     return '<div style="margin-top:6px;color:var(--text3)">No subject\'s revision has fully cleared the backlog yet for this group — use the time for a mixed practice test of chapters covered so far.</div>';
@@ -1401,21 +1922,24 @@ function testDetail(subj, locked, runInfo){
   const allChapters=CHAPTERS[subj]||[];
   const partTotal = runInfo ? runInfo.partTotal : 1;
   const partNum = runInfo ? runInfo.partNum : 1;
-  const chapters = partTotal>1 ? splitByWeight(allChapters, partTotal)[partNum-1] : allChapters;
-  const boxes=chapters.map(([chName])=>{
-    const status=testStatus(subj,chName);
+  const entries = partTotal>1 ? bestTestSplit(allChapters, partTotal)[partNum-1] : allChapters.map(([name,count])=>({name, from:1, to:(count||1), full:true}));
+  const boxes=entries.map(({name:chName, from, to, full})=>{
+    const range = full ? null : `${from}-${to}`;
+    const status=testStatus(subj,chName,range);
     const chEsc=chName.replace(/'/g,"\\'");
-    const clickAttr=locked?'':`onclick="cycleTestStatus('${subj}','${chEsc}')"`;
+    const rangeArg = range ? `,'${range}'` : '';
+    const clickAttr=locked?'':`onclick="cycleTestStatus('${subj}','${chEsc}'${rangeArg})"`;
     const icon = status==='weak' ? '🚩' : (status==='done' ? '✅' : '⬜');
     const bg = status==='weak' ? 'var(--g3)' : (status==='done' ? sm.color : 'var(--surface2)');
     const fg = status==='none' ? 'var(--text2)' : '#000';
     const border = status==='none' ? 'var(--border2)' : bg;
+    const label = range ? `${chName} (Lec ${from}-${to})` : chName;
     const titleTxt = locked?'Locked — day has passed':'Click to cycle: untested → tested → weak → untested';
-    const a11y=a11yBtn(locked, `${chName}: ${status==='weak'?'flagged weak':(status==='done'?'tested':'untested')}. Activate to cycle status.`);
+    const a11y=a11yBtn(locked, `${label}: ${status==='weak'?'flagged weak':(status==='done'?'tested':'untested')}. Activate to cycle status.`);
     return `<div class="test-chip" ${clickAttr} ${a11y} title="${titleTxt}"
       style="cursor:${locked?'default':'pointer'};opacity:${locked?'0.7':'1'};
       background:${bg};color:${fg};border:1px solid ${border}">
-      ${icon} ${chName}
+      ${icon} ${label}
     </div>`;
   }).join('');
   const partLabel = partTotal>1 ? ` — Part ${partNum}/${partTotal}` : ' — full subject test (every chapter)';
@@ -1453,7 +1977,57 @@ function cycleMockStatus(n){
   state.testDone[k] = cur==='none' ? 'done' : (cur==='done' ? 'weak' : 'none');
   saveState(); renderDaily();
 }
-function mockTestDetail(n, locked){
+// ══════════════════════════════════════════════════════════
+// MOCK TEST SCORE TRACKING — the chip above only records whether a mock
+// was attempted (done/weak), never how you actually scored. This adds an
+// optional "marks obtained / total" entry per mock attempt, keyed by the
+// exact date + group + mock number so Group 1 and Group 2 attempts never
+// collide even if their mock numbering happens to coincide. Purely a
+// record for the Insights score-trend chart — never affects pace, carry-
+// over, or badges. Same edit/saved-view toggle pattern as missedReasonBox.
+// ══════════════════════════════════════════════════════════
+let editingMockScoreKey=null;
+function mockScoreKey(dateStr, group, n){ return dateStr+'|G'+group+'|'+n; }
+function editMockScore(k){ editingMockScoreKey=k; renderDaily(); }
+function saveMockScore(k, dateStr, group, n, marksVal, totalVal){
+  const marks=parseFloat(marksVal), total=parseFloat(totalVal);
+  if(!state.mockScores) state.mockScores={};
+  if(isNaN(marks) || isNaN(total) || total<=0){
+    delete state.mockScores[k];
+  } else {
+    state.mockScores[k]={date:dateStr, group, n, marks:Math.max(0,marks), total:Math.max(1,total)};
+  }
+  editingMockScoreKey=null;
+  saveState(); renderDaily(); renderInsights(); renderStats();
+}
+function mockScoreBox(dateStr, group, n){
+  const k=mockScoreKey(dateStr, group, n);
+  const rec=state.mockScores && state.mockScores[k];
+  const editing = editingMockScoreKey===k || !rec;
+  if(!editing){
+    const pct=Math.round((rec.marks/rec.total)*100);
+    const color = pct>=60 ? 'var(--g1)' : (pct>=40 ? 'var(--gold)' : 'var(--g3)');
+    return `<div style="margin-top:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;align-items:center;gap:8px">
+      <div style="flex:1;font-size:12px;color:${color};font-weight:700">📊 Scored ${rec.marks}/${rec.total} (${pct}%)</div>
+      <button onclick="editMockScore('${k}')" style="background:var(--surface3);border:1px solid var(--border2);color:var(--text2);border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">✏️ Edit</button>
+    </div>`;
+  }
+  const mv = rec ? rec.marks : '';
+  const tv = rec ? rec.total : 100;
+  return `<div style="margin-top:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+    <div style="font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">📊 Score (optional)</div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <input type="number" id="mockscore-marks-${k}" value="${mv}" placeholder="marks" min="0" step="0.5"
+        style="width:70px;background:var(--surface);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:11.5px;padding:7px 8px">
+      <span style="color:var(--text3);font-size:12px">/</span>
+      <input type="number" id="mockscore-total-${k}" value="${tv}" placeholder="total" min="1" step="0.5"
+        style="width:70px;background:var(--surface);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:11.5px;padding:7px 8px">
+      <button onclick="saveMockScore('${k}','${dateStr}','${group}',${n}, document.getElementById('mockscore-marks-${k}').value, document.getElementById('mockscore-total-${k}').value)"
+        style="background:var(--surface3);border:1px solid var(--border2);color:var(--text2);border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap;margin-left:auto">Save</button>
+    </div>
+  </div>`;
+}
+function mockTestDetail(n, locked, dateStr, group){
   const status=mockStatus(n);
   const clickAttr=locked?'':`onclick="cycleMockStatus(${n})"`;
   const icon = status==='weak' ? '🚩' : (status==='done' ? '✅' : '⬜');
@@ -1466,6 +2040,7 @@ function mockTestDetail(n, locked){
     <div class="test-chip-grid">
       <div class="test-chip" ${clickAttr} ${a11y} title="${titleTxt}" style="cursor:${locked?'default':'pointer'};opacity:${locked?'0.7':'1'};background:${bg};color:${fg};border:1px solid ${border}">${icon} Mock Test #${n}</div>
     </div>
+    ${status!=='none' && dateStr ? mockScoreBox(dateStr, group, n) : ''}
   </div>`;
 }
 // Renders the Sunday Aptitude block with its own checkboxes (up to the
@@ -1735,10 +2310,12 @@ const INSIGHTS=[
 // ══════════════════════════════════════════════════════════
 // STATE (checkbox completion tracking)
 // ══════════════════════════════════════════════════════════
-let state = { done:{}, missed:{}, revDone:{}, testDone:{}, unlocked:{}, pyqDone:{}, completionLocked:{}, motivShown:{}, paceLog:{}, weakCount:{}, badgesShown:{}, focusLog:{}, srData:{}, uiPrefs:{largeText:false, reduceMotion:false, glanceCollapsed:false, milestoneCollapsed:false} };
-try { const s=localStorage.getItem('gateState2'); if(s) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},paceLog:{},weakCount:{},badgesShown:{},focusLog:{},srData:{},uiPrefs:{largeText:false,reduceMotion:false,glanceCollapsed:false,milestoneCollapsed:false}},JSON.parse(s)); } catch(e){}
+// (state itself is now loaded much earlier, right after CFG — see there
+// for why. This just fills in defaults for anything an older saved
+// state might be missing.)
 if(!state.focusLog) state.focusLog={};
 if(!state.srData) state.srData={};
+if(!state.mockScores) state.mockScores={};
 if(!state.uiPrefs) state.uiPrefs={largeText:false,reduceMotion:false,glanceCollapsed:false,milestoneCollapsed:false};
 if(typeof state.uiPrefs.milestoneCollapsed==='undefined') state.uiPrefs.milestoneCollapsed=false;
 if(!state.uiPrefs) state.uiPrefs={largeText:false, reduceMotion:false, glanceCollapsed:false};
@@ -1846,7 +2423,7 @@ async function idbRestoreIfNeeded(){
     req.onsuccess=()=>{
       const rec=req.result;
       if(!rec) return;
-      if(rec.state) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{}}, rec.state);
+      if(rec.state) state=Object.assign({done:{},missed:{},missedReasons:{},revDone:{},testDone:{},mockScores:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{}}, rec.state);
       if(rec.cfg) CFG=Object.assign(CFG, rec.cfg);
       try{ localStorage.setItem('gateState2',JSON.stringify(state)); }catch(e){}
       try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
@@ -1894,6 +2471,71 @@ function toggleMissed(){
   renderStats(); renderDaily();
 }
 function lecKey(subj,chapter,lecNum){ return subj+'_'+chapter+'_'+lecNum; }
+
+// ══════════════════════════════════════════════════════════
+// MISSED-DAY REASON — a tiny optional 1-line note for why a day got
+// marked missed/buffer, or turned out zero-effort (nothing checked off
+// at all). Purely descriptive, never affects pace/carry-over math —
+// just gets grouped later on the Insights tab so real patterns (e.g.
+// "4 din exam-stress ki wajah se miss hue pichle mahine") are visible
+// instead of the missed day just vanishing into the stats.
+// ══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════════════════
+// MISSED-DAY REASON — a tiny optional 1-line note for why a day got
+// marked missed/buffer, or turned out zero-effort (nothing checked off
+// at all). Purely descriptive, never affects pace/carry-over math —
+// just gets grouped later on the Insights tab so real patterns (e.g.
+// "4 din exam-stress ki wajah se miss hue pichle mahine") are visible
+// instead of the missed day just vanishing into the stats.
+// ------------------------------------------------------------
+// Once saved, the box switches from an editable input to a read-only
+// "saved" view — the reason shown in an accent colour so it's visibly
+// different from surrounding text, with an Edit button (not Save) to
+// go back into editing. editingReasonDate tracks which single date (if
+// any) is currently in edit mode, so re-renders elsewhere don't pop the
+// box back open unexpectedly.
+// ══════════════════════════════════════════════════════════
+let editingReasonDate=null;
+function escText(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function editMissedReason(dateStr){
+  editingReasonDate=dateStr;
+  renderDaily();
+}
+function saveMissedReason(dateStr, val){
+  if(!state.missedReasons) state.missedReasons={};
+  const trimmed=(val||'').trim().slice(0,120);
+  if(trimmed) state.missedReasons[dateStr]=trimmed; else delete state.missedReasons[dateStr];
+  editingReasonDate=null;
+  saveState();
+  renderDaily();
+}
+function missedReasonBox(dateStr){
+  const val=(state.missedReasons && state.missedReasons[dateStr]) || '';
+  const editing = editingReasonDate===dateStr || !val;
+  if(!editing){
+    // Saved view: reason shown in an accent colour, clearly not a plain
+    // input anymore, with an explicit "saved" tick + Edit button.
+    return `<div style="margin:8px 0;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+      <div style="font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">💬 Kyun skip/miss hua?</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;min-width:0;font-size:12px;color:var(--accent3);font-weight:600;line-height:1.4;word-break:break-word">✅ ${escText(val)}</div>
+        <button onclick="editMissedReason('${dateStr}')"
+          style="background:var(--surface3);border:1px solid var(--border2);color:var(--text2);border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">✏️ Edit</button>
+      </div>
+    </div>`;
+  }
+  const esc=val.replace(/"/g,'&quot;');
+  return `<div style="margin:8px 0;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm)">
+    <div style="font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em">💬 Kyun skip/miss hua? (optional, 1-line)</div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="missed-reason-input-${dateStr}" value="${esc}" maxlength="120" placeholder="e.g. tabiyat kharab thi, ghar ka kaam, exam-stress…"
+        style="flex:1;min-width:0;background:var(--surface);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:11.5px;padding:7px 9px"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();saveMissedReason('${dateStr}',this.value);}">
+      <button onclick="saveMissedReason('${dateStr}', document.getElementById('missed-reason-input-${dateStr}').value)"
+        style="background:var(--surface3);border:1px solid var(--border2);color:var(--text2);border-radius:6px;padding:7px 14px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">Save</button>
+    </div>
+  </div>`;
+}
 
 // ══════════════════════════════════════════════════════════
 // UNDO TOAST — a lightweight snackbar for reverting the last
@@ -1986,7 +2628,19 @@ function resetAllData(){
     localStorage.removeItem('gateFirstLoadTs');
     localStorage.removeItem('gateLastBackupTs');
   }catch(e){}
-  location.reload();
+  // Also wipe the silent IndexedDB backup — otherwise idbRestoreIfNeeded()
+  // would see localStorage empty right after reload and quietly restore
+  // the old progress from IDB, making this "reset" a no-op in practice.
+  try{
+    if('indexedDB' in window){
+      const delReq = indexedDB.deleteDatabase('gateTrackerBackupDB');
+      delReq.onsuccess = () => location.reload();
+      delReq.onerror = () => location.reload();
+      delReq.onblocked = () => location.reload();
+    } else {
+      location.reload();
+    }
+  }catch(e){ location.reload(); }
 }
 
 // ══════════════════════════════════════════════════════════
@@ -2122,7 +2776,7 @@ async function pullFromCloud(){
     const data=doc.data();
     const stamp = data.updatedAt ? new Date(data.updatedAt).toLocaleString() : 'unknown time';
     if(!confirm('Replace this device\'s progress with the cloud version from '+stamp+'? This overwrites local data on THIS device — export a local backup first if unsure.')){ setFbStatus('Pull cancelled.'); return; }
-    if(data.state) state=Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{},focusLog:{},srData:{}}, data.state);
+    if(data.state) state=Object.assign({done:{},missed:{},missedReasons:{},revDone:{},testDone:{},mockScores:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{},badgesShown:{},focusLog:{},srData:{}}, data.state);
     if(data.cfg) CFG=Object.assign(CFG, data.cfg);
     try{ localStorage.setItem('gateState2',JSON.stringify(state)); }catch(e){}
     try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
@@ -2202,7 +2856,7 @@ function importBackup(evt){
       const data = JSON.parse(reader.result);
       if(!data || (!data.state && !data.cfg)) throw new Error('Invalid backup file');
       if(data.cfg) CFG = Object.assign(CFG, data.cfg);
-      if(data.state) state = Object.assign({done:{},missed:{},revDone:{},testDone:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{}}, data.state);
+      if(data.state) state = Object.assign({done:{},missed:{},missedReasons:{},revDone:{},testDone:{},mockScores:{},unlocked:{},pyqDone:{},completionLocked:{},motivShown:{}}, data.state);
       try{ localStorage.setItem('gateCFG2',JSON.stringify(CFG)); }catch(e){}
       saveState();
       buildPlan(); initDayIdx(); renderAll();
@@ -2281,9 +2935,11 @@ function exportMonthPDF(){
     let line=fmtDate(ds)+' — ';
     if(p.dayType==='missed'){ line+='Missed / Rest day'; }
     else if(p.dayType==='sun'){
-      const ls=prevStudyDay(idx);
-      const isMock=isMockPhase(ls?ls.studyDayNum:0);
-      line += isMock ? `Full-Length Mock Test #${mockNumberForIdx(idx)} + Aptitude ×${p.apt.length}` : 'Full Subject Test + Aptitude ×'+p.apt.length;
+      const iG1=groupSundayInfoForIdx(idx,'1');
+      const iG2=groupSundayInfoForIdx(idx,'2');
+      const g1Txt = iG1 ? (iG1.mock ? `G1 Mock #${iG1.mockNum}` : `G1 ${SUBJ_META[iG1.subj].short} Test`) : 'G1 —';
+      const g2Txt = iG2 ? (iG2.mock ? `G2 Mock #${iG2.mockNum}` : `G2 ${SUBJ_META[iG2.subj].short} Test`) : 'G2 —';
+      line += `${g1Txt} · ${g2Txt} + Aptitude ×${p.apt.length}`;
     } else {
       const subjs=[...p.g1,...p.g2].map(l=>l.parttest?SUBJ_META[l.subj].short+' Part Test: '+l.chapter:SUBJ_META[l.subj].short+' L'+l.lecNum).join(', ');
       line += subjs || 'No lectures scheduled';
@@ -2376,6 +3032,11 @@ function exportWeekICS(){
 // Sunday = test + 2 Aptitude lectures
 // ══════════════════════════════════════════════════════════
 let PLAN = [];
+// Read-only record of lectures whose subject's revision deadline passed
+// while they were still unrevised — see makeRevBacklogTracker's settle().
+// Rebuilt from scratch on every buildPlan() call.
+let REV_MISSED_G1 = [];
+let REV_MISSED_G2 = [];
 let SYLLABUS_END_DATE = null; // first date every lecture queue (G1/G2/APT) is exhausted
 // ------------------------------------------------------------
 // CARRY-FORWARD MODEL
@@ -2391,12 +3052,109 @@ let SYLLABUS_END_DATE = null; // first date every lecture queue (G1/G2/APT) is e
 // the still-undone leftovers keep cascading forward one day at a time —
 // only the actual undone lectures move, nothing is ever silently dropped,
 // and nothing gets prematurely swallowed into a whole-day "missed" state.
+// Exception: Previous Subject Revision no longer uses a separate carry
+// bucket at all — see makeRevBacklogTracker below for the real, single-
+// queue, order-preserving model that replaced it.
 // This is a pure function of state.done + today(), recomputed from day 0
 // on every call, so unlocking/editing an old day automatically ripples the
 // carry amounts forward correctly on the next render — no separate
 // mutable "auto-missed" bookkeeping needed.
 // ══════════════════════════════════════════════════════════
+// LIVE PREVIOUS-SUBJECT-REVISION TRACKER
+// ------------------------------------------------------------
+// Replaces the old "fresh batch from REV_SCHEDULE_G1/G2[day] + separate
+// capped revG1carry/revG2carry backlog bucket" model. That old model had
+// a real bug: the "fresh" batch came from a schedule pre-simulated under
+// the assumption every previous day was fully completed, while the
+// "carried over" bucket held whatever was ACTUALLY left undone. If you
+// fell behind, those two could point at different chapters entirely —
+// e.g. Chapter 1 still sitting in "carried over" while the "fresh" slot
+// had already moved on to Chapter 2 or 4, because the simulation assumed
+// Chapter 1 was long finished.
+// This tracker keeps exactly ONE real backlog queue per group, in strict
+// chapter/lecture order, and only ever removes an item from the front
+// once it's actually marked revised (isRevDone). Nothing can ever jump
+// ahead of an unfinished earlier chapter.
+// Pacing itself uses the FIXED cumulative targets (REV_CUM_G1/G2) rather
+// than recalculating a fresh equal split across all remaining days on
+// every call: today's count = today's own fixed allotment (from the
+// precomputed REV_SCHEDULE) PLUS whatever is still undone from every
+// earlier day — a plain forward carry. Falling behind only grows
+// TOMORROW's count by exactly the shortfall; it never reshuffles the
+// fixed allotment already planned for days further out.
+// ══════════════════════════════════════════════════════════
+function makeRevBacklogTracker(order, initialBacklogSubjKeys, skip, cumTargets, onMissed, extraCompletions, overrides){
+  let completions = buildCompletionDays(order, skip, overrides);
+  if(extraCompletions && extraCompletions.length){
+    completions = [...extraCompletions, ...completions].sort((a,b)=>a.completionDay-b.completionDay);
+  }
+  let backlog = flattenQueue(initialBacklogSubjKeys);
+  let totalAdded = backlog.length; // every item ever pushed into this backlog, ever (only settle() below ever removes items — by actual completion or, on the deadline day, by forced drop)
+  let ptr = 0;
+  let nextDeadline = completions.length ? completions[0].completionDay : null;
+  return {
+    // Called once per weekday `n` (1-indexed study day). Returns the
+    // paced front-of-backlog slice to show today — this IS the regular
+    // revision slot; there is no separate carry-over slice anymore.
+    // `deadlineAtPull` is the deadline that governed TODAY's pacing,
+    // captured before it potentially advances below — settle() needs
+    // this exact value (not the tracker's live nextDeadline) to tell
+    // whether today WAS the deadline day.
+    pull(n){
+      const deadlineAtPull = nextDeadline;
+      const completedSoFar = totalAdded - backlog.length;
+      // cumTargets[n-1] = fixed cumulative allotment through today, from
+      // the precomputed REV_SCHEDULE (see cumulativeCounts above). Beyond
+      // the precomputed horizon (shouldn't normally happen), fall back to
+      // "show everything still pending" as a safety net.
+      const target = (n-1)<cumTargets.length ? cumTargets[n-1] : (completedSoFar + backlog.length);
+      const count = Math.max(0, Math.min(backlog.length, target - completedSoFar));
+      const todays = backlog.slice(0, count);
+      // Once a subject's teaching completes on this exact day, its full
+      // lecture list joins the END of the backlog for future days —
+      // doesn't affect what's shown today.
+      while(ptr<completions.length && completions[ptr].completionDay===n){
+        const added = flattenQueue([completions[ptr].subj]);
+        backlog = backlog.concat(added);
+        totalAdded += added.length;
+        ptr++;
+        nextDeadline = ptr<completions.length ? completions[ptr].completionDay : null;
+      }
+      return {todays, count, deadlineAtPull};
+    },
+    // Called only for days that have actually elapsed — this is what
+    // makes the backlog real instead of a blind simulation.
+    // Normally, whatever was shown today and is STILL not marked
+    // revised stays at the very front (so it's exactly what reappears
+    // next, in order) — this is the "leftover forward-carries, next
+    // day's own fixed allotment still applies on top" behaviour.
+    // EXCEPTION — deadline day: `n` reaching `deadlineAtPull` means
+    // today WAS this subject's revision deadline (pull() already forced
+    // the entire remaining backlog out today as a last-chance batch).
+    // If items are still unrevised after that, the deadline has passed —
+    // they're dropped for good instead of being carried forward, so
+    // that subject never resurfaces in the revision slot and the next
+    // subject's own revision run starts clean, on its own schedule,
+    // undelayed by leftovers from the one before it.
+    settle(todays, count, deadlineAtPull, n){
+      const overdue = deadlineAtPull!=null && n>=deadlineAtPull;
+      if(overdue){
+        // Deadline day: whatever's still unrevised in today's forced
+        // last-chance batch is gone for good — record it (read-only,
+        // for the backlog reminder panel) instead of silently vanishing,
+        // then drop it so the subject stops resurfacing.
+        const missed = todays.filter(l=>!isRevDone(l.subj,l.chapter,l.lecNum));
+        if(missed.length && onMissed) onMissed(missed);
+        backlog = backlog.slice(count);
+      } else {
+        const stillUndone = todays.filter(l=>!isRevDone(l.subj,l.chapter,l.lecNum));
+        backlog = [...stillUndone, ...backlog.slice(count)];
+      }
+    }
+  };
+}
 function buildPlan(){
+  Object.keys(_groupSundayQueueCache).forEach(k=>delete _groupSundayQueueCache[k]);
   PLAN=[];
   SYLLABUS_END_DATE=null;
   const startDate=new Date(CFG.start+'T00:00:00');
@@ -2404,7 +3162,16 @@ function buildPlan(){
   let g1i=0, g2i=0, apti=0, studyDayCounter=0;
   let g1TestI=0, g2TestI=0;
   let carryG1=[], carryG2=[], carryApt=[];
-  let carryRevG1=[], carryRevG2=[];
+  // Live, real-completion-driven backlog trackers — see
+  // makeRevBacklogTracker above for why this replaced the old
+  // REV_SCHEDULE_G1/G2[day] + capped carry-bucket model.
+  // REV_MISSED_G1/G2 collect every lecture that reached its subject's
+  // revision deadline still unrevised — read-only record for the
+  // backlog reminder panel, rebuilt fresh on every buildPlan() call so
+  // it always reflects the current state.done/state.revDone.
+  REV_MISSED_G1=[]; REV_MISSED_G2=[];
+  const revTrackerG1 = makeRevBacklogTracker(GROUP1_ORDER, [], G1_SCHEDULE_SKIP, REV_CUM_G1, missed=>REV_MISSED_G1.push(...missed));
+  const revTrackerG2 = makeRevBacklogTracker(GROUP2_ORDER, [], undefined, REV_CUM_G2, missed=>REV_MISSED_G2.push(...missed), [{subj:'CP', completionDay:CP_REV_START_DAY}], {DM: DM_REAL_COMPLETION_DAY});
   for(let d=0; d<900; d++){
     const dt=new Date(startDate); dt.setDate(dt.getDate()+d);
     const dateStr=localISO(dt);
@@ -2451,24 +3218,29 @@ function buildPlan(){
       const g1carry=carryG1; carryG1=[];
       const g2carry=carryG2; carryG2=[];
       studyDayCounter++;
-      // Previous Subject Revision — same carry-forward model as lectures:
-      // each study day gets its own fresh paced batch from REV_SCHEDULE_G1/2,
-      // plus whatever revision items were left un-checked from a previous
-      // day's batch (revG1carry/revG2carry), shown alongside (not instead
-      // of) today's fresh batch. Anything still undone once the day elapses
-      // cascades forward one day at a time, just like g1carry/g2carry.
-      const revG1 = REV_SCHEDULE_G1[studyDayCounter-1]||[];
-      const revG2 = REV_SCHEDULE_G2[studyDayCounter-1]||[];
-      const revG1carry=carryRevG1; carryRevG1=[];
-      const revG2carry=carryRevG2; carryRevG2=[];
+      // Previous Subject Revision — one real, sequence-preserving backlog
+      // pull per group. There's no separate "carried over" batch anymore:
+      // today's regular revision slot IS the next paced chunk of the real
+      // backlog (oldest undone item first), so it can never show a later
+      // chapter while an earlier one is still pending elsewhere. Falling
+      // behind just grows today's count — see makeRevBacklogTracker above.
+      const revPullG1 = revTrackerG1.pull(studyDayCounter);
+      const revPullG2 = revTrackerG2.pull(studyDayCounter);
+      const revG1 = revPullG1.todays;
+      const revG2 = revPullG2.todays;
+      const revG1carry = [], revG2carry = [];
       const p={date:dateStr, dayType:'study', g1, g2, g1carry, g2carry, revG1, revG2, revG1carry, revG2carry, studyDayNum:studyDayCounter};
       PLAN.push(p);
       if(dateStr<t){
         // This weekday has fully elapsed — lock in the verdict per group.
         carryG1=[...g1carry,...g1].filter(l=>!l.parttest && !isDone(l.subj,l.chapter,l.lecNum));
         carryG2=[...g2carry,...g2].filter(l=>!l.parttest && !isDone(l.subj,l.chapter,l.lecNum));
-        carryRevG1=[...revG1carry,...revG1].filter(l=>!isRevDone(l.subj,l.chapter,l.lecNum));
-        carryRevG2=[...revG2carry,...revG2].filter(l=>!isRevDone(l.subj,l.chapter,l.lecNum));
+        // Lock in the real verdict for today's revision pull — anything
+        // still undone stays at the very FRONT of the backlog (so it's
+        // exactly what's shown next, preserving order) instead of being
+        // silently replaced by a later chapter's "fresh" batch.
+        revTrackerG1.settle(revG1, revPullG1.count, revPullG1.deadlineAtPull, studyDayCounter);
+        revTrackerG2.settle(revG2, revPullG2.count, revPullG2.deadlineAtPull, studyDayCounter);
       }
     }
     // Note: the plan keeps going all the way to the 900-day cap even after
@@ -2484,6 +3256,9 @@ buildPlan();
 
 function today(){ return localISO(new Date()); }
 function fmtDate(s){ const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
+// Compact "15 Aug" form — just the calendar date, no weekday name. Used on
+// the milestone strip so it reads as an actual date, not a day-of-week.
+function fmtDateShort(s){ const d=new Date(s+'T00:00:00'); return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
 function daysFromStart(){ const s=new Date(CFG.start+'T00:00:00'),t=new Date(today()+'T00:00:00'); return Math.max(0,Math.round((t-s)/86400000)+1); }
 function totalLecs(){ return G1_QUEUE.length+G2_QUEUE.length+APT_QUEUE.length; }
 function doneLecs(){ return Object.keys(state.done).filter(k=>state.done[k]).length; }
@@ -2581,7 +3356,7 @@ function renderMilestones(){
   strip.className='milestone-strip'+(state.uiPrefs.milestoneCollapsed?' collapsed':'');
   if(state.uiPrefs.milestoneCollapsed){
     const next=ms.find(m=>!m.achieved)||ms[ms.length-1];
-    const nextTxt=next.achieved ? '✅ syllabus complete' : (next.plannedDate?'planned '+fmtDate(next.plannedDate).split(',')[0]:'—');
+    const nextTxt=next.achieved ? '✅ syllabus complete' : (next.plannedDate?'planned '+fmtDateShort(next.plannedDate):'—');
     strip.innerHTML=`<div class="ms-head"><span class="ms-title">🏁 Milestones</span>
       <span class="gc-item">Next: <b>${next.pct}%</b> — ${nextTxt}</span>
       <span class="glance-toggle" onclick="toggleMilestoneStrip()">▸ expand</span></div>`;
@@ -2590,13 +3365,13 @@ function renderMilestones(){
   const nodes=ms.map((m,i)=>{
     let dateHtml;
     if(m.achieved){
-      dateHtml=`✅ ${m.achievedDate?fmtDate(m.achievedDate).split(',')[0]:'Achieved'}`;
+      dateHtml=`✅ ${m.achievedDate?fmtDateShort(m.achievedDate):'Achieved'}`;
     } else if(m.status==='behind'){
-      dateHtml=`⚠️ was due ${m.plannedDate?fmtDate(m.plannedDate).split(',')[0]:'—'}`;
+      dateHtml=`⚠️ was due ${m.plannedDate?fmtDateShort(m.plannedDate):'—'}`;
     } else if(m.status==='at-risk'){
-      dateHtml=`⏳ plan: ${fmtDate(m.plannedDate).split(',')[0]}<br>~${fmtDate(m.projectedDate).split(',')[0]} at your pace`;
+      dateHtml=`⏳ plan: ${fmtDateShort(m.plannedDate)}<br>~${fmtDateShort(m.projectedDate)} at your pace`;
     } else {
-      dateHtml=`⏳ due ${m.plannedDate?fmtDate(m.plannedDate).split(',')[0]:'—'}`;
+      dateHtml=`⏳ due ${m.plannedDate?fmtDateShort(m.plannedDate):'—'}`;
     }
     const node=`<div class="ms-node ${m.status}">
       <div class="ms-dot">${m.achieved?'✓':m.pct+'%'}</div>
@@ -2840,6 +3615,59 @@ function renderPaceChart(){
 }
 
 // ══════════════════════════════════════════════════════════
+// MOCK SCORE TREND — plots the actual marks logged via mockScoreBox()
+// (see mockTestDetail) as a simple bar chart in chronological order,
+// one bar per logged attempt across both groups combined, each shown
+// as a percentage so mocks out of different total marks stay
+// comparable. This is the one place the tracker measures whether
+// you're actually getting better at solving GATE-level problems,
+// rather than just whether you showed up and watched/attempted things.
+// ══════════════════════════════════════════════════════════
+function renderMockScoreTrend(){
+  const container=document.getElementById('mock-score-trend');
+  if(!container) return;
+  const recs=Object.values(state.mockScores||{}).sort((a,b)=> a.date===b.date ? 0 : (a.date<b.date?-1:1));
+  if(!recs.length){
+    container.innerHTML=`<div class="sr-empty">Abhi tak koi mock score log nahi hua. Jab Full-Length Mock Test ✅/🚩 mark karoge, wahan neeche ek optional "Score" box dikhega — wahan marks daaloge to yahan trend dikhega.</div>`;
+    return;
+  }
+  const pctOf=r=>Math.round((r.marks/r.total)*100);
+  const W=680,H=160,padL=30,padR=10,padT=14,padB=26;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const n=recs.length;
+  const barW=Math.min(34, plotW/n-6);
+  const gap=(plotW-(barW*n))/Math.max(1,n-1===0?1:n);
+  const xOf=i=> n===1 ? padL+plotW/2-barW/2 : padL+i*((plotW-barW)/(n-1));
+  const yOf=pct=> padT+plotH-(pct/100)*plotH;
+  const colorFor=pct=> pct>=60?'var(--g1)':(pct>=40?'var(--gold)':'var(--g3)');
+  const ticks=[0,25,50,75,100];
+  const gridLines=ticks.map(t=>`<line x1="${padL}" x2="${W-padR}" y1="${yOf(t).toFixed(1)}" y2="${yOf(t).toFixed(1)}" stroke="var(--border)" stroke-width="1"/><text x="${padL-5}" y="${(yOf(t)+3).toFixed(1)}" font-size="9" fill="var(--text3)" text-anchor="end" font-family="var(--font-mono)">${t}</text>`).join('');
+  const bars=recs.map((r,i)=>{
+    const pct=pctOf(r); const x=xOf(i); const y=yOf(pct); const h=(padT+plotH)-y;
+    const lbl=fmtDateShort(r.date);
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" fill="${colorFor(pct)}" rx="2"/>
+      <text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" font-size="9" fill="var(--text2)" text-anchor="middle" font-family="var(--font-mono)">${pct}%</text>
+      <text x="${(x+barW/2).toFixed(1)}" y="${H-8}" font-size="8.5" fill="var(--text3)" text-anchor="middle">${lbl}</text>`;
+  }).join('');
+  const latest=pctOf(recs[recs.length-1]);
+  const avg=Math.round(recs.reduce((a,r)=>a+pctOf(r),0)/recs.length);
+  const prev=recs.length>1?pctOf(recs[recs.length-2]):null;
+  const delta = prev!=null ? latest-prev : null;
+  const deltaTxt = delta==null ? '' : (delta>=0?` (+${delta} vs last)`:` (${delta} vs last)`);
+  const deltaColor = delta==null ? 'var(--text2)' : (delta>=0?'var(--g1)':'var(--g3)');
+  container.innerHTML=`
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Bar chart of mock test scores as a percentage, over time.">
+      ${gridLines}${bars}
+    </svg>
+    <div style="display:flex;gap:16px;margin-top:8px;font-size:11px;color:var(--text2);flex-wrap:wrap">
+      <span>Latest: <b style="color:${colorFor(latest)}">${latest}%</b><span style="color:${deltaColor}">${deltaTxt}</span></span>
+      <span>Average: <b style="color:var(--text)">${avg}%</b></span>
+      <span style="color:var(--text3)">${recs.length} mock${recs.length===1?'':'s'} logged</span>
+    </div>
+  `;
+}
+
+// ══════════════════════════════════════════════════════════
 // STATS
 // ══════════════════════════════════════════════════════════
 // Consecutive past days (before today) that were NOT auto/manually marked
@@ -2887,8 +3715,56 @@ function renderStats(){
 
   renderExamBanner(readiness);
   renderGlanceCard();
+  renderRevMissedPanel();
   renderMilestones();
   checkBackupReminder();
+}
+
+// ══════════════════════════════════════════════════════════
+// REVISION BACKLOG REMINDER (read-only)
+// ------------------------------------------------------------
+// Lists every lecture whose subject's revision deadline passed while it
+// was still unrevised (REV_MISSED_G1/G2, populated by
+// makeRevBacklogTracker's settle() in buildPlan()). Purely informational
+// — no checkbox, no click-to-edit — it exists only to say "you didn't
+// get to this", grouped by subject then chapter so it stays short even
+// if several lectures in the same chapter were missed.
+// ══════════════════════════════════════════════════════════
+function groupMissedByChapter(list){
+  const map={};
+  list.forEach(l=>{
+    const key=l.subj+'|'+l.chapter;
+    if(!map[key]) map[key]={subj:l.subj, chapter:l.chapter, count:0};
+    map[key].count++;
+  });
+  return Object.values(map);
+}
+function renderRevMissedPanel(){
+  const all=[...REV_MISSED_G1, ...REV_MISSED_G2];
+  const pill=document.getElementById('stat-missed');
+  if(pill) pill.textContent=all.length;
+  const missedPillEl=document.getElementById('stat-missed-pill');
+  if(missedPillEl) missedPillEl.style.opacity = all.length ? '1' : '0.6';
+  const panelEl=document.getElementById('rev-missed-panel');
+  if(!panelEl) return;
+  if(!all.length){
+    panelEl.innerHTML='<div style="padding:10px;color:var(--text3)">No missed revisions — everything cleared before its deadline. 🎉</div>';
+    return;
+  }
+  const bySubj={};
+  all.forEach(l=>{ (bySubj[l.subj] = bySubj[l.subj]||[]).push(l); });
+  const html=Object.keys(bySubj).map(subj=>{
+    const sm=SUBJ_META[subj];
+    const groups=groupMissedByChapter(bySubj[subj]);
+    const chLines=groups.map(g=>`<div style="padding:3px 0 3px 14px;color:var(--text2);font-size:12.5px">• ${g.chapter} — ${g.count} lecture${g.count===1?'':'s'} not revised</div>`).join('');
+    return `<div style="margin-bottom:8px"><b style="color:${sm?sm.color:'inherit'}">${sm?sm.name:subj}</b>${chLines}</div>`;
+  }).join('');
+  panelEl.innerHTML = `<div style="padding:10px"><div style="font-weight:700;margin-bottom:6px;color:var(--text2)">📦 Revision Backlog — deadline passed before these were revised</div>${html}</div>`;
+}
+function toggleRevMissedPanel(){
+  const el=document.getElementById('rev-missed-panel');
+  if(!el) return;
+  el.style.display = el.style.display==='none' ? 'block' : 'none';
 }
 
 // ══════════════════════════════════════════════════════════
@@ -2911,6 +3787,8 @@ function renderExamBanner(readiness){
   const daysTxt = d>=0 ? `${d}` : '—';
   const daysLbl = d>=0 ? 'day'+(d===1?'':'s')+' to GATE' : 'exam passed';
   banner.style.borderLeft=`4px solid ${urgencyColor}`;
+  const mockFactor=readinessMockFactor();
+  const mockNote = mockFactor ? `<div class="lbl" style="margin-top:2px">incl. last ${mockFactor.count} mock avg ${Math.round(mockFactor.avgPct)}%</div>` : '';
   banner.innerHTML=`
     <div>
       <div class="eb-days" style="color:${urgencyColor}">${daysTxt}</div>
@@ -2920,6 +3798,7 @@ function renderExamBanner(readiness){
     <div class="eb-readiness">
       <div class="num" style="color:${readinessColor(readiness)}">${readiness}%</div>
       <div class="lbl">exam readiness</div>
+      ${mockNote}
     </div>`;
 }
 
@@ -3143,21 +4022,37 @@ function chDay(n){ curDateIdx=Math.max(0,Math.min(PLAN.length-1,curDateIdx+n)); 
 function goToday(){ initDayIdx(); renderDaily(); }
 
 // ══════════════════════════════════════════════════════════
-// SWIPE NAVIGATION (mobile) — swipe left/right anywhere on the Daily
-// pane to go to next/previous day, mirroring the ← → keyboard shortcut.
-// Ignores swipes that start on a checkbox/button/chip (so tapping to
-// toggle a lecture never gets misread as a swipe) and requires a mostly
+// SWIPE NAVIGATION (mobile) — swipe left/right on the Daily/Weekly/Monthly
+// panes to go to next/previous day/week/month, mirroring the ← → keyboard
+// shortcut. Ignores swipes that start on a checkbox/button/chip (so tapping
+// to toggle a lecture never gets misread as a swipe) and requires a mostly
 // horizontal gesture past a minimum distance so vertical scrolling is
 // left completely alone.
 // ══════════════════════════════════════════════════════════
-function initSwipeNav(){
-  const el=document.getElementById('pane-daily');
+// Walks up from `node` (up to and including `stop`) looking for an element
+// that actually scrolls horizontally (overflow-x auto/scroll AND its content
+// is wider than it is). If found, we let the browser handle the drag as a
+// scroll instead of hijacking it for day/week/month navigation.
+function hasScrollableXAncestor(node, stop){
+  let n=node;
+  while(n && n!==stop && n!==document.body){
+    if(n.nodeType===1){
+      const cs=getComputedStyle(n);
+      if((cs.overflowX==='auto'||cs.overflowX==='scroll') && n.scrollWidth>n.clientWidth+2) return true;
+    }
+    n=n.parentElement;
+  }
+  return false;
+}
+function attachSwipeNav(paneId, onPrev, onNext){
+  const el=document.getElementById(paneId);
   if(!el) return;
   let sx=0, sy=0, tracking=false;
   const IGNORE_SEL='button, [role="checkbox"], [role="button"], .check-btn, input, a, kbd';
   el.addEventListener('touchstart', e=>{
     if(e.touches.length!==1) return;
     if(e.target.closest && e.target.closest(IGNORE_SEL)){ tracking=false; return; }
+    if(hasScrollableXAncestor(e.target, el)){ tracking=false; return; }
     sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
   }, {passive:true});
   el.addEventListener('touchend', e=>{
@@ -3166,8 +4061,13 @@ function initSwipeNav(){
     const t=e.changedTouches[0];
     const dx=t.clientX-sx, dy=t.clientY-sy;
     if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.5) return; // too short / too vertical
-    if(dx<0) chDay(1); else chDay(-1);
+    if(dx<0) onNext(); else onPrev();
   }, {passive:true});
+}
+function initSwipeNav(){
+  attachSwipeNav('pane-daily', ()=>chDay(-1), ()=>chDay(1));
+  attachSwipeNav('pane-weekly', ()=>chWeek(-1), ()=>chWeek(1));
+  attachSwipeNav('pane-monthly', ()=>chMonth(-1), ()=>chMonth(1));
 }
 
 // ══════════════════════════════════════════════════════════
@@ -3295,17 +4195,21 @@ function buildSlots(day, idx, locked){
   }
 
   if(day.dayType==='sun'){
-    // Sunday's own time grid: FULL subject test (per group, on whichever
-    // subject just cleared its Previous Subject Revision backlog) + test
-    // analysis + Aptitude — no new core lectures, no full-week revision
-    // blocks. Once every subject in both groups has had its full test,
-    // this automatically switches to a Full-Length Mock Test instead —
-    // see isMockPhase() — and keeps cycling like that indefinitely.
-    const lastStudy=prevStudyDay(idx);
-    const studyDayNum=lastStudy?lastStudy.studyDayNum:0;
-    const mockPhase=isMockPhase(studyDayNum);
+    // Sunday's own time grid: two INDEPENDENT test slots, one per group —
+    // each one a chapter-wise test (split evenly across the Sundays that
+    // subject stays active for) on whichever subject just cleared that
+    // group's own Previous Subject Revision backlog. No new core lectures,
+    // no full-week revision blocks, no separate "analysis" slot (removed —
+    // the second slot is now Group 2's own test time). Once a group's last
+    // subject has had its turn, that group's slot automatically switches to
+    // a Full-Length Mock Test instead — and keeps cycling like that
+    // indefinitely, independently for each group. Assignment is done via
+    // groupSundayInfoForIdx(), which is self-healing: if a subject's whole
+    // window already elapsed without being shown, it (and everything
+    // after it) shifts to start from the next available Sunday instead of
+    // being silently skipped — see buildGroupSundayQueue() above.
     const {base:sun, customs:sunCustoms}=computeScheduleWithCustom('sunday');
-    const [sWake,sBath,sBreak,sTest,sLunch,sAnalysis,sApt,sDinner]=sun;
+    const [sWake,sBath,sBreak,sTest,sLunch,sTest2,sApt,sDinner]=sun;
     // Slots the user inserted via Settings show up here as plain,
     // non-checkable entries at exactly the point they were placed.
     const pushSunCustoms=(afterIndex)=>{
@@ -3325,20 +4229,21 @@ function buildSlots(day, idx, locked){
     }
     slots.push({time:sBreak.label,type:'rest',task:slotDesc('sunday','breakfast','🥣🌱🥦🥕 Breakfast'),dur:'90 min'});
     pushSunCustoms(2);
-    if(mockPhase){
-      const n=mockNumberForIdx(idx);
-      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test</b> — every subject has now had its full Sunday test, so this and every future Sunday cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(n,locked)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
+    const infoG1=groupSundayInfoForIdx(idx,'1');
+    const infoG2=groupSundayInfoForIdx(idx,'2');
+    if(infoG1 && infoG1.mock){
+      slots.push({time:sTest.label,type:'test',task:`🧪 <b>Full-Length Mock Test — Group 1</b> — every Group 1 subject has now had its full test, so this slot cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(infoG1.mockNum,locked,day.date,'1')}${weakChaptersPanel(weakChaptersByGroup('1'),locked)}`,dur:'3 hr'});
     } else {
-      const subjG1=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G1);
-      const subjG2=testSubjectForStudyDay(studyDayNum, REV_FINISH_LIST_G2);
-      const runG1=sundayTestRunInfo(idx,'1');
-      const runG2=sundayTestRunInfo(idx,'2');
-      slots.push({time:sTest.label,type:'test',task:`📝 <b>Full Subject Test</b> — write a complete test covering every chapter of whichever subject just finished its Previous Subject Revision backlog, per group (split evenly across the Sundays that subject is active for):${testDetail(subjG1,locked,runG1)}${testDetail(subjG2,locked,runG2)}${weakChaptersPanel(locked)}`,dur:'3 hr'});
+      slots.push({time:sTest.label,type:'test',task:`📝 <b>Chapter-wise Test — Group 1</b> — covers whichever Group 1 subject just finished its Previous Subject Revision backlog, chapters split evenly across the Sundays that subject stays active for:${testDetail(infoG1?infoG1.subj:null,locked,infoG1)}${weakChaptersPanel(weakChaptersByGroup('1'),locked)}`,dur:'3 hr'});
     }
     pushSunCustoms(3);
     slots.push({time:sLunch.label,type:'rest',task:slotDesc('sunday','lunch','🍽️ Lunch + rest'),dur:'2 hr'});
     pushSunCustoms(4);
-    slots.push({time:sAnalysis.label,type:'rev',task:slotDesc('sunday','analysis','📋 <b>Test Analysis</b> — log every wrong answer: concept gap / silly mistake / time pressure.'),dur:'2.5 hr'});
+    if(infoG2 && infoG2.mock){
+      slots.push({time:sTest2.label,type:'test',task:`🧪 <b>Full-Length Mock Test — Group 2</b> — every Group 2 subject has now had its full test, so this slot cycles through complete, whole-syllabus mock tests instead:${mockTestDetail(infoG2.mockNum,locked,day.date,'2')}${weakChaptersPanel(weakChaptersByGroup('2'),locked)}`,dur:'2.5 hr'});
+    } else {
+      slots.push({time:sTest2.label,type:'test',task:`📝 <b>Chapter-wise Test — Group 2</b> — covers whichever Group 2 subject just finished its Previous Subject Revision backlog, chapters split evenly across the Sundays that subject stays active for:${testDetail(infoG2?infoG2.subj:null,locked,infoG2)}${weakChaptersPanel(weakChaptersByGroup('2'),locked)}`,dur:'2.5 hr'});
+    }
     pushSunCustoms(5);
     slots.push({time:sApt.label,type:'apt',task:`${slotDesc('sunday','apt','🎯 <b>Aptitude</b>')}${aptSlotDetail(day,locked)}`,dur:'~105 min'});
     pushSunCustoms(6);
@@ -3470,8 +4375,10 @@ function renderDaily(){
   const isPast = day.date < today();
   const isManuallyUnlocked = isPast && !!state.unlocked[day.date];
   const locked = dayLocked(day.date);
-  const sundayIsMock = day.dayType==='sun' && isMockPhase(prevStudyDay(curDateIdx)?prevStudyDay(curDateIdx).studyDayNum:0);
-  const dayTag = day.dayType==='sun' ? (sundayIsMock ? ' · 🧪 Full-Length Mock Test + Aptitude Day' : ' · 📝 Full Subject Test + Aptitude Day') : (day.dayType==='missed' ? ' · 😴 Missed / Rest Day' : '');
+  const infoG1Tag = day.dayType==='sun' ? groupSundayInfoForIdx(curDateIdx,'1') : null;
+  const infoG2Tag = day.dayType==='sun' ? groupSundayInfoForIdx(curDateIdx,'2') : null;
+  const bothMock = day.dayType==='sun' && infoG1Tag && infoG1Tag.mock && infoG2Tag && infoG2Tag.mock;
+  const dayTag = day.dayType==='sun' ? (bothMock ? ' · 🧪 Full-Length Mock Test + Aptitude Day' : ' · 📝 Subject Test + Aptitude Day') : (day.dayType==='missed' ? ' · 😴 Missed / Rest Day' : '');
   document.getElementById('day-label').textContent=fmtDate(day.date)+(day.date===today()?' 📍 Today':'')+dayTag+(locked?' · 🔒 Locked':(isManuallyUnlocked?' · ✏️ Unlocked (editing)':''));
   const missedBtn=document.getElementById('missed-btn');
   if(locked){
@@ -3535,6 +4442,13 @@ function renderDaily(){
             : 'Whatever was checked off by end of day has been saved as final; nothing here can be edited anymore.'}
       </div>`;
     }
+  }
+
+  // Optional 1-line reason box: shown for any manually-marked missed/buffer
+  // day (past, today, or an inserted future buffer), and for any past day
+  // that turned out zero-effort even without being manually marked.
+  if(day.dayType==='missed' || dayZeroActivity(day)){
+    html+=missedReasonBox(day.date);
   }
 
   const lockAttr = locked ? '' : null; // helper flag used below
@@ -3794,6 +4708,7 @@ function renderHeatmap(){
 function renderMonthly(){
   const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   document.getElementById('month-label').textContent=MONTHS[calMonth]+' '+calYear;
+  document.getElementById('cal-grid-label').textContent=MONTHS[calMonth]+' '+calYear;
   renderStreakBadges();
   renderHeatmap();
   const tod=today(); const totL=totalLecs(); const doneL=doneLecs();
@@ -3827,11 +4742,14 @@ function renderMonthly(){
       inner+=`<div class="cal-subj" style="background:#3f1f1f;color:var(--g3)">😴 Missed</div>`;
     } else if(plan&&plan.dayType==='sun'){
       const pIdx=planIdx(ds);
-      const ls=prevStudyDay(pIdx);
-      const isMock=isMockPhase(ls?ls.studyDayNum:0);
-      inner+=isMock
-        ? `<div class="cal-subj" style="background:#3f2f10;color:var(--gold)">🧪 Mock Test</div>`
-        : `<div class="cal-subj" style="background:#3f1f1f;color:var(--g3)">📝 Full Test</div>`;
+      const iG1=groupSundayInfoForIdx(pIdx,'1');
+      const iG2=groupSundayInfoForIdx(pIdx,'2');
+      inner+= iG1
+        ? (iG1.mock ? `<div class="cal-subj" style="background:#3f2f10;color:var(--gold)">🧪 G1 Mock</div>` : `<div class="cal-subj" style="background:#3f1f1f;color:var(--g3)">📝 G1 ${SUBJ_META[iG1.subj].short}</div>`)
+        : '';
+      inner+= iG2
+        ? (iG2.mock ? `<div class="cal-subj" style="background:#3f2f10;color:var(--gold)">🧪 G2 Mock</div>` : `<div class="cal-subj" style="background:#3f1f1f;color:var(--g3)">📝 G2 ${SUBJ_META[iG2.subj].short}</div>`)
+        : '';
       inner+=`<div class="cal-subj" style="background:${SUBJ_META.APT.color}22;color:${SUBJ_META.APT.color}">APT ×${plan.apt.length}</div>`;
       if(plan.aptcarry && plan.aptcarry.length) inner+=`<div class="cal-subj" style="background:#3f2f10;color:var(--gold)">⏪ ×${plan.aptcarry.length}</div>`;
     } else if(plan){
@@ -3913,6 +4831,21 @@ function subjReadiness(key){
   return Math.round(0.5*lecPct + 0.3*testPct + 0.2*pyqPct);
 }
 const READINESS_WT={High:3,Mid:2,Low:1};
+// Readiness was purely a completion metric (lectures watched, tests
+// attempted, PYQs covered) — you could show 90% readiness while
+// actually scoring 35% in mocks, because none of that measures whether
+// you can solve GATE-level problems. Once at least one mock score has
+// been logged (see mockScoreBox), the most recent few scores get
+// blended in as a 25% reality-check factor — enough to matter and
+// visibly move the number if scores are weak, but not enough to let a
+// single bad day override months of real completion progress.
+function readinessMockFactor(){
+  const recs=Object.values(state.mockScores||{}).filter(r=>r && r.total>0).sort((a,b)=> a.date<b.date?-1:(a.date>b.date?1:0));
+  if(!recs.length) return null;
+  const recent=recs.slice(-3);
+  const avgPct=recent.reduce((s,r)=>s+(r.marks/r.total*100),0)/recent.length;
+  return {avgPct, count:recent.length, totalLogged:recs.length};
+}
 function overallReadiness(){
   const keys=Object.keys(SUBJ_META);
   let wsum=0, total=0;
@@ -3920,7 +4853,12 @@ function overallReadiness(){
     const w=READINESS_WT[SUBJ_META[k].wt]||1;
     wsum+=w; total+=w*subjReadiness(k);
   });
-  return wsum ? Math.round(total/wsum) : 0;
+  const completionReadiness = wsum ? total/wsum : 0;
+  const mock=readinessMockFactor();
+  if(mock){
+    return Math.round(completionReadiness*0.75 + mock.avgPct*0.25);
+  }
+  return Math.round(completionReadiness);
 }
 function readinessColor(pct){
   return pct>=75 ? 'var(--g1)' : (pct>=45 ? 'var(--g2)' : 'var(--g3)');
@@ -4070,9 +5008,11 @@ function renderWeakFrequency(){
   const entries=Object.keys(state.weakCount).map(k=>{
     const parts=k.split('|CHTEST|');
     if(parts.length!==2) return null;
-    const subj=parts[0], chapter=parts[1], sm=SUBJ_META[subj];
+    const subj=parts[0], sm=SUBJ_META[subj];
+    const rParts=parts[1].split('|R|');
+    const chapter=rParts[0], range=rParts.length>1?rParts[1]:null;
     if(!sm || !state.weakCount[k]) return null;
-    return {subj, chapter, sm, count:state.weakCount[k], current:testStatus(subj,chapter)};
+    return {subj, chapter, range, sm, count:state.weakCount[k], current:testStatus(subj,chapter,range)};
   }).filter(Boolean).sort((a,b)=>b.count-a.count || a.chapter.localeCompare(b.chapter));
   if(!entries.length){
     container.innerHTML='<div class="info-box" style="font-size:11px">No chapters flagged weak yet — flag 🚩 on a Sunday chapter test (or from the Weak Chapters panel) and recurring trouble spots will be ranked here over time.</div>';
@@ -4080,12 +5020,52 @@ function renderWeakFrequency(){
   }
   container.innerHTML=entries.slice(0,15).map(e=>{
     const statusTxt = e.current==='weak' ? '🚩 still flagged' : (e.current==='done' ? '✅ cleared' : '—');
+    const label = e.range ? `${e.chapter} (Lec ${e.range})` : e.chapter;
     return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)">
       <div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);width:26px;flex-shrink:0">${e.count}×</div>
-      <div style="flex:1;font-size:11px;min-width:0"><span style="color:${e.sm.color};font-weight:600">${e.sm.short}</span> · ${e.chapter}</div>
+      <div style="flex:1;font-size:11px;min-width:0"><span style="color:${e.sm.color};font-weight:600">${e.sm.short}</span> · ${label}</div>
       <div style="font-size:10px;color:var(--text3);flex-shrink:0">${statusTxt}</div>
     </div>`;
   }).join('');
+}
+
+// Groups the freeform 1-line missed/zero-effort reasons logged via
+// missedReasonBox(): identical (case-insensitive, trimmed) notes are
+// bucketed together with a count and the dates they occurred, so a
+// recurring cause (typed the same way each time) surfaces as a real
+// pattern instead of a flat list. Newest reason first within ties.
+function renderMissedReasonsPanel(){
+  const el=document.getElementById('missed-reasons-panel'); if(!el) return;
+  const reasons=state.missedReasons||{};
+  const dates=Object.keys(reasons).filter(d=>reasons[d] && reasons[d].trim()).sort();
+  if(!dates.length){
+    el.innerHTML=`<div class="sr-empty">Abhi tak koi missed-day reason note nahi kiya gaya. Jab bhi koi din missed/zero-effort ho, daily view me ek chhota reason box dikhega — wahan likhoge to yahin group ho ke dikhega.</div>`;
+    return;
+  }
+  const t=today();
+  const last30=dates.filter(d=>{ const dt=new Date(d+'T00:00:00'), now=new Date(t+'T00:00:00'); return (now-dt)/86400000<=30 && d<=t; });
+  const groups={};
+  dates.forEach(d=>{
+    const raw=reasons[d].trim();
+    const key=raw.toLowerCase();
+    if(!groups[key]) groups[key]={label:raw, dates:[]};
+    groups[key].dates.push(d);
+  });
+  const sorted=Object.values(groups).sort((a,b)=> b.dates.length-a.dates.length || b.dates[b.dates.length-1].localeCompare(a.dates[a.dates.length-1]));
+  const summary=last30.length
+    ? `Pichle 30 dinon me <b>${last30.length}</b> din missed/zero-effort hue.`
+    : `Pichle 30 dinon me koi din missed/zero-effort nahi hua — badhiya chal raha hai! 🎉`;
+  el.innerHTML=`<div class="info-box" style="font-size:11.5px;margin-bottom:10px">${summary}</div>`
+    + sorted.map(g=>{
+        const recent=[...g.dates].reverse().slice(0,5).map(d=>fmtDate(d).split(',').slice(0,2).join(','));
+        return `<div class="sr-row">
+          <div class="sr-info">
+            <div class="sr-chapter">${g.label}</div>
+            <div class="sr-meta">${recent.join(' · ')}${g.dates.length>5?' …':''}</div>
+          </div>
+          <div class="sr-chip">${g.dates.length}× din</div>
+        </div>`;
+      }).join('');
 }
 
 // ══════════════════════════════════════════════════════════
@@ -4093,8 +5073,10 @@ function renderInsights(){
   renderXPCard();
   renderBadges();
   renderPaceChart();
+  renderMockScoreTrend();
   renderSubjectBars();
   renderWeakFrequency();
+  renderMissedReasonsPanel();
   renderSmartRevision();
   document.getElementById('insight-grid').innerHTML=INSIGHTS.map(ins=>`
     <div class="insight-card" style="border-top-color:${ins.color}">
