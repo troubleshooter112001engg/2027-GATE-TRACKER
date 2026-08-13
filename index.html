@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=430">
 <title>GATE CSE · GATE Wallah · Master Tracker</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" id="meta-theme-color" content="#0a0f1c">
+<meta name="theme-color" id="meta-theme-color" content="#0a1420">
 <script>
 // Apply saved theme before first paint to avoid a flash of the wrong theme.
 try{
-  var __t = localStorage.getItem('gateTheme') || 'dark';
+  var __t = localStorage.getItem('gateTheme') || 'focus';
   document.documentElement.setAttribute('data-theme', __t);
 }catch(e){}
 </script>
@@ -34,26 +34,26 @@ try{
   --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
   --grad-warm:linear-gradient(135deg,#f0883a,var(--gold));
 }
-/* ── LIGHT THEME (white + light green) ── */
+/* ── LIGHT THEME "Calm Sky" (soft blue + lavender — research: blue lowers heart-rate/cortisol, lavender reduces anxiety) ── */
 html[data-theme="light"]{
-  --bg:#f4faf6; --surface:#ffffff; --surface2:#eef8f1; --surface3:#dff2e6;
-  --border:#cdeada; --border2:#b3ddc4;
-  --text:#123321; --text2:#3f6350; --text3:#6f8f7d;
-  --accent:#16a34a; --accent2:#0e9488; --accent3:#0ea5e9;
-  --gold:#c8850f; --gold2:#e8a63c;
-  --g1:#16a34a; --g2:#c8850f; --g3:#dc2626; --g4:#db2777;
-  --grp1:#0284c7; --grp2:#d9770a;
-  --shadow:0 4px 20px rgba(20,80,50,.10);
-  --shadow-lift:0 8px 24px rgba(20,80,50,.14);
-  --glow-accent:0 0 0 1px rgba(22,163,74,.25), 0 0 22px rgba(22,163,74,.14);
-  --glow-gold:0 0 0 1px rgba(200,133,15,.28), 0 0 18px rgba(200,133,15,.14);
+  --bg:#f4f7fc; --surface:#ffffff; --surface2:#eef2fb; --surface3:#e0e8f8;
+  --border:#cdd9f0; --border2:#b2c3e6;
+  --text:#1e2a42; --text2:#4b5a78; --text3:#7686a3;
+  --accent:#5a7fd6; --accent2:#8b7bd8; --accent3:#5fb0c9;
+  --gold:#c99a4a; --gold2:#e6bd7c;
+  --g1:#4f9d78; --g2:#c99a4a; --g3:#8a5fbf; --g4:#6a8fd6;
+  --grp1:#5a7fd6; --grp2:#c99a4a;
+  --shadow:0 4px 20px rgba(50,70,130,.10);
+  --shadow-lift:0 8px 26px rgba(50,70,130,.15);
+  --glow-accent:0 0 0 1px rgba(90,127,214,.26), 0 0 22px rgba(90,127,214,.15);
+  --glow-gold:0 0 0 1px rgba(201,154,74,.28), 0 0 18px rgba(201,154,74,.14);
   --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
-  --grad-warm:linear-gradient(135deg,#e8973a,var(--gold));
+  --grad-warm:linear-gradient(135deg,var(--accent2),var(--gold));
 }
 html[data-theme="light"] body{
   background:
-    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(22,163,74,.09), transparent),
-    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(14,165,233,.06), transparent),
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(90,127,214,.10), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(139,123,216,.08), transparent),
     var(--bg);
 }
 html[data-theme="light"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.15)}
@@ -103,28 +103,33 @@ html[data-theme="peaceful"] body{
     var(--bg);
 }
 html[data-theme="peaceful"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.14)}
-/* ── PRODUCTIVE THEME (dark + vivid orange/amber, high-energy & motivating) ── */
-html[data-theme="productive"]{
-  --bg:#14100d; --surface:#1c1613; --surface2:#251d18; --surface3:#2f251f;
-  --border:#3a2e26; --border2:#4a3b30;
-  --text:#fdf6f0; --text2:#d9c2b0; --text3:#a3897a;
-  --accent:#ff5722; --accent2:#ffb300; --accent3:#ff3b3b;
-  --gold:#ffb300; --gold2:#ffd54f;
-  --g1:#4caf50; --g2:#ffb300; --g3:#ff3b3b; --g4:#ff4081;
-  --grp1:#29b6f6; --grp2:#ff7043;
-  --shadow:0 4px 24px rgba(0,0,0,.55);
-  --shadow-lift:0 8px 28px rgba(0,0,0,.45);
-  --glow-accent:0 0 0 1px rgba(255,87,34,.3), 0 0 24px rgba(255,87,34,.22);
-  --glow-gold:0 0 0 1px rgba(255,179,0,.32), 0 0 20px rgba(255,179,0,.18);
-  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent2));
-  --grad-warm:linear-gradient(135deg,var(--accent),var(--gold));
+/* ── FOCUS THEME (deep blue + teal-cyan, research-based for concentration, calm confidence & motivation) ──
+   Blue: lowers heart rate/cortisol, linked in color-psychology studies to trust, calm and sustained attention.
+   Teal/cyan: biophilic-design research ties cool green-blue hues to reduced eye strain and a sense of balance/growth.
+   Icy cyan highlight: used sparingly (streaks, badges, wins) so even the "reward" accent stays cool, never amber/warm.
+   Muted red: kept low-saturation so genuine misses/warnings register without the stress-spike of pure red. */
+html[data-theme="focus"]{
+  --bg:#0a1420; --surface:#0f1e2c; --surface2:#152738; --surface3:#1c3348;
+  --border:#22405c; --border2:#2c5273;
+  --text:#eaf4fb; --text2:#96b2c9; --text3:#5c7f9c;
+  --accent:#2f8fdb; --accent2:#22b8a6; --accent3:#4fd1c5;
+  --gold:#5cc8e8; --gold2:#9fe4f7;
+  --g1:#2ecc9a; --g2:#5cc8e8; --g3:#e0555a; --g4:#4fd1c5;
+  --grp1:#2f8fdb; --grp2:#22b8a6;
+  --shadow:0 4px 24px rgba(0,0,0,.5);
+  --shadow-lift:0 8px 28px rgba(0,0,0,.42);
+  --glow-accent:0 0 0 1px rgba(47,143,219,.28), 0 0 24px rgba(47,143,219,.18);
+  --glow-gold:0 0 0 1px rgba(92,200,232,.3), 0 0 20px rgba(92,200,232,.16);
+  --grad-accent:linear-gradient(90deg,var(--accent),var(--accent3));
+  --grad-warm:linear-gradient(135deg,var(--accent2),var(--gold));
 }
-html[data-theme="productive"] body{
+html[data-theme="focus"] body{
   background:
-    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(255,87,34,.14), transparent),
-    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(255,179,0,.09), transparent),
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(47,143,219,.15), transparent),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(34,184,166,.12), transparent),
     var(--bg);
 }
+html[data-theme="focus"] #stat-level-pill span{text-shadow:0 1px 2px rgba(0,0,0,.2)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 body{background:
@@ -143,12 +148,13 @@ body{background:
 .theme-toggle{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--text2);display:flex;align-items:center;gap:6px;white-space:nowrap;transition:.2s;font-family:var(--font-body)}
 .theme-toggle:hover{border-color:var(--border2);transform:translateY(-1px);color:var(--text)}
 .theme-bar{width:100%;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;justify-content:center}
-.theme-bar-inner{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;justify-content:center}
-.theme-btn{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;font-family:var(--font-body);color:var(--text2);cursor:pointer;transition:.18s;white-space:nowrap}
-.theme-btn:hover{color:var(--text)}
-.theme-btn.active{background:var(--surface);border-color:var(--border2);color:var(--text);box-shadow:0 1px 6px rgba(0,0,0,.15)}
-.theme-btn .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.2);box-shadow:0 0 0 2px transparent;transition:.18s}
-.theme-btn.active .dot{box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent)}
+.theme-bar-inner{display:inline-flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;justify-content:center;box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.theme-btn{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;font-family:var(--font-body);color:var(--text2);cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .12s;white-space:nowrap}
+.theme-btn:hover{color:var(--text);background:color-mix(in srgb, var(--surface) 60%, transparent)}
+.theme-btn:active{transform:scale(.96)}
+.theme-btn.active{background:var(--surface);border-color:var(--border2);color:var(--text);box-shadow:var(--shadow-lift)}
+.theme-btn .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.2);box-shadow:0 0 0 2px transparent;transition:box-shadow .18s,transform .18s}
+.theme-btn.active .dot{box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 32%, transparent);transform:scale(1.08)}
 .stat-pill span{color:var(--accent2);font-weight:700;font-family:var(--font-mono)}
 .stat-pill.p-done span{color:var(--g1)}
 .stat-pill.p-day span{color:var(--accent3)}
@@ -158,6 +164,15 @@ body{background:
 #stat-level-pill{color:#f5f0ff}
 #stat-level-pill span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 #stat-readiness-pill span{color:var(--gold)}
+/* Streak pill: was using --accent2 text on a --grad-warm background that
+   starts at --accent2 itself, so the number visually disappeared into the
+   gradient (worst in the Focus theme, where both are teal/cyan). Force a
+   solid white label + numeral with a shadow so it stays legible on every
+   theme's warm gradient, and give the flame a little life. */
+#stat-streak-pill{color:#fff;border-color:transparent;box-shadow:var(--shadow-lift);position:relative;overflow:hidden}
+#stat-streak-pill span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#stat-streak-pill .streak-flame{display:inline-block;filter:drop-shadow(0 0 4px rgba(255,255,255,.5));animation:flameFlicker 1.8s ease-in-out infinite}
+@keyframes flameFlicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12) rotate(2deg)}}
 
 /* ── EXAM READINESS BANNER ── */
 .exam-banner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,.25);margin-bottom:2px}
@@ -517,6 +532,83 @@ body{background:
   body{background:#fff;color:#000}
   .pane.on{padding:0}
 }
+
+/* ══════════════════════════════════════════════════════════
+   VISUAL REFRESH — premium finishing pass (theme-agnostic, uses
+   existing CSS vars so it adapts to every theme automatically)
+   ══════════════════════════════════════════════════════════ */
+
+/* smooth, unified motion + a nicer scrollbar everywhere */
+*{scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+*::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* topbar: slim animated accent line so the whole app feels "alive" */
+.topbar{position:sticky}
+.topbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent3),var(--gold),transparent);
+  background-size:200% 100%;animation:shimmerLine 6s linear infinite;opacity:.85}
+@keyframes shimmerLine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.topbar h1{position:relative;background-size:200% auto;animation:titleGlow 5s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* stat pills: a touch more life on hover, consistent lift+glow */
+.stat-pill{cursor:default}
+.stat-pill:hover{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.stat-pill.p-pace, #stat-pace-pill:hover, #stat-readiness-pill:hover, #stat-actual-finish-pill:hover{border-color:var(--border2)}
+#stat-level-pill{transition:.2s}
+#stat-level-pill:hover{transform:translateY(-1px) scale(1.03);box-shadow:0 4px 16px rgba(124,58,237,.35)}
+#stat-streak-pill:hover{transform:translateY(-1px) scale(1.03)}
+
+/* nav tabs: glowing underline + gentle lift, feels more "app-like" */
+.nav-btn{overflow:visible}
+.nav-btn.on::after{box-shadow:0 0 10px 1px color-mix(in srgb, var(--accent) 60%, transparent)}
+.nav-btn:hover:not(.on){transform:translateY(-1px)}
+.nav-btn:active{transform:scale(.97)}
+
+/* cards: consistent soft-lift + accent glow on hover across the app */
+.day-card,.subj-card,.insight-card,.ostat,.week-col,.streak-badge,.quote-mini,.edit-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.day-card:hover{box-shadow:var(--shadow-lift)}
+.week-col:hover{border-color:var(--border2);box-shadow:var(--shadow)}
+.streak-badge:hover{transform:translateY(-2px)}
+.streak-badge.earned{position:relative;overflow:hidden}
+.streak-badge.earned::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg);animation:badgeSheen 3.2s ease-in-out infinite}
+@keyframes badgeSheen{0%{left:-60%}45%{left:130%}100%{left:130%}}
+
+/* checkbox: a satisfying little ring pulse when marking done */
+.check-btn.done{position:relative}
+.check-btn.done::before{content:'';position:absolute;inset:-4px;border-radius:8px;border:2px solid var(--g1);opacity:.6;animation:ringPulse .5s ease-out}
+@keyframes ringPulse{from{transform:scale(.6);opacity:.7}to{transform:scale(1.5);opacity:0}}
+
+/* "today" jump button: subtle breathing glow so it draws the eye */
+.today-btn{animation:todayGlow 2.6s ease-in-out infinite}
+@keyframes todayGlow{0%,100%{box-shadow:var(--glow-accent)}50%{box-shadow:0 0 0 1px rgba(59,130,246,.4),0 0 30px rgba(59,130,246,.32)}}
+
+/* milestone dots: gentle glow once achieved */
+.ms-node.achieved .ms-dot{box-shadow:0 0 0 3px color-mix(in srgb, var(--g1) 20%, transparent),0 0 14px color-mix(in srgb, var(--g1) 55%, transparent)}
+.ms-node.on-track .ms-dot{box-shadow:0 0 10px color-mix(in srgb, var(--accent) 35%, transparent)}
+
+/* buttons: consistent tactile press feedback app-wide */
+.save-btn:active,.day-nav button:active,.week-nav button:active,.month-nav button:active,.unlock-btn:active,.missed-btn:active,.theme-toggle:active{transform:scale(.96)}
+
+/* pane switch already animates in — smooth it slightly further */
+.pane.on{animation:paneIn .35s cubic-bezier(.22,.8,.32,1)}
+
+/* focus-mode ring: soften the glow so it doesn't feel flat */
+.focus-ring-fg{filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent3) 55%, transparent))}
+.focus-card{position:relative}
+.focus-card::before{content:'';position:absolute;inset:0;border-radius:18px;padding:1px;
+  background:linear-gradient(135deg,var(--accent),var(--accent3),var(--gold));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  .topbar::after,.topbar h1,.today-btn,.streak-badge.earned::before,.streak-flame,.check-btn.done::before{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -524,10 +616,10 @@ body{background:
 <div class="theme-bar" id="theme-bar">
   <div class="theme-bar-inner" id="theme-picker">
     <button type="button" class="theme-btn" data-theme-opt="dark" onclick="setTheme('dark')"><span class="dot" style="background:#0a0f1c"></span>Dark</button>
-    <button type="button" class="theme-btn" data-theme-opt="light" onclick="setTheme('light')"><span class="dot" style="background:#16a34a"></span>Light</button>
+    <button type="button" class="theme-btn" data-theme-opt="light" onclick="setTheme('light')"><span class="dot" style="background:#5a7fd6"></span>Light</button>
     <button type="button" class="theme-btn" data-theme-opt="mint" onclick="setTheme('mint')"><span class="dot" style="background:#0f9d4d"></span>Mint</button>
     <button type="button" class="theme-btn" data-theme-opt="peaceful" onclick="setTheme('peaceful')"><span class="dot" style="background:#8b7cc9"></span>Peaceful</button>
-    <button type="button" class="theme-btn" data-theme-opt="productive" onclick="setTheme('productive')"><span class="dot" style="background:#ff5722"></span>Productive</button>
+    <button type="button" class="theme-btn" data-theme-opt="focus" onclick="setTheme('focus')"><span class="dot" style="background:#2f8fdb"></span>Focus</button>
   </div>
 </div>
 
@@ -539,7 +631,7 @@ body{background:
   <div class="stat-pill p-finish">🎯 Planned finish: <span id="stat-comp">—</span></div>
   <div class="stat-pill" id="stat-pace-pill" title="Lectures done vs. what the original plan expected by today">⚡ Pace: <span id="stat-pace">—</span></div>
   <div class="stat-pill" id="stat-actual-finish-pill" title="Projected finish date at your actual completion rate so far">🏁 Your-pace finish: <span id="stat-actual-finish">—</span></div>
-  <div class="stat-pill" style="background:var(--grad-warm)" title="Counts consecutive days where every lecture was watched. Previous Subject Revision slots are a bonus — leaving one unfinished won't break your streak.">🔥 Streak: <span id="stat-streak">—</span></div>
+  <div class="stat-pill" id="stat-streak-pill" style="background:var(--grad-warm)" title="Counts consecutive days where every lecture was watched. Previous Subject Revision slots are a bonus — leaving one unfinished won't break your streak."><span class="streak-flame">🔥</span> Streak: <span id="stat-streak">—</span></div>
   <div class="stat-pill" id="stat-readiness-pill" title="Blended score: lecture completion (50%), chapter-test coverage (30%), PYQ coverage (20%) — weighted by each subject's GATE weightage">🎯 Readiness: <span id="stat-readiness">—</span>%</div>
   <div class="stat-pill" id="stat-level-pill" style="background:linear-gradient(135deg,#7c3aed,#a855f7)" title="Earn XP for lectures, revisions, and tests">🏆 Level <span id="stat-level">1</span></div>
   <div class="stat-pill" id="stat-missed-pill" onclick="toggleRevMissedPanel()" style="cursor:pointer;background:var(--surface2)" title="Chapters/lectures whose revision deadline passed before you finished them — read-only reminder, tap to view">🗂️ Backlog: <span id="stat-missed">0</span></div>
@@ -760,18 +852,18 @@ body{background:
 
 <script>
 // ══════════════════════════════════════════════════════════
-// THEME (5 options: dark, light, mint, peaceful, productive)
+// THEME (5 options: dark, light, mint, peaceful, focus)
 // ══════════════════════════════════════════════════════════
 const THEME_META = {
   dark:       { icon:'🌙', label:'Dark',       color:'#0a0f1c' },
-  light:      { icon:'☀️', label:'Light',      color:'#f4faf6' },
+  light:      { icon:'☀️', label:'Light',      color:'#f4f7fc' },
   mint:       { icon:'🌿', label:'Mint',       color:'#eafaf1' },
   peaceful:   { icon:'🪷', label:'Peaceful',   color:'#f6f5fb' },
-  productive: { icon:'🔥', label:'Productive', color:'#14100d' },
+  focus:      { icon:'🎯', label:'Focus',      color:'#0a1420' },
 };
 function currentTheme(){
   const t = document.documentElement.getAttribute('data-theme');
-  return THEME_META[t] ? t : 'dark';
+  return THEME_META[t] ? t : 'focus';
 }
 function applyThemeUI(){
   const t = currentTheme();
