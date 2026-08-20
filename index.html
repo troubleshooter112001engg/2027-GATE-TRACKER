@@ -463,7 +463,7 @@ b,strong{font-weight:600}
 .month-nav button:hover{border-color:var(--accent);color:var(--accent)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal-hdr{font-size:9px;font-weight:700;color:var(--text3);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.03em}
-.cal-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);min-height:76px;padding:5px;cursor:pointer;transition:.15s;font-size:9px}
+.cal-cell{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);height:76px;padding:5px;cursor:pointer;transition:.15s;font-size:9px;overflow-y:auto}
 .cal-cell:hover{border-color:var(--accent);transform:translateY(-1px)}
 .cal-cell.today-cell{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent)}
 .cal-cell.empty{background:transparent;border-color:transparent;cursor:default}
@@ -767,12 +767,9 @@ b,strong{font-weight:600}
   <div class="substat"><span class="ss-val" id="stat-day">—</span><span class="ss-lbl">Day</span></div>
   <div class="substat"><span class="ss-val" id="stat-comp">—</span><span class="ss-lbl">Planned finish</span></div>
   <div class="substat" id="stat-actual-finish-pill" title="Projected finish date at your actual completion rate so far"><span class="ss-val" id="stat-actual-finish">—</span><span class="ss-lbl">Your-pace finish</span></div>
-  <div class="substat p-missed" id="stat-missed-pill" onclick="toggleRevMissedPanel()" title="Chapters/lectures whose revision deadline passed before you finished them — read-only reminder, tap to view"><span class="ss-val" id="stat-missed">0</span><span class="ss-lbl">Backlog</span></div>
 </div>
 
 <div id="glance-card" class="glance-card" style="display:none"></div>
-
-<div id="rev-missed-panel" class="glance-card" style="display:none"></div>
 
 <div id="milestone-strip" style="display:none"></div>
 
@@ -3975,20 +3972,24 @@ function renderStats(){
 
   renderExamBanner(readiness);
   renderGlanceCard();
-  renderRevMissedPanel();
   renderMilestones();
   checkBackupReminder();
 }
 
 // ══════════════════════════════════════════════════════════
-// REVISION BACKLOG REMINDER (read-only)
-// ------------------------------------------------------------
-// Lists every lecture whose subject's revision deadline passed while it
-// was still unrevised (REV_MISSED_G1/G2, populated by
-// makeRevBacklogTracker's settle() in buildPlan()). Purely informational
-// — no checkbox, no click-to-edit — it exists only to say "you didn't
-// get to this", grouped by subject then chapter so it stays short even
-// if several lectures in the same chapter were missed.
+// REVISION BACKLOG — shown inline inside the Daily pane's own
+// "Previous Subject Revision" slot for that group (see buildSlots),
+// not as a separate panel. Every lecture whose subject's revision
+// deadline passed while still unrevised (REV_MISSED_G1/G2, populated
+// by makeRevBacklogTracker's settle() in buildPlan()) is grouped by
+// subject, then by chapter — each chapter gets its own checkbox.
+// Ticking a chapter's checkbox marks every lecture of THAT chapter as
+// revised (state.revDone) and rebuilds the plan — since settle() only
+// ever drops a lecture into REV_MISSED if it's still unrevised at the
+// deadline, marking revDone first means the very next buildPlan()
+// naturally stops reporting it as missed, so it clears itself out of
+// every day's schedule from here on (incl. tomorrow). Subjects with
+// multiple missed chapters can be cleared one chapter at a time.
 // ══════════════════════════════════════════════════════════
 function groupMissedByChapter(list){
   const map={};
@@ -3999,32 +4000,43 @@ function groupMissedByChapter(list){
   });
   return Object.values(map);
 }
-function renderRevMissedPanel(){
-  const all=[...REV_MISSED_G1, ...REV_MISSED_G2];
-  const pill=document.getElementById('stat-missed');
-  if(pill) pill.textContent=all.length;
-  const missedPillEl=document.getElementById('stat-missed-pill');
-  if(missedPillEl) missedPillEl.style.opacity = all.length ? '1' : '0.6';
-  const panelEl=document.getElementById('rev-missed-panel');
-  if(!panelEl) return;
-  if(!all.length){
-    panelEl.innerHTML='<div style="padding:10px;color:var(--text3)">No missed revisions — everything cleared before its deadline. 🎉</div>';
-    return;
-  }
+function markChapterRevised(subj, chapter){
+  const cur=PLAN[curDateIdx];
+  if(cur && dayLocked(cur.date)) return;
+  const all=[...REV_MISSED_G1, ...REV_MISSED_G2].filter(l=>l.subj===subj && l.chapter===chapter);
+  all.forEach(l=>{ state.revDone[revLecKey(l.subj,l.chapter,l.lecNum)]=true; });
+  saveState();
+  buildPlan();
+  renderAll();
+}
+// Renders the "⚠️ Unrevised" reminder block(s) for whichever subjects in
+// this group have backlog lectures that missed their revision deadline —
+// appended inside the same revG1/revG2 slot as the group's regular
+// revision content. `grp` is '1' or '2'.
+function missedBacklogSlotHtml(grp, locked){
+  const list = grp==='1' ? REV_MISSED_G1 : REV_MISSED_G2;
+  if(!list.length) return '';
   const bySubj={};
-  all.forEach(l=>{ (bySubj[l.subj] = bySubj[l.subj]||[]).push(l); });
-  const html=Object.keys(bySubj).map(subj=>{
+  list.forEach(l=>{ (bySubj[l.subj]=bySubj[l.subj]||[]).push(l); });
+  const blocks=Object.keys(bySubj).map(subj=>{
     const sm=SUBJ_META[subj];
     const groups=groupMissedByChapter(bySubj[subj]);
-    const chLines=groups.map(g=>`<div style="padding:3px 0 3px 14px;color:var(--text2);font-size:12.5px">• ${g.chapter} — ${g.count} lecture${g.count===1?'':'s'} not revised</div>`).join('');
-    return `<div style="margin-bottom:8px"><b style="color:${sm?sm.color:'inherit'}">${sm?sm.name:subj}</b>${chLines}</div>`;
+    const chLines=groups.map(g=>{
+      const chEsc=g.chapter.replace(/'/g,"\\'");
+      const click = locked ? '' : `onclick="markChapterRevised('${subj}','${chEsc}')"`;
+      return `<label style="display:flex;align-items:center;gap:6px;padding:2px 0 2px 4px;color:var(--text2);font-size:11px;${locked?'':'cursor:pointer'}">
+        <input type="checkbox" ${click} ${locked?'disabled':''} style="width:14px;height:14px;flex-shrink:0;${locked?'':'cursor:pointer'}">
+        <span>${g.chapter} — ${g.count} lecture${g.count===1?'':'s'} not revised</span>
+      </label>`;
+    }).join('');
+    return `<div style="margin-top:8px;padding:7px 8px;border-radius:8px;background:${sm?sm.color:'#888'}14;border:1px solid ${sm?sm.color:'#888'}33">
+      <div><b style="color:${sm?sm.color:'inherit'};font-size:12.5px">${sm?sm.name:subj}</b>
+        <span style="margin-left:6px;padding:1px 7px;border-radius:20px;background:#3f2f10;color:var(--gold);font-size:10.5px;font-weight:700">⚠️ Unrevised</span>
+      </div>
+      <div style="margin-top:4px">${chLines}</div>
+    </div>`;
   }).join('');
-  panelEl.innerHTML = `<div style="padding:10px"><div style="font-weight:700;margin-bottom:6px;color:var(--text2)">📦 Revision Backlog — deadline passed before these were revised</div>${html}</div>`;
-}
-function toggleRevMissedPanel(){
-  const el=document.getElementById('rev-missed-panel');
-  if(!el) return;
-  el.style.display = el.style.display==='none' ? 'block' : 'none';
+  return blocks;
 }
 
 // ══════════════════════════════════════════════════════════
@@ -4617,25 +4629,27 @@ function buildSlots(day, idx, locked){
     </div>` : '';
   const revG1Header = slotDesc('weekday','revG1','📋 <b>Previous Subject Revision — Group 1</b>');
   const revG2Header = slotDesc('weekday','revG2','📋 <b>Previous Subject Revision — Group 2</b>');
+  const missedG1Html = missedBacklogSlotHtml('1', locked);
+  const missedG2Html = missedBacklogSlotHtml('2', locked);
   if(revG1.length || revG1carry.length){
-    slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}`,dur:'60 min'});
+    slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — close notes, recall first, then check:${revG1CarryHtml}${revisionDetail(revG1,locked)}${missedG1Html}`,dur:'60 min'});
   } else {
     const spacedG1 = spacedRevisionDetail(weakChaptersByGroup('1'), day.studyDayNum||idx, locked);
     if(spacedG1){
-      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}`,dur:'60 min'});
+      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG1}${missedG1Html}`,dur:'60 min'});
     } else {
-      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.`,dur:'60 min'});
+      slots.push({time:wRevG1.label,type:'rev',task:`${revG1Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 1 chapter or extra PYQs.${missedG1Html}`,dur:'60 min'});
     }
   }
   pushWkCustoms(14);
   if(revG2.length || revG2carry.length){
-    slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}`,dur:'60 min'});
+    slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — close notes, recall first, then check:${revG2CarryHtml}${revisionDetail(revG2,locked)}${missedG2Html}`,dur:'60 min'});
   } else {
     const spacedG2 = spacedRevisionDetail(weakChaptersByGroup('2'), day.studyDayNum||idx, locked);
     if(spacedG2){
-      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}`,dur:'60 min'});
+      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared, so this slot is reprioritised for spaced weak-chapter revision:${spacedG2}${missedG2Html}`,dur:'60 min'});
     } else {
-      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.`,dur:'60 min'});
+      slots.push({time:wRevG2.label,type:'rev',task:`${revG2Header} — backlog fully cleared for now; use this slot for a mixed recall of any earlier Group 2 chapter or extra PYQs.${missedG2Html}`,dur:'60 min'});
     }
   }
   pushWkCustoms(15);
@@ -5043,6 +5057,15 @@ function renderMonthly(){
     }
     html+=`<div class="${cls}" onclick="jumpToDate('${ds}')">${inner}</div>`;
   }
+  // Pad the grid out to a full, fixed 6 rows (42 cells) every month —
+  // without this, months land on 4, 5, or 6 rows purely depending on
+  // which weekday the 1st falls on, so the calendar's overall shape
+  // (and cell size, since row height reflows with row count) changes
+  // from month to month. Padding both ends to the same 42-cell shape
+  // every time keeps every month looking visually identical.
+  const filledCells = off + daysInM;
+  const trailing = (42 - filledCells) % 42;
+  for(let i=0;i<trailing;i++) html+='<div class="cal-cell empty"></div>';
   document.getElementById('cal-cells').innerHTML=html;
 }
 function jumpToDate(ds){
